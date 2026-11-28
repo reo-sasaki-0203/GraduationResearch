@@ -2,7 +2,7 @@
   "format": "research-text-publication-v1",
   "html_pages": 53,
   "file_count": 119,
-  "bytes": 2271830,
+  "bytes": 2272639,
   "max_file_bytes": 276701,
   "removed_media_and_controls": 168,
   "inputs": {
@@ -38,7 +38,7 @@
     "ASR/whisper_ig_reconstruction/notes/research_hub/old100-cleanup.html": "4230b4fc1ebf190b7a798a4fde32097239811941a17c89d73000eb8e43f370dd",
     "ASR/whisper_ig_reconstruction/notes/research_hub/positive-fractions-pilot.md": "4c1ebf6ffbeef1200fff6520e01ffaadd0dbd6b28669f117b31512b68368084c",
     "ASR/whisper_ig_reconstruction/notes/research_hub/utterances.md": "b360f055639fa65c7dbbe602e108ade0a601daac27481a9807db67a87e39d4f1",
-    "ASR/whisper_ig_reconstruction/results/experiments/index.html": "3e290306fe2e0e1c5d29b3ea58acbaf1534a19f98bf675111932b5173280348c",
+    "ASR/whisper_ig_reconstruction/results/experiments/index.html": "d1ce5d70d18ae568ea6f98013afc4c7cd7606ce1f8abb30bd770fe18097ef01a",
     "ASR/whisper_ig_reconstruction/results/comparisons/positive_ig95/main1000_20261109_pos95_v1/index.html": "c5d10b3bb08ffe70ac784662e3c6763f999f6a35d300f4e68818e9985a246010",
     "ASR/whisper_ig_reconstruction/results/experiments/main1000_20261010/index.html": "209a0e5ef6937b8afd8a7993586d709eea82770aab7f87aee4ce32fa4a22cbbc",
     "ASR/whisper_ig_reconstruction/notes/research_hub/status.html": "7b601185f9a8542b9a86207baf41864586ddbd3bef0104b6ad0474b149dbc365",
@@ -240,8 +240,8 @@
       "sha256": "478bc58605312f001860b8e32071a1c2ea10dba49064004c2b7fd029f7f188fd"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/results.html": {
-      "bytes": 16464,
-      "sha256": "3b84e86aeedc84e4cd7ecc8aa39e5b5880a2c94ff5627c4bca8278e240abcae8"
+      "bytes": 16878,
+      "sha256": "305ea5b1bb813c03428035d88321c2b9aaa9e2b0ed576b9422245f79fdf88ad2"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/score.html": {
       "bytes": 11584,
@@ -484,8 +484,8 @@
       "sha256": "0c9a0596e4af2d4ec3d217d0c47533d3f273be0a5f128f9300071466ffdf83e2"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/results.md": {
-      "bytes": 11707,
-      "sha256": "4f71d510f542ac7f0c86ed5eab82a1eb10c54e09da8e30c757a164c8bfcc9fbf"
+      "bytes": 12102,
+      "sha256": "3cacc1d807127911b69f8195b3a657ccb4aae727a51b08cd83dcc40ae875cb50"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/score.md": {
       "bytes": 6483,
