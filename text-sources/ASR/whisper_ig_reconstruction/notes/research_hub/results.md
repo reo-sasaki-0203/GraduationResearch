@@ -1,8 +1,10 @@
 # 実験結果一覧
 
+> **横断まとめ（2026-11-25 12:00以降）：**[11月25日12:00以降の実験・進行中計算のまとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)（ASR・XAIの前提知識がなくても「なぜ行ったか → 何を測ったか → どう読むか」の順に追える1ページ解説）
+
 ## 単語の発話区間への重要度集中（2026-11-28開始）
 
-[Whisper 10音声・148単位と、共通1音声の4モデル探索比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/word-xai.html)。**計算待機中。** マスク前の区間集中度を主に比較し、再構成と対象語認識も評価します。
+[Whisper 10音声・148単位と、共通1音声の4モデル探索比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/word-xai.html)。**処理終了。** 地図の失敗 641 件。区間集中度、再構成、認識の分母と品質を掲載します。
 
 <!-- covers: results/comparisons/word_xai/mixed10_20261128_v1 -->
 
