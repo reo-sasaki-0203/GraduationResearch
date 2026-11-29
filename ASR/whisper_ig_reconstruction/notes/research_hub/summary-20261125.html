@@ -1,6 +1,13 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11月25日12:00以降の実験・進行中計算のまとめ | 研究資料</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'none'; media-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><link rel="stylesheet" href="../../../../assets/guide.css"><link rel="stylesheet" href="../../../../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../assets/public.css"><script defer src="../../../../assets/vendor/katex/katex.min.js"></script><script defer src="../../../../assets/math.js"></script><script defer src="../../../../assets/navigation.js"></script></head><body><header class="public-header"><a href="../../../../index.html">研究資料</a><small>テキスト版</small></header><div class="public-layout"><aside class="public-side"><details class="mobile-nav" open><summary>目次・ページを選ぶ</summary><nav><details open><summary>結果を見る</summary><a href="summary-20261125.html" aria-current="page">11/25以降の実験まとめ</a><a href="results.html">実験結果一覧</a><a href="clean-word-ig.html">クリーン単語IG：10発話</a><a href="cross-asr.html">別ASR：1000発話・5条件</a><a href="token-word-ig.html">トークン毎のIG計算の結果：10音声</a><a href="utterances.html">音声・メル比較（サーバ版）</a><a href="positive-fractions-pilot.html">正IG90・85・80：10音声</a><a href="positive-ig95.html">正のIG95・1000件比較</a><a href="main1000-results.html">1000件・IG＋DeepFilterNet3</a></details><details open><summary>研究を進める</summary><a href="token-extraction-hypothesis.html">トークンIG抽出の仮説と先行研究</a><a href="plan.html">研究計画</a><a href="advice.html">助言集</a><a href="advice-response.html">助言への対応</a></details><details open><summary>学ぶ</summary><a href="../../guide/index.html">手引き・全18章</a><a href="denoising-history.html">ノイズ除去の歴史</a><a href="score.html">Fとセル寄与</a></details><details open><summary>過去の研究</summary><a href="../../../asr_prosody_probe/index.html">初期の解析基盤</a><a href="../../../whisper_pause_attention/index.html">pause・attention</a><a href="../../../whisper_pause_attention/reports/internal_pause_experiment_report.html">pause実験レポート</a><a href="../../../../SR/index.html">旧音声認識実験</a></details><details><summary>手引きの章一覧</summary><a href="../../guide/index.html">音から、モデルの判断と研究結果まで</a><a href="../../guide/audio.html">波形からメル特徴へ：音声の基礎</a><a href="../../guide/transformer.html">Transformer：Q・K・Vから内部計算を読む</a><a href="../../guide/whisper.html">Whisper：音から文字までの道筋</a><a href="../../guide/pipeline.html">今回の処理：SNRからIG95マスクまで</a><a href="../../guide/xai/index.html">XAI：問いから手法を選ぶ</a><a href="../../guide/xai/ig.html">Integrated Gradients（IG）を理解する</a><a href="../../guide/reconstruction.html">メルの表から音声へ：近似逆変換と位相</a><a href="../../guide/evaluation.html">3つの評価：音の近さ、文字の誤り、固定文のスコア</a><a href="../../guide/xai/shap.html">SHAP：特徴の組合せを公平に比較する</a><a href="../../guide/xai/lime.html">LIME：入力の近くで簡単な説明モデルを作る</a><a href="../../guide/xai/grad-cam.html">Grad-CAM：内部の特徴から粗い場所の地図を作る</a><a href="../../guide/xai/occlusion.html">Occlusion：領域を置き換えて差を見る</a><a href="../../guide/xai/saliency.html">Saliency：入力への小さな変化に対する感度</a><a href="../../guide/xai/other.html">その他のXAIとattentionの読み方</a><a href="../../guide/analysis.html">XAI以外から研究を確かめる</a><a href="../../guide/glossary.html">用語集：式を読むための基礎</a><a href="../../guide/sources.html">出典・実装との対応</a></details></nav></details></aside><main class="public-main" id="main"><h1 id="11251200">11月25日12:00以降の実験・進行中計算のまとめ</h1>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11月25日12:00以降の実験・進行中計算のまとめ | 研究資料</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'none'; media-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><link rel="stylesheet" href="../../../../assets/guide.css"><link rel="stylesheet" href="../../../../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../assets/public.css"><script defer src="../../../../assets/vendor/katex/katex.min.js"></script><script defer src="../../../../assets/math.js"></script><script defer src="../../../../assets/navigation.js"></script></head><body><header class="public-header"><a href="../../../../index.html">研究資料</a><small>テキスト版</small></header><div class="public-layout"><aside class="public-side"><details class="mobile-nav" open><summary>目次・ページを選ぶ</summary><nav><details open><summary>結果を見る</summary><a href="thesis-story-and-slides.html">卒業研究の全体構成・発表案</a><a href="summary-20261125.html" aria-current="page">11/25以降の実験まとめ</a><a href="results.html">実験結果一覧</a><a href="clean-word-ig.html">クリーン単語IG：10発話</a><a href="cross-asr.html">別ASR：1000発話・5条件</a><a href="token-word-ig.html">トークン毎のIG計算の結果：10音声</a><a href="utterances.html">音声・メル比較（サーバ版）</a><a href="positive-fractions-pilot.html">正IG90・85・80：10音声</a><a href="positive-ig95.html">正のIG95・1000件比較</a><a href="main1000-results.html">1000件・IG＋DeepFilterNet3</a></details><details open><summary>研究を進める</summary><a href="token-extraction-hypothesis.html">トークンIG抽出の仮説と先行研究</a><a href="plan.html">研究計画</a><a href="advice.html">助言集</a><a href="advice-response.html">助言への対応</a></details><details open><summary>学ぶ</summary><a href="../../guide/index.html">手引き・全18章</a><a href="denoising-history.html">ノイズ除去の歴史</a><a href="score.html">Fとセル寄与</a></details><details open><summary>過去の研究</summary><a href="../../../asr_prosody_probe/index.html">初期の解析基盤</a><a href="../../../whisper_pause_attention/index.html">pause・attention</a><a href="../../../whisper_pause_attention/reports/internal_pause_experiment_report.html">pause実験レポート</a><a href="../../../../SR/index.html">旧音声認識実験</a></details><details><summary>手引きの章一覧</summary><a href="../../guide/index.html">音から、モデルの判断と研究結果まで</a><a href="../../guide/audio.html">波形からメル特徴へ：音声の基礎</a><a href="../../guide/transformer.html">Transformer：Q・K・Vから内部計算を読む</a><a href="../../guide/whisper.html">Whisper：音から文字までの道筋</a><a href="../../guide/pipeline.html">今回の処理：SNRからIG95マスクまで</a><a href="../../guide/xai/index.html">XAI：問いから手法を選ぶ</a><a href="../../guide/xai/ig.html">Integrated Gradients（IG）を理解する</a><a href="../../guide/reconstruction.html">メルの表から音声へ：近似逆変換と位相</a><a href="../../guide/evaluation.html">3つの評価：音の近さ、文字の誤り、固定文のスコア</a><a href="../../guide/xai/shap.html">SHAP：特徴の組合せを公平に比較する</a><a href="../../guide/xai/lime.html">LIME：入力の近くで簡単な説明モデルを作る</a><a href="../../guide/xai/grad-cam.html">Grad-CAM：内部の特徴から粗い場所の地図を作る</a><a href="../../guide/xai/occlusion.html">Occlusion：領域を置き換えて差を見る</a><a href="../../guide/xai/saliency.html">Saliency：入力への小さな変化に対する感度</a><a href="../../guide/xai/other.html">その他のXAIとattentionの読み方</a><a href="../../guide/analysis.html">XAI以外から研究を確かめる</a><a href="../../guide/glossary.html">用語集：式を読むための基礎</a><a href="../../guide/sources.html">出典・実装との対応</a></details></nav></details></aside><main class="public-main" id="main"><h1 id="11251200">11月25日12:00以降の実験・進行中計算のまとめ</h1>
+<div class="jump-banner">
+<div>
+<strong>卒業研究の全体ストーリー・研究発表スライド構成案はこちら</strong><br/>
+<span>初期1,000件実験から今回の実験・進行中計算までを一本の筋道でつないだ解説と、全18枚の発表スライド構成案へ進めます。</span>
+</div>
+<a class="jump-btn" href="thesis-story-and-slides.html">卒業研究の全体構成・発表スライド案を見る →</a>
+</div>
 <div class="meta-banner">
-<p><strong>対象範囲：</strong>2026年11月25日（水）12:00（日本時間）から 2026年11月29日（日）10:16（日本時間・確認時点）までに完了した実験・計算と、現在も計算中または未完了の項目。</p>
+<p><strong>対象範囲：</strong>2026年11月25日（水）12:00（日本時間）から 2026年11月29日（日）20:41（日本時間・更新確認時点）までに完了した実験・計算と、現在も計算中または未完了の項目。</p>
 <p><strong>11月25日 12:00以前の記録との境界：</strong>同日午前に完了していた「保存済み1000発話の声優勢度解析（10:53完了、<a href="source-dominance.html">詳細</a>）」および「同一発話・同一雑音5組×4段階の混合比操作（11:26完了、<a href="controlled-snr.html">詳細</a>）」、ならびに同日午前のゼミ発表（<code>seminar-20261125-v2</code>）は、本ページの実験群を設計する<strong>出発点（12:00以前の前提）</strong>として区別しています。</p>
 </div>
 <p>雑音が混じった音声から、音声認識AI（ASR）が「文字起こしの手がかりにした部分」だけを残して音を作り直すと、雑音が消えて文字起こしも正確になるでしょうか。このページでは、音声認識（ASR）や説明可能AI（XAI）に詳しくない方でも全体の流れを追えるよう、各実験を <strong>「① なぜ行ったのか → ② 何を確かめるために何を測ったのか → ③ 結果はどうだったか、どう読めばよいか」</strong> の順に整理しています。</p>
@@ -57,7 +64,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 <div class="roadmap-step is-running">
 <strong><a href="#exp6">実験6：採用設定（97%/90%）での10手法×4モデル本実験</a></strong> <span class="st-badge st-running">計算中</span><br/>
-11/28 16:35開始・11/29 05:35復旧検証完了 → 現在 <code>confirm</code> 段階を実行中（72/240組完了）。未実施・手動確認待ち項目も併記。
+11/28 16:35開始・11/29 05:35復旧検証完了 → <code>confirm</code>・<code>old</code>・<code>new</code> まで完了し、現在最終 <code>observe</code> 段階を実行中。未実施・手動確認待ち項目も併記。
 </div>
 </div>
 <div class="roadmap-lane">
@@ -122,7 +129,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <td><strong>計算中・未完了</strong></td>
 <td><strong><a href="#exp6">実験6</a></strong> 採用設定での追加①〜③本実験＋未完了項目</td>
 <td>11/28 16:35開始 → <strong>実行中</strong></td>
-<td>復旧検証・<code>dev</code> 48/48組完了、<code>confirm</code> <strong>72/240組</strong>進行中、<code>old</code>/<code>new</code>/<code>observe</code> 待機。DeepLIFT/LRP未実施、手動区間確認待ち</td>
+<td>復旧検証・<code>dev</code> 48・<code>confirm</code> 240・<code>old</code> 20・<code>new</code> 120組すべて完了、最終 <code>observe</code>（4,000組）進行中。DeepLIFT/LRP未実施、手動区間確認待ち</td>
 <td><a href="advisor-xai-tuned.html">設定選定と本実験</a></td>
 </tr>
 </tbody>
@@ -570,8 +577,8 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <p>実験2では「上位60%保持」という削りすぎの設定だったため全手法でCERが悪化し、対象も5手法のみでした。そこで実験3で選定した<strong>各手法の最良設定（絶対IG 97%・正IG 97%・その他8手法 90%保持）</strong>を固定した上で、別の確認用発話・SNR操作データ・既存1,000件に対して <strong>10種類のXAI手法 × 4種類の生成ASR</strong> を適用し、「適切な保持率のもとで ①絶対IGを上回るXAI手法はあるか、②混合音よりCERが改善するモデル×SNR条件は広がるか、③声の優勢度の変化に重要度と実波形ゲインが追従するか」を最終検証しています。</p>
 </div>
 <div class="qa-block qa-what">
-<span class="qa-label">② 確認できた現在の進捗と、関連する未完了・未実施項目（2026-11-29 10:16 JST 時点）</span>
-<p>2026年11月29日 05:28ごろ、先行計算中に再構成評価の保存処理で保持面積項目（<code>area</code>）が重複する不具合が見つかったためワーカーを一旦停止し、元コードの署名を保った復旧パッチ（<code>.recovery-20261129</code>）を作成しました。固定混合条件で4モデル×全10手法＋全保持対照の再構成音とReazon認識の読戻し検証に合格したのち（05:35完了）、本サーバー（A100 GPU 4枚、<code>tmux: advisor-xai-tuned</code>）で本処理を再開・継続しています。全計算の完了後には待機中の <code>advisor-xai-finalize</code> が自動で集計検算・HTML更新・公開版検査へ進む構成です。</p>
+<span class="qa-label">② 確認できた現在の進捗と、関連する未完了・未実施項目（2026-11-29 20:41 JST 時点）</span>
+<p>2026年11月29日 05:28ごろ、先行計算中に再構成評価の保存処理で保持面積項目（<code>area</code>）が重複する不具合が見つかったためワーカーを一旦停止し、元コードの署名を保った復旧パッチ（<code>.recovery-20261129</code>）を作成しました。固定混合条件で4モデル×全10手法＋全保持対照の再構成音とReazon認識の読戻し検証に合格したのち（05:35完了）、本サーバー（A100 GPU 4枚、<code>tmux: advisor-xai-tuned</code>）で本処理を再開・継続しています。20:41時点で確認用・混ぜ直し実験（<code>dev</code>・<code>confirm</code>・<code>old</code>・<code>new</code>）まですべて完了し、最終の <code>observe</code> 段階を実行中です。全計算の完了後には待機中の <code>advisor-xai-finalize</code> が自動で集計検算・HTML更新・公開版検査へ進む構成です。</p>
 <div aria-label="20261128_tuned_v2 の段階別進捗" class="stage-list">
 <div class="stage-item">
 <strong>1. <code>tune</code>（設定選定）</strong>
@@ -585,23 +592,23 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 <div class="stage-item">
 <strong>3. <code>confirm</code>（追加①・②確認）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:30%"></div></div>
-<span><strong>72 / 240 組計算中</strong>（30.0%）</span>
+<div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
+<span><strong>240 / 240 組完了</strong>（1,440混合）</span>
 </div>
 <div class="stage-item">
 <strong>4. <code>old</code>（旧5組×4SNR）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:0%"></div></div>
-<span><strong>0 / 20 組待機中</strong>（80混合）</span>
+<div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
+<span><strong>20 / 20 組完了</strong>（80混合）</span>
 </div>
 <div class="stage-item">
 <strong>5. <code>new</code>（新30組×4SNR）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:0%"></div></div>
-<span><strong>0 / 120 組待機中</strong>（480混合）</span>
+<div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
+<span><strong>120 / 120 組完了</strong>（480混合）</span>
 </div>
 <div class="stage-item">
 <strong>6. <code>observe</code>（既存1,000混合）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:0%"></div></div>
-<span><strong>0 / 4,000 組待機中</strong></span>
+<div class="stage-bar"><div class="stage-fill-run" style="width:1%"></div></div>
+<span><strong>計算開始（0 / 4,000 組〜）</strong></span>
 </div>
 </div>
 <div class="table-scroll"><table>
@@ -615,8 +622,8 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <tbody>
 <tr>
 <td><strong>採用設定での追加①〜③本実験（<code>20261128_tuned_v2</code>）</strong></td>
-<td><strong>GPU 4枚で計算継続中</strong></td>
-<td><code>dev</code> 48/48組完了に続き、<code>confirm</code> 72/240組まで保存済み。本実験全体の集計表は <code>COMPUTE_DONE</code> 後に確定するため、現時点の <a href="advisor-xai-tuned.html">詳細ページ</a> 本実験欄は <code>n=0</code>（未集計）と表示されています。</td>
+<td><strong>GPU 4枚で最終段階を計算中</strong></td>
+<td><code>dev</code> 48/48・<code>confirm</code> 240/240・<code>old</code> 20/20・<code>new</code> 120/120組まで保存済みで、残る <code>observe</code>（4,000組）を実行中。本実験全体の集計表は <code>COMPUTE_DONE</code> 後に確定するため、現時点の <a href="advisor-xai-tuned.html">詳細ページ</a> 本実験欄は <code>n=0</code>（未集計）と表示されています。</td>
 </tr>
 <tr>
 <td><strong>別計算機（<code>virtus</code> V100S）ワーカー追加検証</strong></td>
@@ -738,5 +745,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <li><strong>「単語の発音位置を見つける力」では摂動系XAI（Occlusion・SHAP・LIME）がIGの2倍以上鋭い（実験4・5）：</strong><br/>
    単語別IGでは対象語の発話区間への集中度が約1.4〜1.8倍にとどまったのに対し、実際に区画を隠す <strong>Occlusion（3.53倍）・SHAP（3.43倍）・LIME（3.34倍）</strong> は発話区間に明確に集中しました。ただし「90〜97%を残す全体向け設定」のままでは区間外の音も約8割残るため、位置特定と音声切り出しは切り分けて設計する必要があります。</li>
 <li><strong>現在の計算完了待ちと次の確認（実験6）：</strong><br/>
-   選定済みの最良保持率（IG 97%・他 90%）を使った <strong>10手法×4モデルの本実験（<code>20261128_tuned_v2</code>）</strong> が現在 <code>confirm</code> 段階（72/240組）を計算中です。完了後に自動で出力される追加①〜③の実測表を、上のダミー図6-A・模式図6-Bの比較軸に沿って読み解くことで、XAI手法間の最終比較が完了します。</li>
-</ol><footer class="public-footer"><a href="../../../../index.html">研究資料の入口</a> · 画像・音声を省いた公開用テキスト版</footer></main></div></body></html>
+   選定済みの最良保持率（IG 97%・他 90%）を使った <strong>10手法×4モデルの本実験（<code>20261128_tuned_v2</code>）</strong> は <code>confirm</code>・<code>old</code>・<code>new</code> まで完了し、現在最終段階の <code>observe</code>（4,000組）を計算中です。完了後に自動で出力される追加①〜③の実測表を、上のダミー図6-A・模式図6-Bの比較軸に沿って読み解くことで、XAI手法間の最終比較が完了します。</li>
+</ol>
+<div class="jump-banner">
+<div>
+<strong>卒業研究としての全体整理と研究発表スライド構成案へ進む</strong><br/>
+<span>これまでの全実験を「なぜ行ったか → 何を測ったか → 結果と読み方」でつないだ総括と、全18枚の発表スライド設計案をまとめています。</span>
+</div>
+<a class="jump-btn" href="thesis-story-and-slides.html">卒業研究の全体構成・発表スライド案を見る →</a>
+</div><footer class="public-footer"><a href="../../../../index.html">研究資料の入口</a> · 画像・音声を省いた公開用テキスト版</footer></main></div></body></html>
