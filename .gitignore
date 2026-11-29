@@ -31,6 +31,8 @@
 *.mp4
 *.mov
 *.png
+!ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/
+!ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/*.png
 *.jpg
 *.jpeg
 *.gif

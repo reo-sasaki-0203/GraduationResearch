@@ -5,6 +5,9 @@ from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from bs4 import BeautifulSoup
 
+RICH_PAGES={'ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html','ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html'}
+RICH_MEDIA_PREFIX='ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/'
+
 def check(root):
  root=Path(root).resolve();manifest=json.loads((root/'manifest.json').read_text());errors=[];links=0;soups={}
  def soup(path):
@@ -15,14 +18,16 @@ def check(root):
   if not p.is_file():errors.append('Missing '+name);continue
   if hashlib.sha256(p.read_bytes()).hexdigest()!=meta['sha256']:errors.append('Unexpected change '+name)
   if p.stat().st_size>=100*1024*1024:errors.append('File exceeds GitHub limit '+name)
-  if p.suffix in {'.png','.jpg','.jpeg','.gif','.svg','.mp3','.wav','.mp4','.pdf','.npy','.npz','.bin','.safetensors'}:errors.append('Disallowed media/data '+name)
+  allowed_rich_png=p.suffix=='.png' and name.startswith(RICH_MEDIA_PREFIX)
+  if not allowed_rich_png and p.suffix in {'.png','.jpg','.jpeg','.gif','.svg','.mp3','.wav','.mp4','.pdf','.npy','.npz','.bin','.safetensors'}:errors.append('Disallowed media/data '+name)
   if p.suffix not in {'.html','.md'}:continue
   text=p.read_text()
   for pattern in [r'data:(?:image|audio|video)/',r'/home/(?:data|lab)/',r'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----',r'\bgh[pousr]_[A-Za-z0-9]{25,}',r'github_pat_[A-Za-z0-9_]{25,}',r'\bhf_[A-Za-z0-9]{25,}']:
    if re.search(pattern,text):errors.append('Excluded information in '+name+' ('+pattern+')')
   if p.suffix!='.html':continue
   s=soup(p)
-  if s.select('audio,video,img,iframe,object,embed,canvas,svg'):errors.append('Media/UI remains '+name)
+  media_sel='audio,video,iframe,object,embed,canvas,svg' if name in RICH_PAGES else 'audio,video,img,iframe,object,embed,canvas,svg'
+  if s.select(media_sel):errors.append('Media/UI remains '+name)
   if not s.find('meta',attrs={'name':'viewport'}):errors.append('Missing viewport '+name)
   for tag in s.select('[href],[src]'):
    raw=tag.get('href',tag.get('src'));u=urlsplit(raw)

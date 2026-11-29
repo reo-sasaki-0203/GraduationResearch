@@ -9,7 +9,7 @@
 </div>
 
 <div class="meta-banner">
-<p><strong>このページの位置づけ：</strong>2026年10月の主実験（1,000発話）から 2026年11月29日 20:41（日本時間・確認時点）までの保存済み実測と現在進行中の計算を踏まえ、<strong>① 卒業研究全体を一本の筋道として理解できるストーリー整理</strong> と、<strong>② 音声認識（ASR）や説明可能AI（XAI）に詳しくない聴衆に向けた研究発表スライド構成案</strong> をまとめたページです。</p>
+<p><strong>このページの位置づけ：</strong>2026年10月の主実験（1,000発話）から 2026年11月29日 21:42（日本時間・確認時点）までの保存済み実測と現在進行中の計算を踏まえ、<strong>① 卒業研究全体を一本の筋道として理解できるストーリー整理</strong> と、<strong>② 音声認識（ASR）や説明可能AI（XAI）に詳しくない聴衆に向けた研究発表スライド構成案</strong> をまとめたページです。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
 <p><strong>記述の原則：</strong>研究目的と仮説の枠組みは本人の発表資料（<code>seminar-20261125-v2</code> 等）に基づき、全体の章立て・スライド配分は実測結果を踏まえた構成案として整理しています。未完了の実験や模式図・ダミー図は実測値と明確に区別しています。</p>
 </div>
 
@@ -156,6 +156,19 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルで「混合音 → IG再構成 → DeepFilterNet3」とバーが短くなっている（元音声に近づいている）のに、右パネルでは逆に「混合音（7.7% / 13.6%）」が一番短く、加工した3条件はすべてバーが伸びている（誤字が増えている）対比に注目してください。<strong>「音響的に元音声へ近づくこと」と「AIが文字を正しく読めること」は一致しない</strong>という重要な事実が分かり、ここから「なぜIG再構成はうまくいかなかったのか？」を解き明かすPhase 2以降が始まりました。（※元64点IGの数値品質合格は287/1,000件であり、品質と加工の影響を切り分ける必要もありました。）
 </div>
 </div>
+
+<div class="public-keep-media">
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/comparisons/deepfilternet3/main1000_20261010_dfn3_v1/figures/overall_audio_asr_metrics.png"></a>
+<figcaption><strong>実測グラフ（1,000件4条件）：</strong>メルMAE・SI-SDRでは改善するのに平均CERが悪化する逆転（タップで原寸拡大）。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/comparisons/cross_asr/main1000_20261117_reazon_v1/plots/paired_cer_difference.png"></a>
+<figcaption><strong>実測グラフ（別ASR評価）：</strong>0点線より右（正）が悪化。Whisperだけでなく独立評価器Reazonでも全加工条件でCERが悪化。</figcaption>
+</figure>
+</div>
+</div>
 </div>
 </section>
 
@@ -218,6 +231,19 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 <div class="fig-guide">
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルの「絶対IG95（+14.29 pp）」と「エネルギー上位（+4.49 pp）」の差（+9.79 pp）に注目してください。ただ音が大きい場所を残すよりも、ASRの寄与度（IG）を使う方が明らかに人間の声を優先して捉えています（品質合格287件でも未達713件でも相関は 0.310 / 0.307 と一致）。つまり<strong>「場所選び自体は成功しているのに、0か1かで切り抜く加工や条件によって文字認識が損なわれている」</strong>と原因を1段深く絞り込むことができました。
+</div>
+</div>
+
+<div class="public-keep-media">
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/analyses/source_dominance/main1000_20261125_v1/dominance.png"></a>
+<figcaption><strong>実測グラフ（1,000件の声優勢度解析）：</strong>左は同面積マスク3種の保持差J、右は雑音群別の保持差とSI-SDR改善量の分布。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_extensions/20261125_v1/report-media/original-c-control.png"></a>
+<figcaption><strong>実測グラフ（同一5組×4段階SNR操作）：</strong>同じ声と雑音でSNRを −10〜+20 dB に変えたときの優勢度相関とCER変化。</figcaption>
+</figure>
 </div>
 </div>
 </div>
@@ -288,6 +314,19 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルの「全保持（30.0%）」が混合音（31.3%）より悪化していないことから、<strong>音を画像にして戻す逆変換自体は悪犯人ではなく、「40%もの面積を一気にゼロにする削りすぎ（60%保持）」が声を壊していた</strong>ことが分かります。そして右パネルから、<strong>雑音が声より強い過酷な条件（−5 dB、特に定常的な白色雑音）では、実際に第三者ASR（Reazon）の文字起こしを改善できる</strong>という本研究初の明確なプラス効果が得られました。
 </div>
 </div>
+
+<div class="public-keep-media">
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_extensions/20261125_v1/report-media/original-a.png"></a>
+<figcaption><strong>実測グラフ（案①）：</strong>介入AUCが高くても60%再構成ではCERが悪化。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_extensions/20261125_v1/report-media/original-b-snr.png"></a>
+<figcaption><strong>実測グラフ（案②）：</strong>−5 dBでは全4生成ASRでReazon CERが混合音より改善（特にLaboroTV −3.99 pp）。</figcaption>
+</figure>
+</div>
+</div>
 </div>
 </section>
 
@@ -334,8 +373,21 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 <div class="stage-item">
 <strong>6. <code>observe</code>（既存1,000混合）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:1%"></div></div>
-<span><strong>計算開始（0 / 4,000 組〜）</strong></span>
+<div class="stage-bar"><div class="stage-fill-run" style="width:4.7%"></div></div>
+<span><strong>188 / 4,000 組計算中</strong>（4.7%）</span>
+</div>
+</div>
+
+<div class="public-keep-media">
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/settings-ig.png"></a>
+<figcaption><strong>選定完了グラフ（IG 2手法）：</strong>97%保持で平均CERが最小化（絶対IG 33.39%）。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/settings-others.png"></a>
+<figcaption><strong>選定完了グラフ（非IG 8手法）：</strong>全8手法で90%保持が平均CER最小となり採用。</figcaption>
+</figure>
 </div>
 </div>
 </div>
@@ -443,6 +495,23 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 <div class="fig-guide">
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルで <strong>Occlusion・SHAP・LIME（約3.3〜3.5倍）</strong> と <strong>IG・勾配系（約1.4倍）</strong> の鮮やかな差に注目してください。Transformer型ASRは文全体の文脈を使って予測するため、微分（IG・勾配）をとると前後の時間帯にも広く寄与が流れます。しかし「実際にその時間帯の音を隠すと対象語の確率がどれだけ落ちるか（摂動系）」を測れば、<strong>モデルが対象語の発音位置をきちんと捉えている</strong>ことが分かります。一方、右パネルから、発話全体用の「90%保持」をそのまま使うと残り93%の時間帯も大半が残ってしまうため、<strong>「単語位置の特定（Occlusion/SHAPが有効）」と「単語音声の切り出し（狭い時間窓や全文との差分マスクが必要）」は役割を分けて設計すべき</strong>という明確な結論が得られます。（※Whisperで公式スコア照合差を超えた63単位×10手法＝630件＋Grad-CAM 11件の計641件は失敗として除外、またCTC自動境界の手動確認・聴取判定は残課題として明記します。）
+</div>
+</div>
+
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="../../results/comparisons/word_xai/mixed10_20261128_v1/concentration.png"></a>
+<figcaption><strong>実測グラフ（Slide 14用メイン図）：</strong>10種類のXAI手法による発話区間への集中度分布（Occlusion・SHAP・LIMEが突出）。</figcaption>
+</figure>
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/comparisons/word_xai/mixed10_20261128_v1/coffee/occlusion.png"></a>
+<figcaption><strong>実測グラフ（「コーヒー」Occlusion）：</strong>1回目（緑帯）・2回目（橙帯）の狙った方の区間に重要度が集中。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/comparisons/word_xai/mixed10_20261128_v1/coffee/ig_abs.png"></a>
+<figcaption><strong>実測グラフ（「コーヒー」絶対IG）：</strong>微分・経路積分では文脈全体にわたって重要度が分散。</figcaption>
+</figure>
 </div>
 </div>
 </div>
