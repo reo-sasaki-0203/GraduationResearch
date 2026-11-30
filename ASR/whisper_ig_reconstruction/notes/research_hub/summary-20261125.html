@@ -7,7 +7,7 @@
 <a class="jump-btn" href="thesis-story-and-slides.html">卒業研究の全体構成・発表スライド案を見る →</a>
 </div>
 <div class="meta-banner">
-<p><strong>対象範囲：</strong>2026年11月25日（水）12:00（日本時間）から 2026年11月30日 21:20（日本時間・更新確認時点）までの実験・計算まとめ。実験2・実験6の「追加③（声の優勢度への追従）」は、音量比（SNR）を従来の4段階から <strong>−15 dB〜+30 dB（5 dB刻み・全10段階）</strong> へ拡張しています。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
+<p><strong>対象範囲：</strong>2026年11月25日（水）12:00（日本時間）から 2026年12月01日 03:34（日本時間・更新確認時点）までの実験・計算まとめ。実験2・実験6の「追加③（声の優勢度への追従）」は、音量比（SNR）を従来の4段階から <strong>−15 dB〜+30 dB（5 dB刻み・全10段階）</strong> へ拡張しています。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
 <p><strong>11月25日 12:00以前の記録との境界：</strong>同日午前に完了していた「保存済み1000発話の声優勢度解析（10:53完了、<a href="source-dominance.html">詳細</a>）」および「同一発話・同一雑音5組×4段階の混合比操作（11:26完了、<a href="controlled-snr.html">詳細</a>）」、ならびに同日午前のゼミ発表（<code>seminar-20261125-v2</code>）は、本ページの実験群を設計する<strong>出発点（12:00以前の前提）</strong>として区別しています。</p>
 </div>
 <p>雑音が混じった音声から、音声認識AI（ASR）が「文字起こしの手がかりにした部分」だけを残して音を作り直すと、雑音が消えて文字起こしも正確になるでしょうか。このページでは、音声認識（ASR）や説明可能AI（XAI）に詳しくない方でも全体の流れを追えるよう、各実験を <strong>「① なぜ行ったのか → ② 何を確かめるために何を測ったのか → ③ 結果はどうだったか、どう読めばよいか」</strong> の順に整理しています。</p>
@@ -55,7 +55,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 11/25 15:55〜11/27 07:22 · 遮蔽や別基準IGの比較（案①）と、4生成ASR×3段階SNRでの比較（案②）。強い雑音（−5 dB）×旧世代ASRでCER改善を確認。
 </div>
 <div class="roadmap-step">
-<strong><a href="#exp2">実験2：4モデル×非IG手法への拡張（追加①〜③：10段階SNR）</a></strong> <span class="st-badge st-running">10段階拡張中</span><br/>
+<strong><a href="#exp2">実験2：4モデル×非IG手法への拡張（追加①〜③：10段階SNR）</a></strong> <span class="st-badge st-done">完了</span><br/>
 11/25 17:48開始 · 上位60%保持で4モデルに非IG 3手法を展開、追加③を −15〜+30 dB（5 dB刻み・10段階）へ拡張。正IG・絶対IGは全SNRで声の位置に集中。
 </div>
 <div class="roadmap-step">
@@ -64,7 +64,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 <div class="roadmap-step is-running">
 <strong><a href="#exp6">実験6：採用設定（97%/90%）での10手法×4モデル本実験（10段階SNR）</a></strong> <span class="st-badge st-running">計算中</span><br/>
-11/28 16:35開始 → 実行中 · <code>confirm</code> 完了、追加③の10段階SNR（−15〜+30 dB）と最終 <code>observe</code>（3600/4,000組）を実行中。
+11/28 16:35開始 → 実行中 · <code>confirm</code> 完了、追加③の10段階SNR（−15〜+30 dB）と最終 <code>observe</code>（4000/4,000組）を実行中。
 </div>
 </div>
 <div class="roadmap-lane">
@@ -98,10 +98,10 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <td><a href="advisor-followups.html">追試詳細</a></td>
 </tr>
 <tr>
-<td><strong>拡張計算中</strong></td>
+<td><strong>完了</strong></td>
 <td><strong><a href="#exp2">実験2</a></strong> 4モデル×非IG手法の拡張比較（追加①〜③：−15〜+30 dB 10段階）</td>
 <td>11/25 17:48開始（10段階拡張含む）</td>
-<td>確認60・既存1,000件完了、追加③の10段階SNR拡張（0/35組）を実行中</td>
+<td>開発12・確認60・10段階混ぜ直し35組（−15〜+30 dB、350混合）・既存1,000件すべて完了</td>
 <td><a href="advisor-results.html">先行・追加結果</a></td>
 </tr>
 <tr>
@@ -129,7 +129,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <td><strong>計算中・未完了</strong></td>
 <td><strong><a href="#exp6">実験6</a></strong> 採用設定での追加①〜③本実験（−15〜+30 dB 10段階）</td>
 <td>11/28 16:35開始 → <strong>実行中</strong></td>
-<td><code>dev</code> 48・<code>confirm</code> 240完了、10段階 <code>old</code>/<code>new</code>（0/1,400条件）と <code>observe</code>（3600/4,000組）進行中</td>
+<td><code>dev</code> 48・<code>confirm</code> 240完了、10段階 <code>old</code>/<code>new</code>（0/1,400条件）と <code>observe</code>（4000/4,000組）進行中</td>
 <td><a href="advisor-xai-tuned.html">設定選定と本実験</a></td>
 </tr>
 </tbody>
@@ -258,12 +258,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <hr/>
 <section class="exp-card" id="exp2">
 <div class="exp-head">
-<span class="exp-meta">実験2 · 2026-11-25 17:48 〜 2026-11-28 14:51 JST · 保存先: <code>results/analyses/advisor_extensions/20261125_v1</code></span>
-<h2>実験2：4モデル×非IG手法への拡張比較（追加①・②・③） <span class="st-badge st-done">完了</span></h2>
+<span class="exp-meta">実験2 · 2026-11-25 17:48開始（追加③ 10段階拡張を含む） · 保存先: <code>results/analyses/advisor_extensions/20261125_v1</code>（10段階: <code>snr10/</code>）</span>
+<h2>実験2：4モデル×非IG手法への拡張比較（追加①・②・③：−15〜+30 dB 10段階） <span class="st-badge st-done">完了</span></h2>
 </div>
 <div class="qa-block qa-why">
 <span class="qa-label">① なぜ行ったのか（背景と問い）</span>
-<p>実験1では「非IG手法の検証（案①）」が Whisper 1モデルだけに限られ、「複数モデルの検証（案②）」や「声の優勢度との対応（11/25午前の案③）」は IG だけに限られていました。そこで4つの生成ASRすべてに対して、<strong>無音・中央値基準の絶対IG／正IG</strong> と <strong>3つの非IG手法（入力勾配・入力×勾配・遮蔽）</strong> を共通条件（重要度上位60%の区画を残す）で揃えて実行し、①音の近さ（波形MAE）とCER、②5つの評価器での汎用性、③同じ場所の声の割合が増えたときの追従性を横断的に検証しました。</p>
+<p>実験1では「非IG手法の検証（案①）」が Whisper 1モデルだけに限られ、「複数モデルの検証（案②）」や「声の優勢度との対応（11/25午前の案③）」は IG だけに限られていました。そこで4つの生成ASRすべてに対して、<strong>無音・中央値基準の絶対IG／正IG</strong> と <strong>3つの非IG手法（入力勾配・入力×勾配・遮蔽）</strong> を共通条件（重要度上位60%の区画を残す）で揃えて実行し、①音の近さ（波形MAE）とCER、②5つの評価器での汎用性、③雑音と声の比を <strong>−15 dB から +30 dB まで 5 dB 刻み（全10段階）</strong> に変えたときに人の声のピクセル（区画）へ正IGなどの寄与が集まり追従するかを横断的に検証しました。</p>
 </div>
 <div class="qa-block qa-what">
 <span class="qa-label">② 何を確かめるために何を測ったのか（手順と指標）</span>
@@ -271,24 +271,23 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <ol class="slide-steps">
 <li><strong>追加①（4モデル×10条件の波形と認識）：</strong>確認60発話で上位60%の区画を残した線形メルから波形を再構成し、きれいな元音声との<strong>波形MAE（振幅の差）</strong>と Reazon の <strong>CER</strong> を同時に測る。</li>
 <li><strong>追加②（雑音・SNR・5評価器の交差）：</strong>確認60発話×（白色・交通）×（−5, 0, +10 dB）＝360混合を、生成4モデル＋Reazonの計5評価器すべてで自由認識し、混合音より誤字が減る組を探す。</li>
-<li><strong>追加③（声の優勢度への追従）：</strong>既存1,000件に加え、同じ声・同じ雑音で音量比だけを −10, 0, +10, +20 dB の4段階に振り直した<strong>新規30組（120混合）＋旧5組（20混合）</strong>を作成。同じ時刻・同じ音の高さの区画が「雑音優勢→声優勢」に変わったとき、重要度の割り当て（寄与シェア）も一緒に増えるかを順位相関で測る。</li>
+<li><strong>追加③（声の優勢度への集中と10段階追従）：</strong>既存1,000件に加え、同じ声・同じ雑音で声の音量を組内固定したまま音量比（SNR）を <strong>−15, −10, −5, 0, +5, +10, +15, +20, +25, +30 dB の10段階（5 dB刻み）</strong> に振り直した<strong>新規30組（300混合）＋旧5組（50混合）</strong>を作成。各SNRの中で声の優勢度 <span data-tex="q=S/(S+N)"></span> が高い区画に正IG等が集まりやすいか（順位相関 <span data-tex="\rho"></span>）と、同じ時刻・高さの区画が「雑音優勢→声優勢」に反転したとき寄与シェアも増えるか（10段階追従相関）を測る。</li>
 </ol>
 <div aria-label="実験2の処理フロー模式図" class="flow-chain">
-<div class="flow-node node-input">共通データ分割（確認60発話 ／ 新規混ぜ直し30組×4SNR ／ 既存1000件）</div>
+<div class="flow-node node-input">共通データ分割（確認60発話 ／ 新規30組×10段階SNR＝300混合・旧5組×10段階＝50混合 ／ 既存1000件）</div>
 <div class="flow-down">↓</div>
 <div class="flow-node node-model">4種類の生成ASR（Whisper・CSJ Trans・CSJ Conf・LaboroTV）</div>
 <div class="flow-down">↓</div>
 <div class="flow-node node-xai">絶対IG・正IG ＋ 非IG 3手法（入力勾配・入力×勾配・遮蔽）で上位60%保持</div>
 <div class="flow-down">↓</div>
-<div class="flow-node node-eval">追加① CERと波形MAE ／ 追加② 5評価器のΔCER ／ 追加③ 同一区画のSNR追従相関</div>
+<div class="flow-node node-eval">追加① CERと波形MAE ／ 追加② 5評価器のΔCER ／ 追加③ 10段階SNRの優勢度相関と同一区画追従</div>
 </div>
 </div>
 </div>
 <div class="qa-block qa-result">
-<p><strong>🔄 追加③の10段階拡張（−15〜+30 dB・5 dB刻み）：</strong>従来の4段階（−10, 0, +10, +20 dB）から <strong>−15, −10, −5, 0, +5, +10, +15, +20, +25, +30 dB の全10段階</strong>（旧5組50混合＋新規30組300混合＝計350混合）へ拡張計算を実行中です（現在 0 / 35 組完了、完了次第この欄の表とグラフが自動で10段階実測版へ更新されます）。</p>
 <span class="qa-label">③ 結果はどうだったか、どう読めばよいか</span>
 <div class="slide-headline">
-【結論】① 上位60%保持では、どの手法も元の混合音より波形誤差（MAE）は小さくなったが、文字誤り率（CER）は大幅に悪化し、非IG 3手法は絶対IGよりさらに +13.02〜+23.03 pp 悪化した。② 新規30組で同じ区画のSNRを上げたとき、IGは声の増加にわずかに正の追従を示したが、非IG 3手法は平均 −0.126〜−0.176 と逆向きに動いた。
+【結論】① 上位60%保持では、どの手法も元の混合音より波形誤差（MAE）は小さくなったが、文字誤り率（CER）は大幅に悪化し、非IG 3手法は絶対IGよりさらに +13.02〜+23.03 pp 悪化した。② −15〜+30 dB（5 dB刻み・10段階）の検証では、Whisper の正IGは全10段階すべてのSNRで人の声の位置に正の相関で集まり、4モデル平均の同一区画10段階追従でもIGは正に動いた一方、非IG 3手法は平均 −0.120〜−0.164 と逆向きに動いた。
 </div>
 <div class="fig-box">
 <div class="fig-top">
@@ -325,6 +324,40 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>「混合音」と「入力勾配」を左右で見比べてください。右の波形MAEでは入力勾配が 0.03162 と最も元音声に近づいていますが、左のCERは 31.30% → 58.42% へ大きく悪化しています。雑音と一緒に全体の音エネルギーを40%削ると「余分な振幅」が減ってMAEは下がりますが、同時に子音や母音の連続性も途切れるためです。一方、マスクを掛けずに往復変換だけ行う「全保持（30.00%）」は劣化しておらず、<strong>逆変換そのものではなく「上位60%だけ残す厳しいマスク」が悪化の主因</strong>であることが読み取れます。
 </div>
 </div>
+<div class="fig-box">
+<div class="fig-top">
+<span class="fig-title">図2-B（追加③ 新規30組・−15〜+30 dB 10段階）：SNRごとの「声の優勢度 q ↔ 正IG」相関と、同一区画の10段階追従</span>
+<span class="fig-tag tag-real">実測値（30組×10段階SNR＝300混合）</span>
+</div>
+<div class="dual-panels">
+<div class="chart-panel">
+<h4>Whisper：各SNR内での「声優勢度 q ↔ 正IG」順位相関 ρ</h4>
+<p class="chart-sub">プラスが大きいほど、そのSNR音の中で人の声が強い区画に正IGが集中</p>
+<div class="bar-row"><span class="bar-label">-15 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:52%"></div></div><span class="bar-val">0.313</span></div>
+<div class="bar-row"><span class="bar-label">-10 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:74%"></div></div><span class="bar-val">0.442</span></div>
+<div class="bar-row"><span class="bar-label">-5 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:78%"></div></div><span class="bar-val">0.469</span></div>
+<div class="bar-row"><span class="bar-label">0 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:79%"></div></div><span class="bar-val">0.474</span></div>
+<div class="bar-row"><span class="bar-label">+5 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:83%"></div></div><span class="bar-val">0.497</span></div>
+<div class="bar-row"><span class="bar-label">+10 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:88%"></div></div><span class="bar-val">0.528</span></div>
+<div class="bar-row"><span class="bar-label">+15 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:92%"></div></div><span class="bar-val">0.553</span></div>
+<div class="bar-row"><span class="bar-label">+20 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:94%"></div></div><span class="bar-val">0.567</span></div>
+<div class="bar-row"><span class="bar-label">+25 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:94%"></div></div><span class="bar-val">0.567</span></div>
+<div class="bar-row"><span class="bar-label">+30 dB</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:94%"></div></div><span class="bar-val">0.567</span></div>
+</div>
+<div class="chart-panel">
+<h4>4モデル平均：同一区画の10段階SNR追従相関 ρ（−15→+30 dB）</h4>
+<p class="chart-sub">同じ区画で声の割合が増えたとき、寄与シェアも増えれば緑（正）</p>
+<div class="bar-row"><span class="bar-label">正IG</span><div class="bar-track"><div class="bar-fill fill-good" style="width:13%"></div></div><span class="bar-val">+0.025</span></div>
+<div class="bar-row"><span class="bar-label">絶対IG</span><div class="bar-track"><div class="bar-fill fill-good" style="width:26%"></div></div><span class="bar-val">+0.052</span></div>
+<div class="bar-row"><span class="bar-label">入力勾配</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:60%"></div></div><span class="bar-val">−0.120</span></div>
+<div class="bar-row"><span class="bar-label">遮蔽</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:70%"></div></div><span class="bar-val">−0.141</span></div>
+<div class="bar-row"><span class="bar-label">入力×勾配</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:82%"></div></div><span class="bar-val">−0.164</span></div>
+</div>
+</div>
+<div class="fig-guide">
+<strong>🔍 どこに注目し、何を比較するか：</strong>左パネルを見ると、Whisper では −15 dB（0.313）から +30 dB（0.567）にかけて SNR が上がるほど正IGと声優勢度の順位相関が高まっています（他モデルを含む全10段階の数値は下の折りたたみ表と実測グラフを参照）。さらに右パネルの通り、同じ区画で雑音を減らしていったとき、正IG（+0.025）・絶対IG（+0.052）は声の増加に対して正の追従を保つのに対し、非IG 3手法はすべてマイナス（声が増えるほど別の区画へ寄与が逃げる）となっています。
+</div>
+</div>
 <div class="table-scroll">
 <div class="table-scroll"><table>
 <thead>
@@ -352,29 +385,46 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <td>60%保持では選定条件でも混合音に勝てず</td>
 </tr>
 <tr>
-<td><strong>追加③：新規30組での同一区画の寄与追従相関（n=30）</strong></td>
-<td><strong>−0.126</strong> (−0.154〜−0.100)</td>
-<td><strong>−0.176</strong> (−0.204〜−0.150)</td>
-<td><strong>−0.134</strong> (−0.159〜−0.110)</td>
-<td>声の割合が増えても、その区画の寄与割合は増加せず</td>
+<td><strong>追加③：新規30組・10段階（−15〜+30 dB）同一区画の寄与追従相関（n=30）</strong></td>
+<td><strong>−0.120</strong> (−0.146〜−0.094)</td>
+<td><strong>−0.164</strong> (−0.192〜−0.136)</td>
+<td><strong>−0.141</strong> (−0.165〜−0.117)</td>
+<td>10段階でも声の増加に寄与割合が追従せず</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p><strong>処理完了・数値品質・限界の区別：</strong>既存1,000件の観測では64点IGで Whisper と LaboroTV の品質未達率が4割を超えたため、規則に従い128点で再計算し、全4モデルで未達率4割未満（Whisper 394/1000、LaboroTV 105/1000、CSJ Transformer 90/1000、CSJ Conformer 78/1000）を満たしました。追加②の開発データでは29のモデル・混合組が経路照合基準を外れ、共通開発発話2件での条件選定となった制約があります。詳細は <a href="advisor-results.html">寄与度手法・認識器・混合比の実験結果</a> を参照してください。</p>
+<details>
+<summary>追加③ 新規30組・10段階SNR（−15〜+30 dB、5 dB刻み）の「声優勢度 q ↔ 寄与度」順位相関 ρ 一覧表を開く</summary>
+<div class="table-scroll">
+<div class="table-scroll"><table>
+<thead>
+<tr><th>対象・手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Whisper · 正IG</strong></td><td>0.313</td><td>0.442</td><td>0.469</td><td>0.474</td><td>0.497</td><td>0.528</td><td>0.553</td><td>0.567</td><td>0.567</td><td>0.567</td></tr><tr><td><strong>Whisper · 絶対IG</strong></td><td>0.346</td><td>0.494</td><td>0.529</td><td>0.536</td><td>0.561</td><td>0.592</td><td>0.613</td><td>0.622</td><td>0.618</td><td>0.613</td></tr><tr><td><strong>Whisper · 入力勾配</strong></td><td>0.387</td><td>0.476</td><td>0.422</td><td>0.369</td><td>0.305</td><td>0.231</td><td>0.182</td><td>0.175</td><td>0.200</td><td>0.205</td></tr><tr><td><strong>Whisper · 入力×勾配</strong></td><td>0.373</td><td>0.475</td><td>0.478</td><td>0.503</td><td>0.485</td><td>0.437</td><td>0.392</td><td>0.319</td><td>0.244</td><td>0.172</td></tr><tr><td><strong>Whisper · 遮蔽</strong></td><td>0.092</td><td>0.168</td><td>0.154</td><td>0.116</td><td>0.061</td><td>−0.048</td><td>−0.100</td><td>−0.153</td><td>−0.135</td><td>−0.163</td></tr><tr><td>4モデル平均 · 正IG</td><td>0.097</td><td>0.232</td><td>0.349</td><td>0.439</td><td>0.488</td><td>0.502</td><td>0.519</td><td>0.539</td><td>0.553</td><td>0.559</td></tr><tr><td>4モデル平均 · 絶対IG</td><td>0.084</td><td>0.227</td><td>0.346</td><td>0.433</td><td>0.480</td><td>0.492</td><td>0.510</td><td>0.533</td><td>0.549</td><td>0.553</td></tr><tr><td>4モデル平均 · 入力勾配</td><td>0.204</td><td>0.272</td><td>0.281</td><td>0.233</td><td>0.162</td><td>0.092</td><td>0.050</td><td>0.045</td><td>0.072</td><td>0.099</td></tr><tr><td>4モデル平均 · 入力×勾配</td><td>0.103</td><td>0.148</td><td>0.158</td><td>0.111</td><td>0.037</td><td>−0.049</td><td>−0.119</td><td>−0.168</td><td>−0.199</td><td>−0.210</td></tr><tr><td>4モデル平均 · 遮蔽</td><td>0.085</td><td>0.134</td><td>0.161</td><td>0.133</td><td>0.068</td><td>−0.040</td><td>−0.130</td><td>−0.172</td><td>−0.159</td><td>−0.153</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+<p><strong>処理完了・数値品質・限界の区別：</strong>開発12・確認60・10段階混ぜ直し35組（旧5組50混合＋新30組300混合）・既存1,000件すべて完了しています（初期4段階の出力も別保存で保全）。IGは未達率4割以上の群を128点以上へ引き上げて計算し、全モデルで未達率4割未満を満たしています。追加②の開発データでは29のモデル・混合組が経路照合基準を外れ、共通開発発話2件での条件選定となった制約があります。詳細は <a href="advisor-results.html">寄与度手法・認識器・混合比の実験結果</a> を参照してください。</p>
 <div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"><img alt="追加③ 新規30組・10段階SNRにおける正IGほか各手法の声優勢度相関と保持差J" decoding="async" loading="lazy" src="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"/></a>
+<figcaption><strong>実測グラフ（追加③ −15〜+30 dB・10段階の総括）：</strong>左から Whisper での「声優勢度 q ↔ 寄与度 相関 ρ」、4生成ASR平均での同相関 ρ、および「声・雑音保持差 J (pp)」。正IG（紫太線）と絶対IG（緑線）は全10段階で高い正の相関と保持差を維持。</figcaption>
+</figure>
 <div class="rich-plot-grid">
 <figure class="rich-plot">
 <a href="media-20261125/612538437625-additional-a-whisper.png"><img alt="追加① Whisperの手法別CERとMAE" decoding="async" loading="lazy" src="media-20261125/612538437625-additional-a-whisper.png"/></a>
 <figcaption><strong>実測グラフ（追加① Whisper）：</strong>上位60%保持における手法別のReazon CERと波形MAE。</figcaption>
 </figure>
 <figure class="rich-plot">
-<a href="media-20261125/8049f431bb55-additional-c-tracking.png"><img alt="追加③ 同一タイルのSNR応答" decoding="async" loading="lazy" src="media-20261125/8049f431bb55-additional-c-tracking.png"/></a>
-<figcaption><strong>実測グラフ（追加③ 同一区画追従）：</strong>SNRを振ったときの同一区画の寄与シェア・出力利得追従。</figcaption>
+<a href="media-20261125/8049f431bb55-additional-c-tracking.png"><img alt="追加③ 同一タイルの10段階SNR応答" decoding="async" loading="lazy" src="media-20261125/8049f431bb55-additional-c-tracking.png"/></a>
+<figcaption><strong>実測グラフ（追加③ 同一区画の10段階追従）：</strong>−15〜+30 dB の10段階でSNRを振ったときの同一区画の寄与シェア・出力利得追従。</figcaption>
 </figure>
 </div>
 <details>
-<summary>全4モデルの個別グラフ（追加①・追加②・追加③ 計11枚）を展開して見る</summary>
+<summary>全4モデルの個別グラフ（追加①・追加②・追加③ 10段階SNR 計13枚）を展開して見る</summary>
 <div class="rich-plot-grid">
 <figure class="rich-plot"><a href="media-20261125/89b49795786d-additional-a-csj_transformer.png"><img alt="追加① CSJ TransformerのCERとMAE" decoding="async" loading="lazy" src="media-20261125/89b49795786d-additional-a-csj_transformer.png"/></a><figcaption>追加① CSJ Transformer：CERと波形MAE</figcaption></figure>
 <figure class="rich-plot"><a href="media-20261125/990f9c2bab7b-additional-a-csj_conformer.png"><img alt="追加① CSJ ConformerのCERとMAE" decoding="async" loading="lazy" src="media-20261125/990f9c2bab7b-additional-a-csj_conformer.png"/></a><figcaption>追加① CSJ Conformer：CERと波形MAE</figcaption></figure>
@@ -383,11 +433,11 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <figure class="rich-plot"><a href="media-20261125/2353d83e0b7e-additional-b-csj_transformer.png"><img alt="追加② CSJ Transformerの雑音・SNR別ΔCER" decoding="async" loading="lazy" src="media-20261125/2353d83e0b7e-additional-b-csj_transformer.png"/></a><figcaption>追加② CSJ Transformer：雑音・SNR別 ΔCER</figcaption></figure>
 <figure class="rich-plot"><a href="media-20261125/1d11a66ece16-additional-b-csj_conformer.png"><img alt="追加② CSJ Conformerの雑音・SNR別ΔCER" decoding="async" loading="lazy" src="media-20261125/1d11a66ece16-additional-b-csj_conformer.png"/></a><figcaption>追加② CSJ Conformer：雑音・SNR別 ΔCER</figcaption></figure>
 <figure class="rich-plot"><a href="media-20261125/d290815bf7a3-additional-b-laborotv.png"><img alt="追加② LaboroTVの雑音・SNR別ΔCER" decoding="async" loading="lazy" src="media-20261125/d290815bf7a3-additional-b-laborotv.png"/></a><figcaption>追加② LaboroTV Conformer：雑音・SNR別 ΔCER</figcaption></figure>
-<figure class="rich-plot"><a href="media-20261125/2bf42b2f6d10-additional-c-cer.png"><img alt="追加③ 新規30組・4生成ASRのSNR別ΔCER" decoding="async" loading="lazy" src="media-20261125/2bf42b2f6d10-additional-c-cer.png"/></a><figcaption>追加③ 新規30組：4生成ASRのSNR別 ΔCER</figcaption></figure>
-<figure class="rich-plot"><a href="media-20261125/f5a70f203159-additional-c-whisper.png"><img alt="追加③ Whisperの新規30組SNR別相関" decoding="async" loading="lazy" src="media-20261125/f5a70f203159-additional-c-whisper.png"/></a><figcaption>追加③ Whisper：新規30組の優勢度相関</figcaption></figure>
-<figure class="rich-plot"><a href="media-20261125/8bb23aefdd7a-additional-c-csj_transformer.png"><img alt="追加③ CSJ Transformerの新規30組SNR別相関" decoding="async" loading="lazy" src="media-20261125/8bb23aefdd7a-additional-c-csj_transformer.png"/></a><figcaption>追加③ CSJ Transformer：新規30組の優勢度相関</figcaption></figure>
-<figure class="rich-plot"><a href="media-20261125/282f29f9aad9-additional-c-csj_conformer.png"><img alt="追加③ CSJ Conformerの新規30組SNR別相関" decoding="async" loading="lazy" src="media-20261125/282f29f9aad9-additional-c-csj_conformer.png"/></a><figcaption>追加③ CSJ Conformer：新規30組の優勢度相関</figcaption></figure>
-<figure class="rich-plot"><a href="media-20261125/1a8a70721eec-additional-c-laborotv.png"><img alt="追加③ LaboroTVの新規30組SNR別相関" decoding="async" loading="lazy" src="media-20261125/1a8a70721eec-additional-c-laborotv.png"/></a><figcaption>追加③ LaboroTV Conformer：新規30組の優勢度相関</figcaption></figure>
+<figure class="rich-plot"><a href="media-20261125/2bf42b2f6d10-additional-c-cer.png"><img alt="追加③ 新規30組・4生成ASRの10段階SNR別ΔCER" decoding="async" loading="lazy" src="media-20261125/2bf42b2f6d10-additional-c-cer.png"/></a><figcaption>追加③ 新規30組：4生成ASRの10段階SNR（−15〜+30 dB）別 ΔCER</figcaption></figure>
+<figure class="rich-plot"><a href="media-20261125/f5a70f203159-additional-c-whisper.png"><img alt="追加③ Whisperの新規30組10段階SNR別相関" decoding="async" loading="lazy" src="media-20261125/f5a70f203159-additional-c-whisper.png"/></a><figcaption>追加③ Whisper：新規30組・10段階SNRの優勢度相関</figcaption></figure>
+<figure class="rich-plot"><a href="media-20261125/8bb23aefdd7a-additional-c-csj_transformer.png"><img alt="追加③ CSJ Transformerの新規30組10段階SNR別相関" decoding="async" loading="lazy" src="media-20261125/8bb23aefdd7a-additional-c-csj_transformer.png"/></a><figcaption>追加③ CSJ Transformer：新規30組・10段階SNRの優勢度相関</figcaption></figure>
+<figure class="rich-plot"><a href="media-20261125/282f29f9aad9-additional-c-csj_conformer.png"><img alt="追加③ CSJ Conformerの新規30組10段階SNR別相関" decoding="async" loading="lazy" src="media-20261125/282f29f9aad9-additional-c-csj_conformer.png"/></a><figcaption>追加③ CSJ Conformer：新規30組・10段階SNRの優勢度相関</figcaption></figure>
+<figure class="rich-plot"><a href="media-20261125/1a8a70721eec-additional-c-laborotv.png"><img alt="追加③ LaboroTVの新規30組10段階SNR別相関" decoding="async" loading="lazy" src="media-20261125/1a8a70721eec-additional-c-laborotv.png"/></a><figcaption>追加③ LaboroTV Conformer：新規30組・10段階SNRの優勢度相関</figcaption></figure>
 </div>
 </details>
 </div>
@@ -651,7 +701,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <p>実験2では「上位60%保持」という削りすぎの設定だったため全手法でCERが悪化し、対象も5手法のみでした。そこで実験3で選定した<strong>各手法の最良設定（絶対IG 97%・正IG 97%・その他8手法 90%保持）</strong>を固定した上で、別の確認用発話・<strong>−15 dB から +30 dB まで 5 dB 刻み（10段階）のSNR操作データ</strong>・既存1,000件に対して <strong>10種類のXAI手法 × 4種類の生成ASR</strong> を適用し、「適切な保持率のもとで ①絶対IGを上回るXAI手法はあるか、②混合音よりCERが改善するモデル×SNR条件は広がるか、③10段階の雑音比すべてで人の声のピクセル位置に正IG等の重要度が集まり追従するか」を最終検証しています。</p>
 </div>
 <div class="qa-block qa-what">
-<span class="qa-label">② 確認できた現在の進捗と、関連する未完了・未実施項目（2026年11月30日 21:20 JST 時点）</span>
+<span class="qa-label">② 確認できた現在の進捗と、関連する未完了・未実施項目（2026年12月01日 03:34 JST 時点）</span>
 <p>本サーバー（A100 GPU、<code>tmux: advisor-xai-tuned</code> および <code>snr10-extension</code>）で本処理および<strong>追加③の −15〜+30 dB（5 dB刻み・10段階）拡張計算</strong>を実行中です。全計算が完了し次第、バックグラウンドの自動パイプラインが集計検算・実測グラフPNG生成・本ページおよび詳細ページの実測値への置換・公開用軽量版の生成と検査までを自動で完走します。</p>
 <div aria-label="20261128_tuned_v2 および 10段階拡張の段階別進捗" class="stage-list">
 <div class="stage-item">
@@ -681,8 +731,8 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 <div class="stage-item">
 <strong>6. <code>observe</code>（既存1,000混合）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:90.0%"></div></div>
-<span><strong>3600 / 4,000 組</strong>（90.0%）</span>
+<div class="stage-bar"><div class="stage-fill-done" style="width:100.0%"></div></div>
+<span><strong>4000 / 4,000 組</strong>（100.0%）</span>
 </div>
 </div>
 <div class="table-scroll"><table>
@@ -697,7 +747,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <tr>
 <td><strong>採用設定での追加①〜③本実験＋10段階SNR拡張（<code>20261128_tuned_v2</code>）</strong></td>
 <td><strong>GPUで計算中（自動更新待機）</strong></td>
-<td><code>observe</code>（3600/4,000組）および追加③の −15〜+30 dB（5 dB刻み・10段階）拡張を実行中です（初期4段階の完了分はそのまま保全）。全条件完了後に <a href="advisor-xai-tuned.html">詳細ページ</a> と本ページの図表が実測版へ自動更新されます。</td>
+<td><code>observe</code>（4000/4,000組）および追加③の −15〜+30 dB（5 dB刻み・10段階）拡張を実行中です（初期4段階の完了分はそのまま保全）。全条件完了後に <a href="advisor-xai-tuned.html">詳細ページ</a> と本ページの図表が実測版へ自動更新されます。</td>
 </tr>
 <tr>
 <td><strong>別計算機（<code>virtus</code> V100S）ワーカー追加検証</strong></td>
@@ -799,7 +849,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <li><strong>「単語の発音位置を見つける力」では摂動系XAI（Occlusion・SHAP・LIME）がIGの2倍以上鋭い（実験4・5）：</strong><br/>
    単語別IGでは対象語の発話区間への集中度が約1.4〜1.8倍にとどまったのに対し、実際に区画を隠す <strong>Occlusion（3.53倍）・SHAP（3.43倍）・LIME（3.34倍）</strong> は発話区間に明確に集中しました。ただし「90〜97%を残す全体向け設定」のままでは区間外の音も約8割残るため、位置特定と音声切り出しは切り分けて設計する必要があります。</li>
 <li><strong>現在の計算完了待ちと自動更新（実験2・6の10段階SNR拡張）：</strong><br/>
-   追加③の声優勢度追従を <strong>−15 dB から +30 dB まで 5 dB 刻みの10段階</strong> へ拡張し、本実験（<code>20261128_tuned_v2</code>）の <code>observe</code>（3600/4,000組）と並行して計算を進めています。完了次第、バックグラウンド処理が本ページおよび詳細ページの実測表・10段階グラフを自動で更新します。</li>
+   追加③の声優勢度追従を <strong>−15 dB から +30 dB まで 5 dB 刻みの10段階</strong> へ拡張し、本実験（<code>20261128_tuned_v2</code>）の <code>observe</code>（4000/4,000組）と並行して計算を進めています。完了次第、バックグラウンド処理が本ページおよび詳細ページの実測表・10段階グラフを自動で更新します。</li>
 </ol>
 <div class="jump-banner">
 <div>
