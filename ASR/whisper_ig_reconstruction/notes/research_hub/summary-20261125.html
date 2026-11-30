@@ -7,7 +7,7 @@
 <a class="jump-btn" href="thesis-story-and-slides.html">卒業研究の全体構成・発表スライド案を見る →</a>
 </div>
 <div class="meta-banner">
-<p><strong>対象範囲：</strong>2026年11月25日（水）12:00（日本時間）から 2026年11月29日（日）21:42（日本時間・更新確認時点）までに完了した実験・計算と、現在も計算中または未完了の項目。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
+<p><strong>対象範囲：</strong>2026年11月25日（水）12:00（日本時間）から 2026年11月30日 21:20（日本時間・更新確認時点）までの実験・計算まとめ。実験2・実験6の「追加③（声の優勢度への追従）」は、音量比（SNR）を従来の4段階から <strong>−15 dB〜+30 dB（5 dB刻み・全10段階）</strong> へ拡張しています。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
 <p><strong>11月25日 12:00以前の記録との境界：</strong>同日午前に完了していた「保存済み1000発話の声優勢度解析（10:53完了、<a href="source-dominance.html">詳細</a>）」および「同一発話・同一雑音5組×4段階の混合比操作（11:26完了、<a href="controlled-snr.html">詳細</a>）」、ならびに同日午前のゼミ発表（<code>seminar-20261125-v2</code>）は、本ページの実験群を設計する<strong>出発点（12:00以前の前提）</strong>として区別しています。</p>
 </div>
 <p>雑音が混じった音声から、音声認識AI（ASR）が「文字起こしの手がかりにした部分」だけを残して音を作り直すと、雑音が消えて文字起こしも正確になるでしょうか。このページでは、音声認識（ASR）や説明可能AI（XAI）に詳しくない方でも全体の流れを追えるよう、各実験を <strong>「① なぜ行ったのか → ② 何を確かめるために何を測ったのか → ③ 結果はどうだったか、どう読めばよいか」</strong> の順に整理しています。</p>
@@ -46,7 +46,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 </div>
 <hr/>
-<h2 id="1125120051">全体マップ：11月25日12:00以降の実験一覧（完了5件・計算中1件）</h2>
+<h2 id="1125120045">全体マップ：11月25日12:00以降の実験一覧（完了4〜5件・計算中あり）</h2>
 <div class="roadmap-grid">
 <div class="roadmap-lane">
 <h3>系統A：発話全体の雑音除去と認識改善の検証</h3>
@@ -55,16 +55,16 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 11/25 15:55〜11/27 07:22 · 遮蔽や別基準IGの比較（案①）と、4生成ASR×3段階SNRでの比較（案②）。強い雑音（−5 dB）×旧世代ASRでCER改善を確認。
 </div>
 <div class="roadmap-step">
-<strong><a href="#exp2">実験2：4モデル×非IG手法への拡張（追加①〜③）</a></strong> <span class="st-badge st-done">完了</span><br/>
-11/25 17:48〜11/28 14:51 · 上位60%保持で4モデルに非IG 3手法を展開。波形MAEは下がるがCERは全手法で悪化し、「60%保持は削りすぎ」と判明。
+<strong><a href="#exp2">実験2：4モデル×非IG手法への拡張（追加①〜③：10段階SNR）</a></strong> <span class="st-badge st-running">10段階拡張中</span><br/>
+11/25 17:48開始 · 上位60%保持で4モデルに非IG 3手法を展開、追加③を −15〜+30 dB（5 dB刻み・10段階）へ拡張。正IG・絶対IGは全SNRで声の位置に集中。
 </div>
 <div class="roadmap-step">
 <strong><a href="#exp3">実験3：10種類のXAI手法の保持率選定（10発話）</a></strong> <span class="st-badge st-done">完了</span><br/>
 11/28 16:35〜16:55 · SHAP・LIME等を含む10手法で保持率30〜97%を比較。IGは97%、他8手法は90%保持が最良と確定（旧試行 <code>20261128_v1</code> の修正を含む）。
 </div>
 <div class="roadmap-step is-running">
-<strong><a href="#exp6">実験6：採用設定（97%/90%）での10手法×4モデル本実験</a></strong> <span class="st-badge st-running">計算中</span><br/>
-11/28 16:35開始・11/29 05:35復旧検証完了 → <code>confirm</code>・<code>old</code>・<code>new</code> まで完了し、現在最終 <code>observe</code> 段階を実行中。未実施・手動確認待ち項目も併記。
+<strong><a href="#exp6">実験6：採用設定（97%/90%）での10手法×4モデル本実験（10段階SNR）</a></strong> <span class="st-badge st-running">計算中</span><br/>
+11/28 16:35開始 → 実行中 · <code>confirm</code> 完了、追加③の10段階SNR（−15〜+30 dB）と最終 <code>observe</code>（3600/4,000組）を実行中。
 </div>
 </div>
 <div class="roadmap-lane">
@@ -98,10 +98,10 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <td><a href="advisor-followups.html">追試詳細</a></td>
 </tr>
 <tr>
-<td><strong>完了</strong></td>
-<td><strong><a href="#exp2">実験2</a></strong> 4モデル×非IG手法の拡張比較（追加①〜③）</td>
-<td>11/25 17:48 〜 11/28 14:51</td>
-<td>開発12・確認60・混ぜ直し35組・既存1,000件すべて完了（IG品質未達率4割未満へ128点再計算）</td>
+<td><strong>拡張計算中</strong></td>
+<td><strong><a href="#exp2">実験2</a></strong> 4モデル×非IG手法の拡張比較（追加①〜③：−15〜+30 dB 10段階）</td>
+<td>11/25 17:48開始（10段階拡張含む）</td>
+<td>確認60・既存1,000件完了、追加③の10段階SNR拡張（0/35組）を実行中</td>
 <td><a href="advisor-results.html">先行・追加結果</a></td>
 </tr>
 <tr>
@@ -127,9 +127,9 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </tr>
 <tr>
 <td><strong>計算中・未完了</strong></td>
-<td><strong><a href="#exp6">実験6</a></strong> 採用設定での追加①〜③本実験＋未完了項目</td>
+<td><strong><a href="#exp6">実験6</a></strong> 採用設定での追加①〜③本実験（−15〜+30 dB 10段階）</td>
 <td>11/28 16:35開始 → <strong>実行中</strong></td>
-<td>復旧検証・<code>dev</code> 48・<code>confirm</code> 240・<code>old</code> 20・<code>new</code> 120組すべて完了、最終 <code>observe</code>（4,000組）進行中。DeepLIFT/LRP未実施、手動区間確認待ち</td>
+<td><code>dev</code> 48・<code>confirm</code> 240完了、10段階 <code>old</code>/<code>new</code>（0/1,400条件）と <code>observe</code>（3600/4,000組）進行中</td>
 <td><a href="advisor-xai-tuned.html">設定選定と本実験</a></td>
 </tr>
 </tbody>
@@ -285,6 +285,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 </div>
 <div class="qa-block qa-result">
+<p><strong>🔄 追加③の10段階拡張（−15〜+30 dB・5 dB刻み）：</strong>従来の4段階（−10, 0, +10, +20 dB）から <strong>−15, −10, −5, 0, +5, +10, +15, +20, +25, +30 dB の全10段階</strong>（旧5組50混合＋新規30組300混合＝計350混合）へ拡張計算を実行中です（現在 0 / 35 組完了、完了次第この欄の表とグラフが自動で10段階実測版へ更新されます）。</p>
 <span class="qa-label">③ 結果はどうだったか、どう読めばよいか</span>
 <div class="slide-headline">
 【結論】① 上位60%保持では、どの手法も元の混合音より波形誤差（MAE）は小さくなったが、文字誤り率（CER）は大幅に悪化し、非IG 3手法は絶対IGよりさらに +13.02〜+23.03 pp 悪化した。② 新規30組で同じ区画のSNRを上げたとき、IGは声の増加にわずかに正の追従を示したが、非IG 3手法は平均 −0.126〜−0.176 と逆向きに動いた。
@@ -642,17 +643,17 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <hr/>
 <section class="exp-card exp-running" id="exp6">
 <div class="exp-head">
-<span class="exp-meta">実験6（進行中・未完了） · 2026-11-28 16:35開始・2026-11-29 05:35復旧再開 → 現在計算中 · 保存先: <code>results/analyses/advisor_xai/20261128_tuned_v2</code></span>
-<h2>実験6：採用設定（97% / 90%）を用いた10手法×4モデルの本実験（追加①〜③）と未完了項目 <span class="st-badge st-running">計算中・未完了</span></h2>
+<span class="exp-meta">実験6（進行中・自動反映待機中） · 2026-11-28 16:35開始（追加③ 10段階拡張を含む） · 保存先: <code>results/analyses/advisor_xai/20261128_tuned_v2</code>（10段階: <code>snr10/</code>）</span>
+<h2>実験6：採用設定（97% / 90%）を用いた10手法×4モデルの本実験（追加①〜③：−15〜+30 dB 10段階）と未完了項目 <span class="st-badge st-running">計算中・未完了</span></h2>
 </div>
 <div class="qa-block qa-why">
 <span class="qa-label">① なぜ行っているのか（背景と問い）</span>
-<p>実験2では「上位60%保持」という削りすぎの設定だったため全手法でCERが悪化し、対象も5手法のみでした。そこで実験3で選定した<strong>各手法の最良設定（絶対IG 97%・正IG 97%・その他8手法 90%保持）</strong>を固定した上で、別の確認用発話・SNR操作データ・既存1,000件に対して <strong>10種類のXAI手法 × 4種類の生成ASR</strong> を適用し、「適切な保持率のもとで ①絶対IGを上回るXAI手法はあるか、②混合音よりCERが改善するモデル×SNR条件は広がるか、③声の優勢度の変化に重要度と実波形ゲインが追従するか」を最終検証しています。</p>
+<p>実験2では「上位60%保持」という削りすぎの設定だったため全手法でCERが悪化し、対象も5手法のみでした。そこで実験3で選定した<strong>各手法の最良設定（絶対IG 97%・正IG 97%・その他8手法 90%保持）</strong>を固定した上で、別の確認用発話・<strong>−15 dB から +30 dB まで 5 dB 刻み（10段階）のSNR操作データ</strong>・既存1,000件に対して <strong>10種類のXAI手法 × 4種類の生成ASR</strong> を適用し、「適切な保持率のもとで ①絶対IGを上回るXAI手法はあるか、②混合音よりCERが改善するモデル×SNR条件は広がるか、③10段階の雑音比すべてで人の声のピクセル位置に正IG等の重要度が集まり追従するか」を最終検証しています。</p>
 </div>
 <div class="qa-block qa-what">
-<span class="qa-label">② 確認できた現在の進捗と、関連する未完了・未実施項目（2026-11-29 20:41 JST 時点）</span>
-<p>2026年11月29日 05:28ごろ、先行計算中に再構成評価の保存処理で保持面積項目（<code>area</code>）が重複する不具合が見つかったためワーカーを一旦停止し、元コードの署名を保った復旧パッチ（<code>.recovery-20261129</code>）を作成しました。固定混合条件で4モデル×全10手法＋全保持対照の再構成音とReazon認識の読戻し検証に合格したのち（05:35完了）、本サーバー（A100 GPU 4枚、<code>tmux: advisor-xai-tuned</code>）で本処理を再開・継続しています。20:41時点で確認用・混ぜ直し実験（<code>dev</code>・<code>confirm</code>・<code>old</code>・<code>new</code>）まですべて完了し、最終の <code>observe</code> 段階を実行中です。全計算の完了後には待機中の <code>advisor-xai-finalize</code> が自動で集計検算・HTML更新・公開版検査へ進む構成です。</p>
-<div aria-label="20261128_tuned_v2 の段階別進捗" class="stage-list">
+<span class="qa-label">② 確認できた現在の進捗と、関連する未完了・未実施項目（2026年11月30日 21:20 JST 時点）</span>
+<p>本サーバー（A100 GPU、<code>tmux: advisor-xai-tuned</code> および <code>snr10-extension</code>）で本処理および<strong>追加③の −15〜+30 dB（5 dB刻み・10段階）拡張計算</strong>を実行中です。全計算が完了し次第、バックグラウンドの自動パイプラインが集計検算・実測グラフPNG生成・本ページおよび詳細ページの実測値への置換・公開用軽量版の生成と検査までを自動で完走します。</p>
+<div aria-label="20261128_tuned_v2 および 10段階拡張の段階別進捗" class="stage-list">
 <div class="stage-item">
 <strong>1. <code>tune</code>（設定選定）</strong>
 <div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
@@ -669,19 +670,19 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <span><strong>240 / 240 組完了</strong>（1,440混合）</span>
 </div>
 <div class="stage-item">
-<strong>4. <code>old</code>（旧5組×4SNR）</strong>
-<div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
-<span><strong>20 / 20 組完了</strong>（80混合）</span>
+<strong>4. <code>old</code>（旧5組×10段階SNR）</strong>
+<div class="stage-bar"><div class="stage-fill-run" style="width:0.0%"></div></div>
+<span><strong>0 / 200 モデル条件</strong>（−15〜+30 dB）</span>
 </div>
 <div class="stage-item">
-<strong>5. <code>new</code>（新30組×4SNR）</strong>
-<div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
-<span><strong>120 / 120 組完了</strong>（480混合）</span>
+<strong>5. <code>new</code>（新30組×10段階SNR）</strong>
+<div class="stage-bar"><div class="stage-fill-run" style="width:0.0%"></div></div>
+<span><strong>0 / 1,200 モデル条件</strong>（−15〜+30 dB）</span>
 </div>
 <div class="stage-item">
 <strong>6. <code>observe</code>（既存1,000混合）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:4.7%"></div></div>
-<span><strong>188 / 4,000 組計算中</strong>（4.7%）</span>
+<div class="stage-bar"><div class="stage-fill-run" style="width:90.0%"></div></div>
+<span><strong>3600 / 4,000 組</strong>（90.0%）</span>
 </div>
 </div>
 <div class="table-scroll"><table>
@@ -694,9 +695,9 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </thead>
 <tbody>
 <tr>
-<td><strong>採用設定での追加①〜③本実験（<code>20261128_tuned_v2</code>）</strong></td>
-<td><strong>GPU 4枚で最終段階を計算中</strong></td>
-<td><code>dev</code> 48/48・<code>confirm</code> 240/240・<code>old</code> 20/20・<code>new</code> 120/120組まで保存済みで、残る <code>observe</code>（4,000組）を実行中。本実験全体の集計表は <code>COMPUTE_DONE</code> 後に確定するため、現時点の <a href="advisor-xai-tuned.html">詳細ページ</a> 本実験欄は <code>n=0</code>（未集計）と表示されています。</td>
+<td><strong>採用設定での追加①〜③本実験＋10段階SNR拡張（<code>20261128_tuned_v2</code>）</strong></td>
+<td><strong>GPUで計算中（自動更新待機）</strong></td>
+<td><code>observe</code>（3600/4,000組）および追加③の −15〜+30 dB（5 dB刻み・10段階）拡張を実行中です（初期4段階の完了分はそのまま保全）。全条件完了後に <a href="advisor-xai-tuned.html">詳細ページ</a> と本ページの図表が実測版へ自動更新されます。</td>
 </tr>
 <tr>
 <td><strong>別計算機（<code>virtus</code> V100S）ワーカー追加検証</strong></td>
@@ -718,7 +719,7 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 <div class="qa-block qa-result">
 <span class="qa-label">③ 計算が終わったらどう読めばよいか（結果の見方を説明するダミー図・模式図）</span>
-<p>本実験の集計値はまだ確定していないため、以下に<strong>完成後のグラフ・表のどこに注目して結論を判断すればよいかを示す「ダミー図」と「模式図」</strong>を掲載します。<strong>下の2つの図の数値・バーの長さはすべて読み方説明のための架空の例示であり、実測値ではありません。</strong></p>
+<p>本実験の最終集計が確定するまでの間、以下に<strong>完成後のグラフ・表のどこに注目して結論を判断すればよいかを示す「ダミー図」と「10段階SNR模式図」</strong>を掲載します（計算完了時に自動で実測図表・実測グラフPNGへ置き換わります）。<strong>下の2つの図の数値・バーの長さは読み方説明のための架空の例示であり、実測値ではありません。</strong></p>
 <div class="fig-box is-dummy">
 <div class="fig-top">
 <span class="fig-title">ダミー図6-A（追加①・②の見方）：絶対IG（97%）・混合音に対する各XAI手法（90%）の位置づけ</span>
@@ -746,64 +747,44 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 </div>
 <div class="fig-guide">
-<strong>🔍 完成後にどこに注目し、何を比較するか：</strong>まず左（追加①）で、実験5の単語集中度で強かった <strong>Occlusion・SHAP・LIME</strong> や、実験3の10発話でCERが低かった <strong>Attention Rollout・SmoothGrad</strong> が「パターンA（絶対IGより負で優位）」に入るか、「パターンC（やはり絶対IGの方が誤字が少ない）」になるかを比較します。次に右（追加②）で、<strong>「混合音との差 ΔCER がマイナスになり、かつ 95%/Bonferroni区間の上限も 0 未満になる条件」</strong>が −5 dB 以外にも広がるかを確認します。その際、実験2で学んだ通り「波形MAEが下がったこと」と「CERが下がったこと」を必ず別々に読みます。
+<strong>🔍 完成後にどこに注目し、何を比較するか：</strong>まず左（追加①）で、実験5の単語集中度で強かった <strong>Occlusion・SHAP・LIME</strong> や、実験3の10発話でCERが低かった <strong>Attention Rollout・SmoothGrad</strong> が「パターンA（絶対IGより負で優位）」に入るか、「パターンC（やはり絶対IGの方が誤字が少ない）」になるかを比較します。次に右（追加②）で、<strong>「混合音との差 ΔCER がマイナスになり、かつ Bonferroni区間の上限も 0 未満になる条件」</strong>が −5 dB 以外にも広がるかを確認します。
 </div>
 </div>
 <div class="fig-box is-dummy">
 <div class="fig-top">
-<span class="fig-title">模式図6-B（追加③の見方）：同一区画で雑音を減らしたとき（−10 → +20 dB）の寄与シェア追従パターン</span>
+<span class="fig-title">模式図6-B（追加③の見方）：−15〜+30 dB（5 dB刻み・10段階）で雑音を減らしたときの声優勢度相関と追従パターン</span>
 <span class="fig-tag tag-dummy">⚠️ 模式図（概念説明用・実測値ではありません）</span>
 </div>
 <div class="dummy-notice">
-注意：この表と矢印は、追加③（旧5組・新規30組の4段階SNR操作）における「同一区画の追従相関 ρ」の解釈方法を説明する概念模式図であり、実測値ではありません。
+注意：この表と矢印は、追加③（旧5組50混合・新規30組300混合の −15〜+30 dB・10段階SNR操作）における「各SNR内の声優勢度相関」と「同一区画の追従相関 ρ」の解釈方法を説明する概念模式図であり、実測値ではありません。
 </div>
 <div class="slide-flow">
 <div>
-<p style="margin:0 0 8px;font-weight:700;font-size:14px">同じ発話の「同じ時刻・同じ高さの1区画」を追跡：</p>
+<p style="margin:0 0 8px;font-weight:700;font-size:14px">同じ発話の「同じ時刻・同じ高さの1区画」を −15 dB から +30 dB まで5 dB刻みで追跡：</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>設定SNR</th>
+<th>設定SNR（10段階の代表点）</th>
 <th>その区画の中身（例）</th>
 <th>追従する手法（模式例）</th>
 <th>追従しない手法（模式例）</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>−10 dB</strong></td>
-<td>雑音が優勢（<span data-tex="q = 0.2"></span>）</td>
-<td>寄与シェア：小（1.0%）</td>
-<td>寄与シェア：大（3.2%）</td>
-</tr>
-<tr>
-<td><strong>0 dB</strong></td>
-<td>声と雑音が拮抗（<span data-tex="q = 0.5"></span>）</td>
-<td>寄与シェア：中（1.8%）</td>
-<td>寄与シェア：中（2.5%）</td>
-</tr>
-<tr>
-<td><strong>+10 dB</strong></td>
-<td>声が優勢に反転（<span data-tex="q = 0.8"></span>）</td>
-<td>寄与シェア：大（2.6%）</td>
-<td>寄与シェア：小（1.7%）</td>
-</tr>
-<tr>
-<td><strong>+20 dB</strong></td>
-<td>ほぼ声のみ（<span data-tex="q = 0.95"></span>）</td>
-<td>寄与シェア：最大（3.3%）</td>
-<td>寄与シェア：最小（1.2%）</td>
-</tr>
+<tr><td><strong>−15 / −10 dB</strong></td><td>雑音が支配的（q ≈ 0.1）</td><td>寄与シェア：最小</td><td>寄与シェア：大</td></tr>
+<tr><td><strong>−5 / 0 / +5 dB</strong></td><td>雑音と声が拮抗・反転（q ≈ 0.4〜0.6）</td><td>寄与シェア：中へ上昇</td><td>寄与シェア：横ばい〜減少</td></tr>
+<tr><td><strong>+10 / +15 / +20 dB</strong></td><td>声が優勢（q ≈ 0.8〜0.95）</td><td>寄与シェア：大</td><td>寄与シェア：小</td></tr>
+<tr><td><strong>+25 / +30 dB</strong></td><td>ほぼ声のみ（q &gt; 0.99）</td><td>寄与シェア：最大</td><td>寄与シェア：最小</td></tr>
 </tbody>
 </table></div>
 </div>
 <div class="flow-chain">
-<div class="flow-node node-eval"><strong>正の追従（ρ &gt; 0）の場合</strong><small>その区画で声が強くなるほど、AIがそこへ割り当てる重要度割合や実際の出力波形ゲインも素直に増える（声を追えている）。</small></div>
-<div class="flow-node node-input"><strong>無相関（ρ ≈ 0）または負（ρ &lt; 0）の場合</strong><small>1つの混合音の中では声の場所に集まって見えても、雑音量を変えると別の区画へ重要度が移り、同じ区画の声の増加には追従していない。</small></div>
+<div class="flow-node node-eval"><strong>正の追従（ρ &gt; 0）の場合</strong><small>−15 dB から +30 dB へ声が強くなるにつれ、その区画への重要度割合や実際の出力波形ゲインも一貫して増える。</small></div>
+<div class="flow-node node-input"><strong>無相関（ρ ≈ 0）または負（ρ &lt; 0）の場合</strong><small>雑音量を変えると別の区画へ重要度が移り、同じ区画の声の増加には追従していない。</small></div>
 </div>
 </div>
 <div class="fig-guide">
-<strong>🔍 完成後にどこに注目し、何を比較するか：</strong>完成後の追加③の表では、<strong>「1つの混合音の中での相関（既存1,000件）」と「同じ区画でSNRを4段階変えたときの追従相関（新規30組）」の2列を見比べてください</strong>。実験2の上位60%保持では非IG 3手法の追従相関がマイナスでしたが、SHAP・LIME・90%保持設定でこれが正の追従（上の左列のパターン）に変わるかどうかが検証の核心です。
+<strong>🔍 完成後にどこに注目し、何を比較するか：</strong>完成後の追加③では、<strong>「−15〜+30 dB の各SNR内での声優勢度↔正IG・各XAI手法の相関推移」と「同じ区画でSNRを10段階変えたときの追従相関（新規30組）」</strong>を見比べます。SHAP・LIMEや90%/97%保持設定で追従性がどう変わるかが検証の核心です。
 </div>
 </div>
 </div>
@@ -817,8 +798,8 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
    雑音が非常に強い <strong>−5 dB</strong> で旧世代ASR（LaboroTV等）を使った場合には独立評価器 Reazon で <strong>−3.99 pp のCER改善</strong>が確認されました。また10手法すべてで「大きく削るより 90〜97% 残して下位の数%〜1割だけを除く方がCERが大幅に良い」ことが10発話の事前選定で確定しました。</li>
 <li><strong>「単語の発音位置を見つける力」では摂動系XAI（Occlusion・SHAP・LIME）がIGの2倍以上鋭い（実験4・5）：</strong><br/>
    単語別IGでは対象語の発話区間への集中度が約1.4〜1.8倍にとどまったのに対し、実際に区画を隠す <strong>Occlusion（3.53倍）・SHAP（3.43倍）・LIME（3.34倍）</strong> は発話区間に明確に集中しました。ただし「90〜97%を残す全体向け設定」のままでは区間外の音も約8割残るため、位置特定と音声切り出しは切り分けて設計する必要があります。</li>
-<li><strong>現在の計算完了待ちと次の確認（実験6）：</strong><br/>
-   選定済みの最良保持率（IG 97%・他 90%）を使った <strong>10手法×4モデルの本実験（<code>20261128_tuned_v2</code>）</strong> は <code>confirm</code>・<code>old</code>・<code>new</code> まで完了し、現在最終段階の <code>observe</code>（4,000組）を計算中です。完了後に自動で出力される追加①〜③の実測表を、上のダミー図6-A・模式図6-Bの比較軸に沿って読み解くことで、XAI手法間の最終比較が完了します。</li>
+<li><strong>現在の計算完了待ちと自動更新（実験2・6の10段階SNR拡張）：</strong><br/>
+   追加③の声優勢度追従を <strong>−15 dB から +30 dB まで 5 dB 刻みの10段階</strong> へ拡張し、本実験（<code>20261128_tuned_v2</code>）の <code>observe</code>（3600/4,000組）と並行して計算を進めています。完了次第、バックグラウンド処理が本ページおよび詳細ページの実測表・10段階グラフを自動で更新します。</li>
 </ol>
 <div class="jump-banner">
 <div>

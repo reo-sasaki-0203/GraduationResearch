@@ -19,9 +19,9 @@
 
 ## XAIの再構成設定選定と追加①〜③
 
-[設定選定のための10発話比較と、採用設定での本実験](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html)。ReazonのCERとクリーン波形に対するMAEで設定を比較し、別の発話で追加①〜③を評価します。各段階の完了・欠測は詳細ページに記載しています。
+[設定選定のための10発話比較と、採用設定での本実験](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html)。ReazonのCERとクリーン波形に対するMAEで設定を比較し、別の発話で追加①〜③（追加③の混合比操作は −15〜+30 dB・5 dB刻みの10段階へ拡張）を評価します。各段階の完了・欠測は詳細ページに記載しています。
 
-**2026-11-29 復旧の事前検証完了・本処理を再開。** 再構成評価の保存時に保持面積の項目が重複する不具合を修正しました。共通の固定混合条件で4モデル×10手法と全保持対照の再構成音・認識評価を保存し、読み戻しました。採用済みの設定を引き継ぎ、失敗・未処理分を再計算しています。
+**2026-11-29 復旧の事前検証完了・本処理を再開（2026-11-30 追加③の10段階SNR拡張を開始）。** 再構成評価の保存時に保持面積の項目が重複する不具合を修正しました。共通の固定混合条件で4モデル×10手法と全保持対照の再構成音・認識評価を保存し、読み戻しました。採用済みの設定を引き継ぎ、失敗・未処理分および追加③の10段階（−15〜+30 dB）拡張を計算しています。
 
 <!-- covers: results/analyses/advisor_xai/20261128_tuned_v2 -->
 
@@ -30,9 +30,9 @@
 <!-- covers: results/analyses/advisor_xai/20261128_v1 -->
 <!-- covers: results/analyses/advisor_xai/20261128_v1-preflight-before-quality-fix -->
 
-## 先行3案・追加3案の結果と試聴（完了）
+## 先行3案・追加3案の結果と試聴
 
-[寄与度手法・認識器・混合比の実験結果](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html)。CER・MAE、雑音の種類と強度、声の優勢度と寄与の関係を比較。研究サーバ版にグラフ・試聴音声・メルスペクトログラムを収録。
+[寄与度手法・認識器・混合比の実験結果](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html)。CER・MAE、雑音の種類と強度、声の優勢度と寄与の関係（追加③は −15〜+30 dB・5 dB刻みの10段階へ拡張）を比較。研究サーバ版にグラフ・試聴音声・メルスペクトログラムを収録。
 
 <!-- covers: results/analyses/advisor_extensions/20261125_v1 -->
 
