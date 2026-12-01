@@ -3,14 +3,14 @@
 <div class="jump-banner">
 <div>
 <strong>11月25日12:00以降の個別実験まとめと相互参照できます</strong><br>
-<span>直近の完了5実験・進行中計算の詳細数値は、元のまとめページから確認できます。</span>
+<span>直近の完了実験（10段階SNR拡張・10種XAI本実験を含む）の詳細数値は、まとめページからも確認できます。</span>
 </div>
 <a class="jump-btn" href="summary-20261125.md">← 11/25以降の実験まとめへ戻る</a>
 </div>
 
 <div class="meta-banner">
-<p><strong>このページの位置づけ：</strong>2026年10月の主実験（1,000発話）から 2026年11月29日 21:42（日本時間・確認時点）までの保存済み実測と現在進行中の計算を踏まえ、<strong>① 卒業研究全体を一本の筋道として理解できるストーリー整理</strong> と、<strong>② 音声認識（ASR）や説明可能AI（XAI）に詳しくない聴衆に向けた研究発表スライド構成案</strong> をまとめたページです。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
-<p><strong>記述の原則：</strong>研究目的と仮説の枠組みは本人の発表資料（<code>seminar-20261125-v2</code> 等）に基づき、全体の章立て・スライド配分は実測結果を踏まえた構成案として整理しています。未完了の実験や模式図・ダミー図は実測値と明確に区別しています。</p>
+<p><strong>このページの位置づけ：</strong>2026年10月の主実験（1,000発話）から 2026年12月01日 11:05（日本時間・確認時点）までに完了した全実験（<strong>Phase 3の −15〜+30 dB・10段階SNR拡張</strong>、および <strong>Phase 4の採用保持率 97%/90% による4モデル×10種XAI本実験の完了結果</strong> を含む）を踏まえ、<strong>① 卒業研究全体を一本の筋道として理解できるストーリー整理</strong> と、<strong>② 音声認識（ASR）や説明可能AI（XAI）に詳しくない聴衆に向けた研究発表スライド構成案</strong> をまとめたページです。（※スマートフォンからも全図表・実測グラフをそのまま閲覧・タップ拡大できます）</p>
+<p><strong>記述の原則：</strong>研究目的と仮説の枠組みは本人の発表資料（<code>seminar-20261125-v2</code> 等）に基づき、全体の章立て・スライド配分は確定した保存済み実測結果を踏まえた構成案として整理しています。本ページのグラフ・図表はすべて実測値に基づいており、現在追加で進行中の拡張計算（Phase 4追加③の10段階SNR拡張）や残課題は完了分と明確に区別して記載しています。</p>
 </div>
 
 <ul>
@@ -68,15 +68,15 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 「IGが雑音を誤って選んだせい？」を検証 → <strong>否（声は優先して選べていた：保持差 +14.29 pp）</strong>。原因は場所ではなく「残し方・条件」にあると判明。
 </div>
 <div class="roadmap-step">
-<strong><a href="#phase3">Phase 3：手法・モデル・雑音強度の切り分け</a></strong> <span class="st-badge st-done">完了</span><br>
-①スコアを強く動かす遮蔽でも60%保持ではCER悪化（削りすぎの害）。②一方、<strong>強雑音（−5 dB）×旧世代ASR（LaboroTV）ではCERが −3.99 pp 改善</strong>する条件を発見！
+<strong><a href="#phase3">Phase 3：手法・モデル・雑音強度の切り分け（10段階SNR拡張完了）</a></strong> <span class="st-badge st-done">完了</span><br>
+①スコアを強く動かす遮蔽でも60%保持ではCER悪化（削りすぎの害）。②<strong>強雑音（−5 dB）×旧世代ASR（LaboroTV）でCER −3.99 pp 改善</strong>。③<strong>−15〜+30 dB の全10段階SNRで正IG・絶対IGが声の位置に集中</strong>。
 </div>
 </div>
 <div class="roadmap-lane">
 <h3>後半：最適設定での最終検証と単語抽出の解明（Phase 4〜5）</h3>
-<div class="roadmap-step is-running">
-<strong><a href="#phase4">Phase 4：10種XAIの最適保持率選定と横断本実験</a></strong> <span class="st-badge st-running">選定完了・本実験最終段階</span><br>
-未使用10発話で「60%ではなく <strong>90〜97%保持（下位3〜10%のみ除去）</strong> が最良」と特定。採用設定での本実験は <code>confirm</code>・<code>old</code>・<code>new</code> まで完了し、最終 <code>observe</code> を計算中。
+<div class="roadmap-step">
+<strong><a href="#phase4">Phase 4：10種XAIの最適保持率選定と横断本実験</a></strong> <span class="st-badge st-done">本実験完了</span><br>
+90〜97%保持で4モデル×10手法を比較した結果、<strong>再構成CERでは「絶対IG 97%」が全10手法中最良</strong>（他9手法は +5.61〜+16.62 pp 悪化、白色 −5 dB×LaboroTVで <strong>−7.10 pp 改善</strong>）。一方、<strong>声優勢度との相関・追従では「SHAP」が首位</strong>（相関 0.681）となり役割の違いが判明（※追加③の10段階SNR拡張のみ継続中）。
 </div>
 <div class="roadmap-step">
 <strong><a href="#phase5">Phase 5：単語ごとの発音位置集中と音声抽出</a></strong> <span class="st-badge st-done">完了（手動聴取のみ残課題）</span><br>
@@ -251,13 +251,13 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 
 <section class="exp-card" id="phase3">
 <div class="exp-head">
-<span class="exp-meta">Phase 3（問いB：手法・モデル・雑音強度の切り分け） · 2026年11月25日 15:55 〜 11月28日 14:51完了 · 関連: <a href="advisor-followups.md">追試記録</a> / <a href="advisor-results.md">先行・追加3案</a></span>
-<h2>Phase 3：寄与度手法の違い・複数ASR・雑音の強さ（SNR）による効果の切り分け <span class="st-badge st-done">完了</span></h2>
+<span class="exp-meta">Phase 3（問いB・問いA拡張：手法・モデル・10段階SNRの切り分け） · 2026年11月25日開始 〜 10段階SNR拡張まで完了 · 関連: <a href="advisor-followups.md">追試記録</a> / <a href="advisor-results.md">先行・追加3案（10段階SNR）</a></span>
+<h2>Phase 3：寄与度手法の違い・複数ASR・雑音の強さ（−15〜+30 dB）による効果の切り分け <span class="st-badge st-done">完了</span></h2>
 </div>
 
 <div class="qa-block qa-why">
 <span class="qa-label">① 私はなぜこの実験を行ったのか</span>
-<p>Phase 2で「声の場所は選べている」と分かったため、次に確かめるべき疑問は2つありました。1つ目は<strong>「IG以外の重要度の測り方（区画を隠す遮蔽や勾配、別基準のIG）に変えれば再構成音は良くなるのか？」</strong>、2つ目は<strong>「Whisperは元から雑音に非常に強いため加工の恩恵が出にくく、もっと強い雑音（−5 dB）や雑音に弱い別世代のASRを生成側に使えば、実際に文字起こしが改善する場面があるのではないか？」</strong>という点です。</p>
+<p>Phase 2で「声の場所は選べている」と分かったため、次に確かめるべき疑問は3つありました。1つ目は<strong>「IG以外の重要度の測り方（区画を隠す遮蔽や勾配、別基準のIG）に変えれば再構成音は良くなるのか？」</strong>、2つ目は<strong>「Whisperは元から雑音に非常に強いため加工の恩恵が出にくく、もっと強い雑音（−5 dB）や雑音に弱い別世代のASRを生成側に使えば、実際に文字起こしが改善する場面があるのではないか？」</strong>、3つ目は<strong>「雑音が極めて強い −15 dB からほぼクリーンな +30 dB まで細かく音量比を変えたとき、正IGなどは一貫して人の声の位置に集まり追従するのか？」</strong>という点です。</p>
 </div>
 
 <div class="qa-block qa-what">
@@ -266,14 +266,14 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <ol class="slide-steps">
 <li><strong>スコアへの効き方 vs 再構成CER（案①・追加①）：</strong>重要と判定した区画を弱めたときの認識スコア変化（<strong>介入AUC</strong>）と、上位60%を残して音に戻したときの<strong>波形MAE・Reazon CER</strong>を4種類の生成ASR（Whisper / CSJ Transformer / CSJ Conformer / LaboroTV）で比較する。</li>
 <li><strong>強雑音〜弱雑音×複数ASRの交差（案②・追加②）：</strong>確認85発話（追加②は60発話）に白色・交通雑音を <strong>−5 dB（雑音が声より強い）・0 dB・+10 dB</strong> で混ぜ、生成に関わらない独立評価器 Reazon 等の ΔCER を測る。</li>
-<li><strong>同一区画のSNR追従（追加③）：</strong>新規30組で4段階にSNRを変え、同じ区画で声の割合が増えたときに重要度シェアも増えるかを比較する。</li>
+<li><strong>−15〜+30 dB（5 dB刻み・全10段階）での声優勢度相関と追従（追加③拡張）：</strong>新規30組（300混合）＋旧5組（50混合）で声の音量を組内固定したままSNRを10段階に変え、各SNR内での「声の優勢度 $q$ ↔ 寄与度」の順位相関 $\rho$・保持差 $J$ と、同一区画で声の割合が増えたときの寄与シェア追従相関を比較する。</li>
 </ol>
 <div class="flow-chain" aria-label="Phase 3の多角的切り分けフロー図">
-<div class="flow-node node-input">変える3つの軸：① XAI手法 ／ ② 生成ASR（4種） ／ ③ 雑音の強さ（−5, 0, +10 dB）</div>
+<div class="flow-node node-input">変える3つの軸：① XAI手法 ／ ② 生成ASR（4種） ／ ③ 雑音の強さ（案② 3段階・追加③ −15〜+30 dB 10段階）</div>
 <div class="flow-down">↓</div>
-<div class="flow-node node-xai">介入AUC（説明としての効き方）と 再構成波形（音声加工としての性能）を分離測定</div>
+<div class="flow-node node-xai">介入AUC（説明としての効き方）・声優勢度相関 ρ と 再構成波形（音声加工としての性能）を分離測定</div>
 <div class="flow-down">↓</div>
-<div class="flow-node node-eval">独立評価器 Reazon の ΔCER（混合音より誤字が減る条件の実証）</div>
+<div class="flow-node node-eval">独立評価器 Reazon の ΔCER（混合音より誤字が減る条件の実証）と 10段階SNR追従</div>
 </div>
 </div>
 </div>
@@ -282,7 +282,7 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <span class="qa-label">③ 結果はどうだったか、どう読めばよいか</span>
 
 <div class="slide-headline">
-【結果】① スコアを最も強く動かす「遮蔽（介入AUC 0.628）」でも、上位60%だけ残す再構成では全モデルで波形MAEが下がる一方CERが大幅に悪化し、「60%保持は削りすぎ」と判明した。② 一方、雑音が非常に強い −5 dB 条件で LaboroTV 等のIGを使うと、独立評価器 Reazon の CER が混合音より平均 −3.99 ポイント（95%区間 −5.49〜−2.46 pp、白色雑音では −8.30 pp）明確に改善した。
+【結果】① スコアを最も強く動かす「遮蔽（介入AUC 0.628）」でも、上位60%だけ残す再構成では全モデルで波形MAEが下がる一方CERが大幅に悪化し、「60%保持は削りすぎ」と判明した。② 一方、雑音が非常に強い −5 dB 条件で LaboroTV 等のIGを使うと、独立評価器 Reazon の CER が混合音より平均 −3.99 ポイント（95%区間 −5.49〜−2.46 pp、白色雑音では −8.30 pp）明確に改善した。③ −15〜+30 dB（10段階）の検証では、正IG・絶対IGは全10段階すべてのSNRで声の位置に正の相関（Whisper正IG：0.313 → 0.567）と高い保持差 J を維持し、同一区画追従も正（+0.025 / +0.052）だったのに対し、非IG 3手法は −0.120〜−0.164 と逆向きに動いた。
 </div>
 
 <div class="fig-box">
@@ -311,7 +311,7 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 </div>
 <div class="fig-guide">
-<strong>🔍 どこに注目し、何を比較するか：</strong>左パネルの「全保持（30.0%）」が混合音（31.3%）より悪化していないことから、<strong>音を画像にして戻す逆変換自体は悪犯人ではなく、「40%もの面積を一気にゼロにする削りすぎ（60%保持）」が声を壊していた</strong>ことが分かります。そして右パネルから、<strong>雑音が声より強い過酷な条件（−5 dB、特に定常的な白色雑音）では、実際に第三者ASR（Reazon）の文字起こしを改善できる</strong>という本研究初の明確なプラス効果が得られました。
+<strong>🔍 どこに注目し、何を比較するか：</strong>左パネルの「全保持（30.0%）」が混合音（31.3%）より悪化していないことから、<strong>音を画像にして戻す逆変換自体は悪犯人ではなく、「40%もの面積を一気にゼロにする削りすぎ（60%保持）」が声を壊していた</strong>ことが分かります。そして右パネルから、<strong>雑音が声より強い過酷な条件（−5 dB、特に定常的な白色雑音）では、実際に第三者ASR（Reazon）の文字起こしを改善できる</strong>という本研究初の明確なプラス効果が得られました。また下の10段階SNR実測グラフの通り、IGが声の位置を選ぶ性質は −15 dB〜+30 dB の全領域で一貫して成り立っています。
 </div>
 </div>
 
@@ -326,26 +326,30 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <figcaption><strong>実測グラフ（案②）：</strong>−5 dBでは全4生成ASRでReazon CERが混合音より改善（特にLaboroTV −3.99 pp）。</figcaption>
 </figure>
 </div>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_extensions/20261125_v1/report-media/additional-c-pos-ig-snr10.png"></a>
+<figcaption><strong>実測グラフ（追加③ −15〜+30 dB・10段階SNRの総括）：</strong>正IG（紫太線）と絶対IG（緑線）は全10段階すべてのSNRで声優勢度との高い正相関 ρ と成分保持差 J を維持しているのに対し、入力×勾配や遮蔽（60%保持）は高SNR側で負へ低下。</figcaption>
+</figure>
 </div>
 </div>
 </section>
 
-<section class="exp-card exp-running" id="phase4">
+<section class="exp-card" id="phase4">
 <div class="exp-head">
-<span class="exp-meta">Phase 4（最適保持率の特定と最終横断実験） · 2026年11月28日開始 → 現在最終段階を計算中 · 関連: <a href="advisor-xai-tuned.md">設定選定と本実験</a></span>
-<h2>Phase 4：10種類のXAI手法の最適保持率選定（完了）と、採用設定での本実験（最終段階を計算中） <span class="st-badge st-running">選定完了・observe計算中</span></h2>
+<span class="exp-meta">Phase 4（最適保持率の特定と最終横断本実験） · 2026年11月28日開始 〜 12月1日 本実験完了（追加③の10段階SNR拡張のみ継続中） · 関連: <a href="advisor-xai-tuned.md">設定選定と本実験</a></span>
+<h2>Phase 4：10種類のXAI手法の最適保持率選定と、採用設定での4モデル横断本実験 <span class="st-badge st-done">本実験完了</span> <span class="st-badge st-running">10段階SNR拡張のみ計算中</span></h2>
 </div>
 
 <div class="qa-block qa-why">
 <span class="qa-label">① 私はなぜこの実験を行ったのか</span>
-<p>Phase 3で「上位60%保持は削りすぎだった」と分かったため、手法ごとの実力を公平に比べるには、まず<strong>「各手法で何%残せば一番文字誤りが少なくなるか」を本番とは別のデータで事前に決める</strong>必要がありました。あわせて比較対象を <strong>SHAP・LIME・SmoothGrad・Grad-CAM・Attention Rollout</strong> を含む計10種類のXAI手法へ広げ、選んだベスト設定で追加①〜③の本実験をやり直す総仕上げの検証を行いました。</p>
+<p>Phase 3で「上位60%保持は削りすぎだった」と分かったため、手法ごとの実力を公平に比べるには、まず<strong>「各手法で何%残せば一番文字誤りが少なくなるか」を本番とは別のデータで事前に決める</strong>必要がありました。あわせて比較対象を <strong>SHAP・LIME・SmoothGrad・Grad-CAM・Attention Rollout</strong> を含む計10種類のXAI手法へ広げ、選んだ最良設定（絶対IG 97%・正IG 97%・他8手法 90%保持）に揃えて追加①〜③の本実験を実行し、<strong>「①絶対IGを上回るXAI手法はあるか」「②混合音より改善する条件は広がるか」「③声の優勢度への相関・追従は手法間でどう異なるか」</strong>を最終検証しました。</p>
 </div>
 
 <div class="qa-block qa-what">
-<span class="qa-label">② 何を確かめるために何を測ったのか（および 20:41 JST 時点の最新進捗）</span>
-<p>未使用の開発用10発話×4モデル（共通有効37組、Grad-CAM 35組）で保持率 30%〜97% を総当たり評価して各手法の採用設定をロックしたのち、本実験の5段階キューを実行しています（11/29早朝の保存重複バグ修正・読戻し事前検証を経て、A100 GPU 4枚で継続実行中）。<strong>本日午前の時点（<code>confirm</code> 72/240組）から大きく進み、確認実験と混ぜ直し実験（<code>dev</code>・<code>confirm</code>・<code>old</code>・<code>new</code>）はすべて完了して最終の <code>observe</code> 段階に入っています。</strong></p>
+<span class="qa-label">② 何を確かめるために何を測ったのか（および段階別の完了状況）</span>
+<p>未使用の開発用10発話×4モデル（共通有効37組、Grad-CAM 35組）で保持率 30%〜97% を総当たり評価して採用設定を確定したのち、本実験の6段階（<code>tune</code>・<code>dev</code>・<code>confirm</code>・<code>old</code> 4段階・<code>new</code> 4段階・<code>observe</code> 1,000混合×4モデル＝4,000組）をすべて完走し、保存データの検算まで完了しました。なお、追加③の混合比操作をさらに −15〜+30 dB（5 dB刻み・10段階）へ広げる拡張計算（<code>snr10/</code>）のみ、既存完了分を保全した別フォルダで継続実行中です（2026-12-01 11:05 JST 時点で 490 / 1,400 モデル条件完了）。</p>
 
-<div class="stage-list" aria-label="Phase 4 最新進捗（2026-11-29 20:41 JST）">
+<div class="stage-list" aria-label="Phase 4 完了状況（2026-12-01 11:05 JST）">
 <div class="stage-item">
 <strong>1. <code>tune</code>（保持率選定）</strong>
 <div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
@@ -354,7 +358,7 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <div class="stage-item">
 <strong>2. <code>dev</code>（条件選定）</strong>
 <div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
-<span><strong>48 / 48 組 完了</strong></span>
+<span><strong>48 / 48 組 完了</strong>（288混合）</span>
 </div>
 <div class="stage-item">
 <strong>3. <code>confirm</code>（追加①・②確認）</strong>
@@ -373,8 +377,13 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 <div class="stage-item">
 <strong>6. <code>observe</code>（既存1,000混合）</strong>
-<div class="stage-bar"><div class="stage-fill-run" style="width:4.7%"></div></div>
-<span><strong>188 / 4,000 組計算中</strong>（4.7%）</span>
+<div class="stage-bar"><div class="stage-fill-done" style="width:100%"></div></div>
+<span><strong>4,000 / 4,000 組 完了</strong>（100%）</span>
+</div>
+<div class="stage-item">
+<strong>拡張: <code>snr10</code>（10段階SNR）</strong>
+<div class="stage-bar"><div class="stage-fill-run" style="width:35.0%"></div></div>
+<span><strong>490 / 1,400 条件 計算中</strong>（35.0%）</span>
 </div>
 </div>
 
@@ -382,50 +391,137 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <div class="rich-plot-grid">
 <figure class="rich-plot">
 <a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/settings-ig.png"></a>
-<figcaption><strong>選定完了グラフ（IG 2手法）：</strong>97%保持で平均CERが最小化（絶対IG 33.39%）。</figcaption>
+<figcaption><strong>選定実測グラフ（IG 2手法）：</strong>97%保持で平均CERが最小化（絶対IG 33.39%）。</figcaption>
 </figure>
 <figure class="rich-plot">
 <a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/settings-others.png"></a>
-<figcaption><strong>選定完了グラフ（非IG 8手法）：</strong>全8手法で90%保持が平均CER最小となり採用。</figcaption>
+<figcaption><strong>選定実測グラフ（非IG 8手法）：</strong>全8手法で90%保持が平均CER最小となり採用。</figcaption>
 </figure>
 </div>
 </div>
 </div>
 
 <div class="qa-block qa-result">
-<span class="qa-label">③ 結果はどうだったか（選定完了分）、本実験完了後はどう読めばよいか</span>
+<span class="qa-label">③ 結果はどうだったか、どう読めばよいか（選定および本実験の確定実測結果）</span>
 
 <div class="slide-headline">
-【選定の実測結果】全10手法すべてで「大きく削る（30〜60%）より、下位3〜10%だけを控えめに除く最大保持率（絶対IG 97%：CER 33.39%、正IG 97%：44.06%、他8手法 90%：37.81%〜50.08%）」が最も文字誤り率が低くなった（60%保持に比べ 20〜37 ポイント改善）。
+【本実験の確定結果】① 採用設定（IG 97%・他 90%）で確認発話（n=48、Grad-CAM n=44）を比較した結果、<strong>全10手法中で「絶対IG 97%」が最も文字誤り率が低く</strong>、他9手法はすべて +5.61〜+16.62 pp 有意に悪化した。② 強雑音の<strong>白色 −5 dB × LaboroTV × 絶対IG 97% では独立評価器 Reazon の CER が混合音より −7.10 pp</strong>（95%区間 −10.49〜−3.57 pp）大幅改善した一方、0/+10 dB や交通雑音へは改善が広がらなかった。③ <strong>声の優勢度との相関・同一区画のSNR追従では「Permutation SHAP」が全10手法中トップ</strong>（既存1,000件相関 ρ = 0.681、新30組追従 ρ = +0.148）だったが、粗い区画単位で1割削るSHAPより、細かい1メルセル単位で累積97%を残す絶対IGの方が成分保持差 J（+12.56 pp vs +3.61 pp）と音の連続性に優れ、再構成CERで圧勝した。
 </div>
 
-<div class="fig-box is-dummy">
+<div class="fig-box">
 <div class="fig-top">
-<span class="fig-title">模式図P4：最終段階 <code>observe</code> 完了・自動集計後に確認する「3つの判定ポイント」</span>
-<span class="fig-tag tag-dummy">⚠️ 模式図・ダミー例示（本実験の最終集計値は未確定であり実測値ではありません）</span>
-</div>
-<div class="dummy-notice">
-注意：<code>confirm</code>・<code>old</code>・<code>new</code> の個別計算は完了していますが、最終レポートは <code>observe</code> 完了（<code>COMPUTE_DONE</code>）後に一括検算・出力される設計です。下の数値は完成後の読み方を示す架空のダミー例です。
+<span class="fig-title">図P4-A（本実験・追加①＆追加②確定値）：絶対IG（97%）に対する各手法のCER差と、条件別のReazon ΔCER</span>
+<span class="fig-tag tag-real">実測値（追加① 4モデル等重み n=48［Grad-CAM n=44］／ 追加② 360混合）</span>
 </div>
 <div class="dual-panels">
 <div class="chart-panel">
-<h4>判定①：90%保持で絶対IG（97%）を上回る手法はあるか？</h4>
-<p class="chart-sub">追加①（確認60発話）：各手法の Reazon CER − 絶対IG CER</p>
-<div class="bar-row"><span class="bar-label">他手法が優位な例</span><div class="bar-track"><div class="bar-fill fill-dummy" style="width:32%"></div></div><span class="bar-val">例: −2.0 pp</span></div>
-<div class="bar-row"><span class="bar-label">絶対IG 97%（基準）</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:4%"></div></div><span class="bar-val">基準 0.0 pp</span></div>
-<div class="bar-row"><span class="bar-label">絶対IGが優位な例</span><div class="bar-track"><div class="bar-fill fill-dummy" style="width:65%"></div></div><span class="bar-val">例: +6.5 pp</span></div>
+<h4>追加①：絶対IG 97% との Reazon CER差（手法 − 絶対IG）</h4>
+<p class="chart-sub">0 pp が絶対IGと同等。全9手法で99.5%区間下限まで正（絶対IGが最良）</p>
+<div class="bar-row"><span class="bar-label">絶対IG (97%)</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:3%"></div></div><span class="bar-val">基準 0.00 pp</span></div>
+<div class="bar-row"><span class="bar-label">Rollout (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:34%"></div></div><span class="bar-val">+5.61 pp</span></div>
+<div class="bar-row"><span class="bar-label">Perm. SHAP (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:42%"></div></div><span class="bar-val">+6.98 pp</span></div>
+<div class="bar-row"><span class="bar-label">LIME (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:48%"></div></div><span class="bar-val">+7.94 pp</span></div>
+<div class="bar-row"><span class="bar-label">正IG (97%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:54%"></div></div><span class="bar-val">+8.90 pp</span></div>
+<div class="bar-row"><span class="bar-label">SmoothGrad (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:55%"></div></div><span class="bar-val">+9.12 pp</span></div>
+<div class="bar-row"><span class="bar-label">Saliency (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:57%"></div></div><span class="bar-val">+9.52 pp</span></div>
+<div class="bar-row"><span class="bar-label">Occlusion (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:59%"></div></div><span class="bar-val">+9.86 pp</span></div>
+<div class="bar-row"><span class="bar-label">Grad-CAM (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:62%"></div></div><span class="bar-val">+10.30 pp</span></div>
+<div class="bar-row"><span class="bar-label">Input×Grad (90%)</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:100%"></div></div><span class="bar-val">+16.62 pp</span></div>
 </div>
 <div class="chart-panel">
-<h4>判定②：混合音に勝つ条件（ΔCER &lt; 0）と声への追従</h4>
-<p class="chart-sub">追加②（360混合）と追加③（新30組の同一区画追従 ρ）</p>
-<div class="bar-row"><span class="bar-label">−5 dB での改善幅</span><div class="bar-track"><div class="bar-fill fill-dummy" style="width:55%"></div></div><span class="bar-val">例: −4.2 pp</span></div>
-<div class="bar-row"><span class="bar-label">0 / +10 dB の変化</span><div class="bar-track"><div class="bar-fill fill-dummy" style="width:22%"></div></div><span class="bar-val">例: −0.5 pp</span></div>
-<div class="bar-row"><span class="bar-label">同一区画の追従 ρ</span><div class="bar-track"><div class="bar-fill fill-dummy" style="width:40%"></div></div><span class="bar-val">正か負か確認</span></div>
+<h4>絶対IG 97% の混合音比 Reazon ΔCER（負＝緑が混合音より改善）</h4>
+<p class="chart-sub">確認割り当て平均では3モデルで混合音以下、白色 −5 dBで大幅改善</p>
+<div class="bar-row"><span class="bar-label">白色−5dB·LaboroTV</span><div class="bar-track"><div class="bar-fill fill-good" style="width:100%"></div></div><span class="bar-val">−7.10 pp</span></div>
+<div class="bar-row"><span class="bar-label">白色−5dB·CSJ Conf</span><div class="bar-track"><div class="bar-fill fill-good" style="width:50%"></div></div><span class="bar-val">−3.57 pp</span></div>
+<div class="bar-row"><span class="bar-label">白色−5dB·Whisper</span><div class="bar-track"><div class="bar-fill fill-good" style="width:37%"></div></div><span class="bar-val">−2.65 pp</span></div>
+<div class="bar-row"><span class="bar-label">確認平均·Whisper</span><div class="bar-track"><div class="bar-fill fill-good" style="width:21%"></div></div><span class="bar-val">−1.46 pp</span></div>
+<div class="bar-row"><span class="bar-label">確認平均·LaboroTV</span><div class="bar-track"><div class="bar-fill fill-good" style="width:16%"></div></div><span class="bar-val">−1.12 pp</span></div>
+<div class="bar-row"><span class="bar-label">確認平均·CSJ Conf</span><div class="bar-track"><div class="bar-fill fill-good" style="width:9%"></div></div><span class="bar-val">−0.67 pp</span></div>
+<div class="bar-row"><span class="bar-label">選定条件(Laboro 0dB)</span><div class="bar-track"><div class="bar-fill fill-good" style="width:3%"></div></div><span class="bar-val">−0.13 pp</span></div>
+<div class="bar-row"><span class="bar-label">交通−5dB·Whisper</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:36%"></div></div><span class="bar-val">+2.57 pp</span></div>
 </div>
 </div>
 <div class="fig-guide">
-<strong>🔍 完成後にどこに注目し、何を比較するか：</strong>① 10発話選定で好成績だった <strong>絶対IG（97%）</strong> や <strong>Attention Rollout・SmoothGrad・SHAP（90%）</strong> のどれが確認60発話でも最も誤字を抑えるか、② 控えめに削る90〜97%設定にしたことで、Phase 3では −5 dB だけだった「混合音に対する改善（ΔCER &lt; 0）」が 0 dB などにも広がるか、③ 新30組の同一区画追従（追加③）で SHAP・Occlusion 等が正の追従を示すかの3点を比較します（※DeepLIFT・LRPは伝播規則未検証のため未実施と明記します）。
+<strong>🔍 どこに注目し、何を比較するか：</strong>左パネルを見ると、保持率を90%まで緩めても他手法はすべて絶対IG 97%より誤字が多くなっています（非IGで最良の Attention Rollout でも +5.61 pp、SHAP でも +6.98 pp）。また右パネルの通り、絶対IG 97%は確認割り当て条件で4モデルすべて同面積のエネルギー上位（Whisper 33.37% vs 絶対IG 29.84%）やランダムよりCERが低く、<strong>白色雑音 −5 dB × LaboroTV では −7.10 pp と統計的にも明確に混合音を上回りました</strong>。一方、0 dB・+10 dB や非定常な交通 −5 dB では改善せず、また逆変換のみの「全保持NNLS対照（確認平均 −0.86〜−1.38 pp）」や白色 −5 dB での同面積エネルギー上位（−2.24〜−5.53 pp）も低下を示すため、「定常強雑音で不要帯域を控えめに抑える利得」として対照条件と併せて解釈するのが正確です。
 </div>
+</div>
+
+<div class="fig-box">
+<div class="fig-top">
+<span class="fig-title">図P4-B（本実験・追加③確定値）：「声の優勢度 q との相関・追従」と「成分保持差 J」に見る SHAP と IG の役割の違い</span>
+<span class="fig-tag tag-real">実測値（既存1,000混合 4モデル平均 ／ 新30組×4段階SNR 4モデル平均）</span>
+</div>
+<div class="dual-panels">
+<div class="chart-panel">
+<h4>既存1,000混合：声優勢度 q ↔ 重要度の順位相関 ρ（4モデル平均）</h4>
+<p class="chart-sub">どの区画に声があるかを当てる順位相関では SHAP が全10手法中1位</p>
+<div class="bar-row"><span class="bar-label">Perm. SHAP</span><div class="bar-track"><div class="bar-fill fill-xai" style="width:100%"></div></div><span class="bar-val">+0.681</span></div>
+<div class="bar-row"><span class="bar-label">LIME</span><div class="bar-track"><div class="bar-fill fill-xai" style="width:80%"></div></div><span class="bar-val">+0.544</span></div>
+<div class="bar-row"><span class="bar-label">正IG</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:77%"></div></div><span class="bar-val">+0.523</span></div>
+<div class="bar-row"><span class="bar-label">絶対IG</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:73%"></div></div><span class="bar-val">+0.494</span></div>
+<div class="bar-row"><span class="bar-label">Occlusion</span><div class="bar-track"><div class="bar-fill fill-xai" style="width:53%"></div></div><span class="bar-val">+0.362</span></div>
+<div class="bar-row"><span class="bar-label">Rollout</span><div class="bar-track"><div class="bar-fill fill-grad" style="width:51%"></div></div><span class="bar-val">+0.345</span></div>
+<div class="bar-row"><span class="bar-label">Grad-CAM</span><div class="bar-track"><div class="bar-fill fill-grad" style="width:35%"></div></div><span class="bar-val">+0.239</span></div>
+<div class="bar-row"><span class="bar-label">SmoothGrad</span><div class="bar-track"><div class="bar-fill fill-grad" style="width:25%"></div></div><span class="bar-val">+0.169</span></div>
+<div class="bar-row"><span class="bar-label">Saliency</span><div class="bar-track"><div class="bar-fill fill-grad" style="width:16%"></div></div><span class="bar-val">+0.111</span></div>
+<div class="bar-row"><span class="bar-label">Input×Grad</span><div class="bar-track"><div class="bar-fill fill-ctrl" style="width:5%"></div></div><span class="bar-val">+0.037</span></div>
+</div>
+<div class="chart-panel">
+<h4>新30組 同一区画追従 ρ ／ 1,000混合の成分保持差 J（4モデル平均）</h4>
+<p class="chart-sub">SHAPは追従1位だが粗い区画のため保持差Jは小さく、IGはセル単位でJが大</p>
+<div class="bar-row"><span class="bar-label">SHAP 追従 ρ</span><div class="bar-track"><div class="bar-fill fill-good" style="width:74%"></div></div><span class="bar-val">+0.148</span></div>
+<div class="bar-row"><span class="bar-label">絶対IG 追従 ρ</span><div class="bar-track"><div class="bar-fill fill-good" style="width:33%"></div></div><span class="bar-val">+0.066</span></div>
+<div class="bar-row"><span class="bar-label">正IG 追従 ρ</span><div class="bar-track"><div class="bar-fill fill-good" style="width:33%"></div></div><span class="bar-val">+0.065</span></div>
+<div class="bar-row"><span class="bar-label">Occlusion 追従 ρ</span><div class="bar-track"><div class="bar-fill fill-bad" style="width:78%"></div></div><span class="bar-val">−0.156</span></div>
+<div class="bar-row"><span class="bar-label">正IG 保持差 J</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:100%"></div></div><span class="bar-val">+27.88 pp</span></div>
+<div class="bar-row"><span class="bar-label">絶対IG 保持差 J</span><div class="bar-track"><div class="bar-fill fill-ig" style="width:45%"></div></div><span class="bar-val">+12.56 pp</span></div>
+<div class="bar-row"><span class="bar-label">Rollout 保持差 J</span><div class="bar-track"><div class="bar-fill fill-grad" style="width:22%"></div></div><span class="bar-val">+6.02 pp</span></div>
+<div class="bar-row"><span class="bar-label">SHAP 保持差 J</span><div class="bar-track"><div class="bar-fill fill-xai" style="width:13%"></div></div><span class="bar-val">+3.61 pp</span></div>
+</div>
+</div>
+<div class="fig-guide">
+<strong>🔍 どこに注目し、何を比較するか：</strong>左パネルと右パネル上段では <strong>Permutation SHAP</strong> が声優勢度相関（+0.681）でも同一区画のSNR追従（+0.148：全4モデルで99.5%区間下限まで正）でもトップであり、「どこに声があるかを説明する力」が極めて高いことが分かります。それにもかかわらず図P4-Aの再構成CERで <strong>絶対IG 97%</strong> が勝ったのはなぜか、その答えが右パネル下段の<strong>保持差 J（絶対IG +12.56 pp vs SHAP +3.61 pp）</strong>にあります。SHAPやOcclusionは計算コスト上「4周波数×8時間」の粗いブロック単位で重要度を測って下位10%のブロックを丸ごとゼロにするため、声の倍音構造に四角い穴が開きます。対して絶対IGは<strong>1メルセル単位の細密な解像度</strong>で声の輪郭に沿って累積97%を残せるため、再構成音の認識精度で最も有利になったと解釈できます。
+</div>
+</div>
+
+<p><strong>処理完了・失敗・数値品質の区別：</strong>4モデル×10手法の計画数に対し、<code>dev</code> は 2,750/2,880件完了（失敗130・品質未達26）、<code>confirm</code> は 13,389/14,400件完了（失敗1,011・品質未達103）、<code>old</code> は 746/800件完了（失敗54・品質未達18）、<code>new</code> は 4,587/4,800件完了（失敗213・品質未達92）、<code>observe</code> は 39,418/40,000件完了（失敗582・品質未達296）です（未処理残り0件。失敗は混合音での認識無出力・無マスク連合スコア不一致・Grad-CAMゼロ質量等であり、成功や0へ置き換えず分離集計。DeepLIFT・LRPは伝播規則未検証のため未実施）。全モデル・全条件の詳細表は <a href="advisor-xai-tuned.md">設定選定と本実験の詳細ページ</a> を参照してください。</p>
+
+<div class="public-keep-media">
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/whisper.png"></a>
+<figcaption><strong>実測グラフ（追加① Whisper）：</strong>絶対IG（<code>ig_abs</code>, 29.84%）と全保持（<code>full</code>, 30.00%）が最小CERとなり、他手法・同面積対照を上回る。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/laborotv.png"></a>
+<figcaption><strong>実測グラフ（追加① LaboroTV）：</strong>絶対IG（26.69%）が最小CERかつ ΔSI-SDR +1.17 dB と音響・認識の両面で最良。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/dominance-observe.png"></a>
+<figcaption><strong>実測グラフ（追加③ 既存1,000混合）：</strong>4生成ASRすべてで青バー（声優勢度↔寄与度相関 ρ）は SHAP が首位、次いで LIME・正IG・絶対IG。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/dominance-new.png"></a>
+<figcaption><strong>実測グラフ（追加③ 新30組 同一区画追従）：</strong>SNR上昇に対する寄与シェア追従（青）は全4モデルで SHAP が明確な正、旧世代3モデルでは IG も正。</figcaption>
+</figure>
+</div>
+<details>
+<summary>残り2モデル（CSJ Transformer・CSJ Conformer）および旧5組の実測グラフ（計3枚）を開く</summary>
+<div class="rich-plot-grid">
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/csj_transformer.png"></a>
+<figcaption><strong>追加① CSJ Transformer：</strong>10手法＋対照条件の Reazon CER・波形MAE・ΔSI-SDR。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/csj_conformer.png"></a>
+<figcaption><strong>追加① CSJ Conformer：</strong>絶対IG（29.67%）が混合音（30.35%）および他9手法を下回る。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_xai/20261128_tuned_v2/figures/dominance-old.png"></a>
+<figcaption><strong>追加③ 旧5組混ぜ直し：</strong>同一区画の寄与シェア・実出力利得のSNR追従相関。</figcaption>
+</figure>
+</div>
+</details>
 </div>
 </div>
 </section>
@@ -599,8 +695,8 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <div class="slide-card is-key">
 <div class="slide-card-top"><span class="slide-no">Slide 8 · 実験②（問いAの回答）</span><span class="slide-time">約0:55</span></div>
 <h4>原因切り分け①（問いA）：IGは雑音ではなく「人間の声」を選べていたか？</h4>
-<p class="slide-msg">答えは Yes。同面積の音量順やランダムより明確に「声」を優先して保持していた（保持差 J = +14.29 pp）。</p>
-<p class="slide-vis"><strong>載せる図（図P2ベース）：</strong>混ぜる前の声・雑音パワーと照合した保持差 J の棒グラフ（IG +14.29 pp vs エネルギー +4.49 pp vs ランダム −0.04 pp）と実波形の減衰差。<strong>注目点：</strong>場所選び自体は成功していること。</p>
+<p class="slide-msg">答えは Yes。1,000発話でも −15〜+30 dB の全10段階SNRでも、IGは一貫して「声」を優先保持していた（保持差 J = +14.29 pp）。</p>
+<p class="slide-vis"><strong>載せる図（図P2 ＋ 追加③ 10段階SNRグラフ）：</strong>左に1,000件の保持差 J（IG +14.29 pp vs エネルギー +4.49 pp vs ランダム −0.04 pp）、右に −15〜+30 dB 全10段階で正IG・絶対IGが高い正相関を維持した推移図。<strong>注目点：</strong>場所選び自体は全SNRで成功していること。</p>
 <p class="slide-bridge">次へのつなぎ：「声の場所は合っている。では、雑音の強さや生成に使うASRモデルを変えるとどうなるかを調べました。」</p>
 </div>
 
@@ -620,19 +716,19 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <p class="slide-bridge">次へのつなぎ：「この最良保持率（IG 97%・他90%）に揃えて、4モデル×10手法を公平に比較した本実験の結果です。」</p>
 </div>
 
-<div class="slide-card is-pending">
-<div class="slide-card-top"><span class="slide-no">Slide 11 · 実験⑤（採用設定での本実験）</span><span class="slide-time">約0:55</span></div>
-<h4>最適保持率（97% / 90%）での 4モデル × 10種XAI 横断比較（※最終集計差し込み枠）</h4>
-<p class="slide-msg">【発表時差し込み】<code>observe</code> 完了後に確定する実測表を配置し、「絶対IG 97%に対する各手法の優劣」と「改善するSNR範囲」を示す。</p>
-<p class="slide-vis"><strong>載せる図（現時点は模式図P4の枠組み）：</strong>左に確認60発話での10手法 CER・MAE 比較、右に追加②・③の条件別改善と追従相関。（※万一発表時点で一部計算中なら、完了済み段階と進行状況を明記して提示。）</p>
+<div class="slide-card is-key">
+<div class="slide-card-top"><span class="slide-no">Slide 11 · 実験⑤（採用設定での本実験）</span><span class="slide-time">約1:00</span></div>
+<h4>最適保持率（97% / 90%）での 4モデル × 10種XAI 横断比較（本実験の結論）</h4>
+<p class="slide-msg">再構成CERでは「絶対IG 97%」が全10手法中最良（白色 −5 dB×LaboroTVで −7.10 pp 改善）。一方、声優勢度との相関・追従では「SHAP」が首位となり、解像度と用途の違いが判明。</p>
+<p class="slide-vis"><strong>載せる図（確定した図P4-A ＋ 図P4-B）：</strong>左に確認発話での絶対IG比 ΔCER（他9手法は +5.61〜+16.62 pp 悪化、絶対IGは3モデル平均で混合音以下）、右に1,000件の声相関 ρ（SHAP 0.681 が1位）と保持差 J（1セル単位の絶対IG +12.56 pp vs 粗い区画のSHAP +3.61 pp）の対比図。</p>
 <p class="slide-bridge">次へのつなぎ：「ここまでを一度まとめ、もう1つの問いである『単語ごとの抽出』へ移ります。」</p>
 </div>
 
 <div class="slide-card">
 <div class="slide-card-top"><span class="slide-no">Slide 12 · 小括①</span><span class="slide-time">約0:35</span></div>
 <h4>前半のまとめ：発話全体の雑音除去について分かったこと</h4>
-<p class="slide-msg">①重要領域は声を捉えている、②強く削ると連続性が壊れるため90〜97%保持が必要、③強雑音（−5 dB）で認識改善が成立する。</p>
-<p class="slide-vis"><strong>載せる図（既存17頁のパイプライン図を改良）：</strong>パイプラインの各矢印に「◎ 声の選択は成功（J=+14.3pp）」「▲ 強すぎるハードマスクがボトルネック」「◎ −5 dB×LaboroTVでCER −3.99pp改善」と検証済みの結論ラベルを付けた整理図。</p>
+<p class="slide-msg">①声の場所特定・追従はSHAPやIGで成立、②再構成には細密なセル単位の「絶対IG 97%」が最良、③定常強雑音（白色 −5 dB）で明確に認識改善。</p>
+<p class="slide-vis"><strong>載せる図（既存17頁のパイプライン図を改良）：</strong>パイプラインの各矢印に「◎ 声の位置相関はSHAP(0.681)・IGで成功」「▲ 粗いタイル削除や強すぎるマスクがボトルネック」「◎ 細密な絶対IG 97% × 白色 −5 dB で CER −7.10 pp（先行案② −3.99 pp）改善」と結論ラベルを付けた整理図。</p>
 <p class="slide-bridge">次へのつなぎ：「続いて3つ目の問い、『文全体ではなく1つの単語に注目したらその単語を取り出せるか』を検証します。」</p>
 </div>
 </div>
@@ -675,24 +771,24 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <div class="slide-card is-key">
 <div class="slide-card-top"><span class="slide-no">Slide 16 · 総括表</span><span class="slide-time">約0:45</span></div>
 <h4>結論：3つの問いに対する回答まとめ</h4>
-<p class="slide-msg">素朴な仮説がそのまま通らない原因を1つずつ実験で切り分け、成立する条件と限界を明らかにした。</p>
-<p class="slide-vis"><strong>載せる表：</strong><br>・<strong>問いA（声の場所）：</strong>◎ 声優勢領域を優先保持（J = +14.29 pp）<br>・<strong>問いB（雑音除去）：</strong>◯ 強雑音（−5 dB）×旧世代ASRでCER −3.99 pp改善。ただし強すぎるマスクは有害で90〜97%保持が必須<br>・<strong>問いC（単語抽出）：</strong>◯ 位置特定は摂動系（Occlusion/SHAP/LIME 3.3〜3.5倍）が有効。音声単独切り出しには保持率・差分設計が別途必要</p>
+<p class="slide-msg">素朴な仮説がそのまま通らない原因を1つずつ実験で切り分け、手法ごとの適材適所（説明 vs 再構成）と成立条件を明らかにした。</p>
+<p class="slide-vis"><strong>載せる表：</strong><br>・<strong>問いA（声の場所）：</strong>◎ 声優勢領域を優先保持（IG 保持差 J = +14.29 pp、10段階SNRでも全領域で正相関。1,000件の声順位相関では SHAP が ρ = 0.681 で首位）<br>・<strong>問いB（雑音除去）：</strong>◯ 再構成CERでは1セル単位で97%を残す<strong>絶対IG 97%が全10手法中最良</strong>。強雑音（−5 dB×LaboroTV）でCER −3.99 pp（白色 −5 dB では −7.10〜−8.30 pp）改善<br>・<strong>問いC（単語抽出）：</strong>◯ 位置特定は摂動系（Occlusion/SHAP/LIME 3.3〜3.5倍）が有効。音声単独切り出しには保持率・差分設計が別途必要</p>
 <p class="slide-bridge">次へのつなぎ：「本研究で得られた知見の価値を整理します。」</p>
 </div>
 
 <div class="slide-card">
 <div class="slide-card-top"><span class="slide-no">Slide 17 · 研究の貢献</span><span class="slide-time">約0:40</span></div>
 <h4>本研究の意義：「説明としての良さ」と「音声加工としての良さ」のギャップの解明</h4>
-<p class="slide-msg">①音響誤差（MAE）と文字誤り率（CER）、②認識スコアへの効き方（AUC）と再構成品質、③位置特定と音声抽出の3つの違いを実証した。</p>
-<p class="slide-vis"><strong>載せる図：</strong>3つの「イコールではない（≠）」を並べたビジュアルカード。単一指標だけで判断せず、独立評価器 Reazon・全保持対照・同面積エネルギー／ランダム対照を置いて厳密に検証した点を強調。</p>
+<p class="slide-msg">①音響誤差（MAE）≠ 文字誤り率（CER）、②声・単語の位置説明力（SHAP・Occlusion）≠ 再構成適性（細密な絶対IG 97%）、③位置特定 ≠ 音声切り出しを実証。</p>
+<p class="slide-vis"><strong>載せる図：</strong>3つの「イコールではない（≠）」を並べたビジュアルカード。単一指標だけで判断せず、4生成ASR×10手法・独立評価器 Reazon・全保持NNLS対照・同面積エネルギー／ランダム対照を置いて厳密に検証した点を強調。</p>
 <p class="slide-bridge">次へのつなぎ：「これらを踏まえた今後の展望で発表を締めくくります。」</p>
 </div>
 
 <div class="slide-card">
 <div class="slide-card-top"><span class="slide-no">Slide 18 · 今後の展望</span><span class="slide-time">約0:35</span></div>
 <h4>残された課題と今後の展望</h4>
-<p class="slide-msg">① 0か1かのハードマスクから連続重み（ソフトマスク・複素STFT重み付け）への拡張、② 摂動系マップを用いた単語区間抽出と聴取評価。</p>
-<p class="slide-vis"><strong>載せる箇条書き＋小図：</strong><br>1. 進行中の10手法本実験（<code>observe</code> 含む全段階）の最終比較確定<br>2. 音の連続性を壊さない「ソフトマスク（除外区画も完全な0にせず弱める）」の検証<br>3. 単語別マップと全文マップの差分による単語抽出と、手動境界・聴取評価の実施、複数話者データへの拡張</p>
+<p class="slide-msg">① 0か1かのハードマスクから連続重み（ソフトマスク・複素STFT重み付け）への拡張、② 細密化した摂動系マップと全文差分による単語音声抽出。</p>
+<p class="slide-vis"><strong>載せる箇条書き＋小図：</strong><br>1. 音の連続性を壊さない「ソフトマスク（除外区画も完全な0にせず連続重みで減衰）」および複素スペクトル位相保持の検証<br>2. SHAP等の高い声・単語局在性とIGの細密な周波数解像度を両立するハイブリッドマスクの検討（進行中の10手法版・10段階SNR拡張の完走確認を含む）<br>3. 単語別マップと全文マップの差分による単語抽出と、手動境界確認・人間による聴取評価の実施</p>
 <p class="slide-bridge">結び：「以上で発表を終わります。ご清聴ありがとうございました。」</p>
 </div>
 </div>
@@ -720,9 +816,9 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <td>品質基準（絶対残差 ≤ 0.01 または相対 ≤ 10%）の説明と、64→128→256点へ引き上げた際の合格率推移、合格群のみに絞っても主結論（声優勢相関・摂動系集中順位）が一致した表。</td>
 </tr>
 <tr>
-<td><strong>失敗・欠測・NNLS未収束の扱い</strong></td>
-<td>「認識失敗やスコア不一致のデータはどう扱ったか？」</td>
-<td>失敗を0や成功に置き換えず分離した方針（例：単語区間XAIでの公式スコア照合差による630件除外、Grad-CAMゼロ質量11件、案②での無出力9件）。</td>
+<td><strong>失敗・欠測・NNLS未収束・対照条件の扱い</strong></td>
+<td>「認識失敗やスコア不一致のデータ、逆変換自体の影響はどう扱ったか？」</td>
+<td>失敗を0や成功に置き換えず分離した方針（Phase 4 <code>confirm</code> 1,011/14,400・<code>observe</code> 582/40,000、Phase 5 641/1,860）と、全保持NNLS対照・同面積エネルギー／ランダム対照との同時比較表。</td>
 </tr>
 <tr>
 <td><strong>モデル間の特性差</strong></td>
