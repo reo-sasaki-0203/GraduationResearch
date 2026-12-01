@@ -95,14 +95,14 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <td><strong><a href="#exp1">実験1</a></strong> 寄与度手法・複数ASRの先行追試（案①・案②）</td>
 <td>11/25 15:55 〜 11/27 07:22</td>
 <td>案①確認 59/60発話（失敗1）／案②確認 510/510混合（一部モデル無出力9件、IG品質未達あり）</td>
-<td><a href="advisor-followups.html">追試詳細</a></td>
+<td><a href="advisor-followups.html">追試詳細</a> ／ <a href="advisor-results.html#exp1">実験1 音声試聴・詳細</a></td>
 </tr>
 <tr>
 <td><strong>完了</strong></td>
 <td><strong><a href="#exp2">実験2</a></strong> 4モデル×非IG手法の拡張比較（追加①〜③：−15〜+30 dB 10段階）</td>
 <td>11/25 17:48開始（10段階拡張含む）</td>
 <td>開発12・確認60・10段階混ぜ直し35組（−15〜+30 dB、350混合）・既存1,000件すべて完了</td>
-<td><a href="advisor-results.html">先行・追加結果</a></td>
+<td><a href="advisor-results.html#exp2">実験2 音声試聴・詳細</a></td>
 </tr>
 <tr>
 <td><strong>完了</strong></td>
@@ -227,7 +227,15 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>左（雑音が強い −5 dB）と右（雑音が弱い +10 dB）で符号が逆転している点に注目してください。特にサーッという定常的な白色雑音の −5 dB では LaboroTV で −8.30 pp と大きく改善した一方、変動の激しい交通雑音や +10 dB では改善が見られませんでした。「元から混合音をある程度読める条件ではマスク加工の歪みが負け、雑音が支配的な条件でのみ不要帯域を削る利得が上回る」という条件依存性を示しています。
 </div>
 </div>
-<p><strong>処理完了・数値品質・限界の区別：</strong>案①は開発12/12完了、確認59/60完了（失敗1件）。案②は確認510混合のうち Whisper と CSJ Transformer が510/510、CSJ Conformer が509/510、LaboroTV が502/510で再構成を完了しました（残り計9件は混合音から文字を1文字も出力できず再構成対象外）。また、IGの数値品質（completeness）合格数は CSJ Transformer 294/510、LaboroTV 292/502、CSJ Conformer 252/509、Whisper 91/510 にとどまっており、数値近似の誤差を含む点に注意が必要です。詳細は <a href="advisor-followups.html">追試の実行記録</a> を参照してください。</p>
+<div class="fig-guide">
+<strong>🎧 実際の音声を聴き比べる（実験1・案①②の試聴ページ）：</strong>
+<ul>
+<li><strong><a href="advisor-results.html#cross-asr">案②の試聴・結果（LaboroTV −5 dB を含む 4生成ASR × 白色・交通 × −5 / 0 / +10 dB）</a></strong>：表とグラフの下にある「案②の試聴」折りたたみから、混合音と4生成ASRの再構成音声・Reazon CER・メル図を並べて比較できます。</li>
+<li><strong><a href="advisor-results.html#attribution">案①の試聴・結果（無音IG・中央値IG・入力勾配・遮蔽の比較）</a></strong>：同じ混合音に対する手法別の再構成音声とメル図を確認できます。</li>
+</ul>
+<small>※音声プレイヤーはローカル閲覧環境で表示されます（GitHub Pages の軽量公開版では表・解説のみ収録）。</small>
+</div>
+<p><strong>処理完了・数値品質・限界の区別：</strong>案①は開発12/12完了、確認59/60完了（失敗1件）。案②は確認510混合のうち Whisper と CSJ Transformer が510/510、CSJ Conformer が509/510、LaboroTV が502/510で再構成を完了しました（残り計9件は混合音から文字を1文字も出力できず再構成対象外）。また、IGの数値品質（completeness）合格数は CSJ Transformer 294/510、LaboroTV 292/502、CSJ Conformer 252/509、Whisper 91/510 にとどまっており、数値近似の誤差を含む点に注意が必要です。詳細は <a href="advisor-followups.html">追試の実行記録</a> および <a href="advisor-results.html#cross-asr">先行・追加結果（音声試聴あり）</a> を参照してください。</p>
 <div class="public-keep-media">
 <div class="rich-plot-grid">
 <figure class="rich-plot">
@@ -407,7 +415,16 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </table></div>
 </div>
 </details>
-<p><strong>処理完了・数値品質・限界の区別：</strong>開発12・確認60・10段階混ぜ直し35組（旧5組50混合＋新30組300混合）・既存1,000件すべて完了しています（初期4段階の出力も別保存で保全）。IGは未達率4割以上の群を128点以上へ引き上げて計算し、全モデルで未達率4割未満を満たしています。追加②の開発データでは29のモデル・混合組が経路照合基準を外れ、共通開発発話2件での条件選定となった制約があります。詳細は <a href="advisor-results.html">寄与度手法・認識器・混合比の実験結果</a> を参照してください。</p>
+<div class="fig-guide">
+<strong>🎧 実際の音声を聴き比べる（実験2・詳細結果ページとの対応）：</strong>
+<ul>
+<li><strong><a href="advisor-results.html#exp2-1">実験2-①（旧称 追加①）：4モデルでCERとMAEを比べる</a></strong>：同じ2発話で4生成ASR×全手法の音声とメル図を比較できます。</li>
+<li><strong><a href="advisor-results.html#exp2-2">実験2-②（旧称 追加②）：同じ5評価器で非IG手法も比較</a></strong>：雑音・SNR別の全6条件×4モデルの音声と5評価器の表を確認できます。</li>
+<li><strong><a href="advisor-results.html#exp2-3">実験2-③（旧称 追加③）：10段階SNR（−15〜+30 dB）での声優勢度追従</a></strong>：旧5組のうち2組を10段階に操作した音声とメル図を聴き比べられます（11/25 12:00以前の前提である <a href="advisor-results.html#dominance">旧称 案③</a> も同ページ下部に収録）。</li>
+</ul>
+<small>※音声プレイヤーはローカル閲覧環境で表示されます（GitHub Pages の軽量公開版では表・解説のみ収録）。</small>
+</div>
+<p><strong>処理完了・数値品質・限界の区別：</strong>開発12・確認60・10段階混ぜ直し35組（旧5組50混合＋新30組300混合）・既存1,000件すべて完了しています（初期4段階の出力も別保存で保全）。IGは未達率4割以上の群を128点以上へ引き上げて計算し、全モデルで未達率4割未満を満たしています。追加②の開発データでは29のモデル・混合組が経路照合基準を外れ、共通開発発話2件での条件選定となった制約があります。詳細は <a href="advisor-results.html#exp2">実験1・実験2の詳細結果と試聴（実験2セクション）</a> を参照してください。</p>
 <div class="public-keep-media">
 <figure class="rich-plot">
 <a href="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"><img alt="追加③ 新規30組・10段階SNRにおける正IGほか各手法の声優勢度相関と保持差J" decoding="async" loading="lazy" src="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"/></a>

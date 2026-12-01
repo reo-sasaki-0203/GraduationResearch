@@ -1,14 +1,32 @@
-# 寄与度手法・認識器・混合比の実験結果
+# 実験1・実験2の詳細結果と試聴（寄与度手法・認識器・混合比）
 
-雑音の混じった音声から、音声認識モデルが判断に使う部分を残すと、文字起こしは良くなるでしょうか。2026年11月25〜27日に行った3案と、それぞれの追加実験（追加③は −15 dB から +30 dB まで 5 dB 刻みの10段階へ拡張）の結果です。
+雑音の混じった音声から、音声認識モデルが判断に使う部分を残すと、文字起こしは良くなるでしょうか。このページは **[11/25以降の実験まとめ（実験1〜6）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)** のうち、**実験1（先行追試：旧称 案①・案②）** と **実験2（4モデル×5手法 60%保持・10段階SNR：旧称 追加①〜③）**、および実験2-③の出発点となった **11/25 12:00以前の先行確認（旧称 案③）** の詳細な数値表・実測グラフ・音声試聴をまとめています。
 
-<ul><li><a href="#attribution">案①・追加①　基準と寄与度手法</a></li><li><a href="#cross-asr">案②・追加②　生成ASRとSNR</a></li><li><a href="#dominance">案③・追加③　声の優勢度（−15〜+30 dB・10段階）</a></li></ul>
+## 「11/25以降の実験まとめ（実験1〜6）」との対応表
+
+| 実験番号（まとめページ基準） | 内容（旧称） | このページ内の場所 ／ 詳細ページ | まとめページの該当箇所 |
+| --- | --- | --- | --- |
+| **[実験1](#exp1)** | 寄与度手法（旧称 案①）・複数ASR×SNR（旧称 案②）の先行追試 | このページ前半：**[実験1-①（案①）](#attribution)** ・ **[実験1-②（案②・LaboroTV −5 dB 等）](#cross-asr)** ／ [処理・検定記録](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html) | [実験1まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp1) |
+| **[実験2](#exp2)** | 4モデル×5手法 60%保持の拡張比較（旧称 追加①〜③：−15〜+30 dB 10段階） | このページ後半：**[実験2-①（追加①）](#exp2-1)** ・ **[実験2-②（追加②）](#exp2-2)** ・ **[実験2-③（追加③・10段階SNR）](#exp2-3)** | [実験2まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2) |
+| **（実験2の前提）** | 11/25 12:00以前の声優勢度観察・4段階操作（旧称 案③） | このページ参考節：**[実験2-③の前提（旧称 案③）](#dominance)** | [まとめ内注記](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2) |
+| **実験3** | 10種XAIの再構成保持率選定（`tune` 10発話） | 別ページ：[設定選定と本実験（advisor-xai-tuned）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html) | [実験3まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp3) |
+| **実験4** | 単語全体を対象にしたIG（雑音入り10音声） | 別ページ：[単語全体IG（whole-word-ig）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/whole-word-ig.html) | [実験4まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp4) |
+| **実験5** | 単語の発話区間への重要度集中（10種XAI比較） | 別ページ：[単語区間XAI（word-xai）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/word-xai.html) | [実験5まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp5) |
+| **実験6** | 採用設定（97%/90%）での10手法×4モデル本実験（10段階SNR） | 別ページ：[設定選定と本実験（advisor-xai-tuned）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html) | [実験6まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp6) |
 
 **ASR**は音声を文字に起こす仕組みです。このページでは、どの音を残すかを決める側を「生成ASR」、出来上がった音を文字に起こす側を「評価器」と呼びます。Reazonは再構成に使っていない評価器です。**XAI**は、AIが何を手がかりに判断したかを調べる方法の総称です。
 
 **CER**は文字の置き換え・抜け・余分な文字の合計を、正解の文字数で割った値です。小さいほど正確です。**ΔCER**は再構成音と元の混合音のCERの差で、たとえば20%から16%に下がると−4ポイント（pp）です。**SNR**は声と雑音の強さの比です。0 dBでは両者のパワーが同じで、数値が低いほど雑音が強くなります。
 
-<h2 id="attribution">案①　基準と寄与度手法</h2>
+---
+
+<h2 id="exp1">実験1：寄与度手法と複数ASR・SNRの先行追試（旧称：案①・案②）</h2>
+
+[11/25以降の実験まとめ › 実験1](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp1) の詳細データ・音声試聴です。ここでは **実験1-①（旧称 案①：Whisperでの手法・基準比較）** と **実験1-②（旧称 案②：4生成ASR×3段階SNRでの比較、LaboroTV −5 dB 等）** をまとめています。処理状況や統計検定の詳細は [追試の実行記録（advisor-followups）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html) を参照してください。
+
+<h3 id="attribution">実験1-①（旧称 案①）：基準と寄与度手法</h3>
+
+> 📌 対応：[11/25以降の実験まとめ › 実験1（図1-A）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp1) ／ [処理・検定詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html#1)
 
 音声を「いつ、どの高さの音が、どれくらい強いか」を表すメルスペクトログラムに変え、小さな区画に分けました。**IG（Integrated Gradients）**は、基準の値から混合音の値へ少しずつ近づけ、どの区画が認識に効いたかを見積もる方法です。基準には無音と、音の高さごとに求めた典型的な値（中央値）の2種類を使いました。**入力勾配**は入力を少し変えたときの認識の変わりやすさ、**遮蔽**は区画を別の値で覆ったときの変化を測ります。
 
@@ -20,7 +38,58 @@
 
 
 
-### 追加①　4モデルでCERとMAEを比べる
+<h3 id="cross-asr">実験1-②（旧称 案②）：生成ASRと雑音強度による違い（LaboroTV −5 dB 等）</h3>
+
+> 📌 対応：[11/25以降の実験まとめ › 実験1（図1-B）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp1) ／ [処理・検定詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html#2)
+
+声を残すのが得意なASRは、雑音の種類や強さで変わるでしょうか。85発話を白色雑音（サーッという音）・交通雑音の2種類、−5・0・+10 dBの3段階で混ぜた計510条件を比較しました。4つの生成ASRが、同じ時間・周波数の目盛り上でIGを計算し、同じ割合だけ音の区画を残しました。
+
+事前の開発データで選んだ条件を別の85発話で確かめると、**LaboroTV・−5 dBではReazonのCERが混合音より3.99ポイント下がりました**（95%区間 −5.49〜−2.46）。白色と交通は同じ重みで平均しました。表は生成ASRを行、雑音とSNRを列にしており、負の値ほど元の混合音より文字起こしが改善しています。括弧はReazonで比較できた発話数です。生成ASRが混合音から文字を出せず、再構成を行えなかった条件が9件ありました。[主比較と処理の詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html)
+
+<details><summary>評価器 Whisper large-v3</summary>
+
+<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>+2.62</td><td>+0.63</td><td>+0.62</td><td>+0.44</td><td>-0.03</td><td>+0.16</td></tr><tr><td>CSJ Transformer</td><td>+2.88</td><td>+2.36</td><td>+0.03</td><td>+2.97</td><td>+1.03</td><td>-0.02</td></tr><tr><td>CSJ Conformer</td><td>+4.07</td><td>+2.37</td><td>-0.30</td><td>+3.12</td><td>+0.32</td><td>-0.12</td></tr><tr><td>LaboroTV Conformer</td><td>+1.41</td><td>+0.81</td><td>-0.06</td><td>+0.04</td><td>+0.24</td><td>+0.15</td></tr></tbody></table>
+
+</details>
+
+<details><summary>評価器 CSJ Transformer</summary>
+
+<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>+22.42</td><td>+28.73</td><td>+7.75</td><td>+24.72</td><td>+10.08</td><td>+0.78</td></tr><tr><td>CSJ Transformer</td><td>+6.15</td><td>+6.86</td><td>+5.43</td><td>+9.21</td><td>+4.56</td><td>-0.05</td></tr><tr><td>CSJ Conformer</td><td>+2.91</td><td>+6.03</td><td>+4.34</td><td>+6.21</td><td>+2.99</td><td>+0.50</td></tr><tr><td>LaboroTV Conformer</td><td>+3.58</td><td>+9.46</td><td>+4.48</td><td>+10.67</td><td>+3.46</td><td>+0.54</td></tr></tbody></table>
+
+</details>
+
+<details><summary>評価器 CSJ Conformer</summary>
+
+<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>-1.87</td><td>+3.64</td><td>-4.75</td><td>-11.44</td><td>-5.79</td><td>-0.94</td></tr><tr><td>CSJ Transformer</td><td>-4.17</td><td>+0.36</td><td>-1.40</td><td>-10.07</td><td>-11.81</td><td>-0.52</td></tr><tr><td>CSJ Conformer</td><td>-3.40</td><td>+0.88</td><td>+0.79</td><td>-8.15</td><td>-10.59</td><td>-0.35</td></tr><tr><td>LaboroTV Conformer</td><td>-3.61</td><td>-0.27</td><td>-3.68</td><td>-13.29</td><td>-11.78</td><td>+0.02</td></tr></tbody></table>
+
+</details>
+
+<details><summary>評価器 LaboroTV Conformer</summary>
+
+<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>+0.03</td><td>-1.56</td><td>+1.44</td><td>-23.21</td><td>+0.30</td><td>+0.09</td></tr><tr><td>CSJ Transformer</td><td>+0.00</td><td>+1.47</td><td>+0.93</td><td>-13.25</td><td>-0.64</td><td>-0.37</td></tr><tr><td>CSJ Conformer</td><td>+0.03</td><td>+1.37</td><td>+1.09</td><td>-14.39</td><td>-0.30</td><td>+0.01</td></tr><tr><td>LaboroTV Conformer</td><td>+0.03</td><td>+2.95</td><td>+1.37</td><td>-17.09</td><td>-0.67</td><td>-0.04</td></tr></tbody></table>
+
+</details>
+
+<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>-4.89（85）</td><td>-1.58（85）</td><td>+1.16（85）</td><td>+0.51（85）</td><td>+0.38（85）</td><td>-0.02（85）</td></tr><tr><td>CSJ Transformer</td><td>-6.34（85）</td><td>-2.97（85）</td><td>+1.23（85）</td><td>-0.38（85）</td><td>-0.24（85）</td><td>+0.26（85）</td></tr><tr><td>CSJ Conformer</td><td>-5.89（85）</td><td>-3.71（85）</td><td>+0.78（85）</td><td>-0.70（84）</td><td>-0.14（85）</td><td>+0.32（85）</td></tr><tr><td>LaboroTV Conformer</td><td>-8.30（85）</td><td>-2.82（77）</td><td>+0.86（85）</td><td>+0.32（85）</td><td>+0.21（85）</td><td>+0.41（85）</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+---
+
+<h2 id="exp2">実験2：4モデル×非IG手法への拡張比較（60%保持・10段階SNR／旧称：追加①〜③）</h2>
+
+[11/25以降の実験まとめ › 実験2](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2) の詳細データ・音声試聴です。4つの生成ASRすべてに対し、絶対IG・正IGと非IG 3手法（入力勾配・入力×勾配・遮蔽）を共通の「上位60%保持」で比較した **実験2-①（旧称 追加①）**・**実験2-②（旧称 追加②）**・**実験2-③（旧称 追加③：−15〜+30 dB 10段階SNR）** をまとめています。
+
+<h3 id="exp2-1">実験2-①（旧称 追加①）：4モデルでCERとMAEを比べる</h3>
+
+> 📌 対応：[11/25以降の実験まとめ › 実験2（図2-A）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2)
 
 生成ASRを4種類に増やし、重要と判定された上位60%を目安に区画を残して、音声に戻しました。**絶対IG**は認識スコアを上げる区画と下げる区画をどちらも変化の大きさで選び、**正IG**はスコアを上げる方向に働く区画を優先します。入力×勾配は、入力勾配に元の入力値を掛ける方法です。
 
@@ -64,47 +133,9 @@ CERは文字起こしの正確さ、波形MAEは雑音を混ぜる前のきれ�
 
 
 
-<h2 id="cross-asr">案②　生成ASRと雑音強度による違い</h2>
+<h3 id="exp2-2">実験2-②（旧称 追加②）：同じ5評価器で非IG手法も比較</h3>
 
-声を残すのが得意なASRは、雑音の種類や強さで変わるでしょうか。85発話を白色雑音（サーッという音）・交通雑音の2種類、−5・0・+10 dBの3段階で混ぜた計510条件を比較しました。4つの生成ASRが、同じ時間・周波数の目盛り上でIGを計算し、同じ割合だけ音の区画を残しました。
-
-事前の開発データで選んだ条件を別の85発話で確かめると、**LaboroTV・−5 dBではReazonのCERが混合音より3.99ポイント下がりました**（95%区間 −5.49〜−2.46）。白色と交通は同じ重みで平均しました。表は生成ASRを行、雑音とSNRを列にしており、負の値ほど元の混合音より文字起こしが改善しています。括弧はReazonで比較できた発話数です。生成ASRが混合音から文字を出せず、再構成を行えなかった条件が9件ありました。[主比較と処理の詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html)
-
-<details><summary>評価器 Whisper large-v3</summary>
-
-<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>+2.62</td><td>+0.63</td><td>+0.62</td><td>+0.44</td><td>-0.03</td><td>+0.16</td></tr><tr><td>CSJ Transformer</td><td>+2.88</td><td>+2.36</td><td>+0.03</td><td>+2.97</td><td>+1.03</td><td>-0.02</td></tr><tr><td>CSJ Conformer</td><td>+4.07</td><td>+2.37</td><td>-0.30</td><td>+3.12</td><td>+0.32</td><td>-0.12</td></tr><tr><td>LaboroTV Conformer</td><td>+1.41</td><td>+0.81</td><td>-0.06</td><td>+0.04</td><td>+0.24</td><td>+0.15</td></tr></tbody></table>
-
-</details>
-
-<details><summary>評価器 CSJ Transformer</summary>
-
-<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>+22.42</td><td>+28.73</td><td>+7.75</td><td>+24.72</td><td>+10.08</td><td>+0.78</td></tr><tr><td>CSJ Transformer</td><td>+6.15</td><td>+6.86</td><td>+5.43</td><td>+9.21</td><td>+4.56</td><td>-0.05</td></tr><tr><td>CSJ Conformer</td><td>+2.91</td><td>+6.03</td><td>+4.34</td><td>+6.21</td><td>+2.99</td><td>+0.50</td></tr><tr><td>LaboroTV Conformer</td><td>+3.58</td><td>+9.46</td><td>+4.48</td><td>+10.67</td><td>+3.46</td><td>+0.54</td></tr></tbody></table>
-
-</details>
-
-<details><summary>評価器 CSJ Conformer</summary>
-
-<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>-1.87</td><td>+3.64</td><td>-4.75</td><td>-11.44</td><td>-5.79</td><td>-0.94</td></tr><tr><td>CSJ Transformer</td><td>-4.17</td><td>+0.36</td><td>-1.40</td><td>-10.07</td><td>-11.81</td><td>-0.52</td></tr><tr><td>CSJ Conformer</td><td>-3.40</td><td>+0.88</td><td>+0.79</td><td>-8.15</td><td>-10.59</td><td>-0.35</td></tr><tr><td>LaboroTV Conformer</td><td>-3.61</td><td>-0.27</td><td>-3.68</td><td>-13.29</td><td>-11.78</td><td>+0.02</td></tr></tbody></table>
-
-</details>
-
-<details><summary>評価器 LaboroTV Conformer</summary>
-
-<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>+0.03</td><td>-1.56</td><td>+1.44</td><td>-23.21</td><td>+0.30</td><td>+0.09</td></tr><tr><td>CSJ Transformer</td><td>+0.00</td><td>+1.47</td><td>+0.93</td><td>-13.25</td><td>-0.64</td><td>-0.37</td></tr><tr><td>CSJ Conformer</td><td>+0.03</td><td>+1.37</td><td>+1.09</td><td>-14.39</td><td>-0.30</td><td>+0.01</td></tr><tr><td>LaboroTV Conformer</td><td>+0.03</td><td>+2.95</td><td>+1.37</td><td>-17.09</td><td>-0.67</td><td>-0.04</td></tr></tbody></table>
-
-</details>
-
-<table><thead><tr><th scope="col">生成ASR</th><th scope="col">白色 −5</th><th scope="col">白色 0</th><th scope="col">白色 +10</th><th scope="col">交通 −5</th><th scope="col">交通 0</th><th scope="col">交通 +10</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>-4.89（85）</td><td>-1.58（85）</td><td>+1.16（85）</td><td>+0.51（85）</td><td>+0.38（85）</td><td>-0.02（85）</td></tr><tr><td>CSJ Transformer</td><td>-6.34（85）</td><td>-2.97（85）</td><td>+1.23（85）</td><td>-0.38（85）</td><td>-0.24（85）</td><td>+0.26（85）</td></tr><tr><td>CSJ Conformer</td><td>-5.89（85）</td><td>-3.71（85）</td><td>+0.78（85）</td><td>-0.70（84）</td><td>-0.14（85）</td><td>+0.32（85）</td></tr><tr><td>LaboroTV Conformer</td><td>-8.30（85）</td><td>-2.82（77）</td><td>+0.86（85）</td><td>+0.32（85）</td><td>+0.21（85）</td><td>+0.41（85）</td></tr></tbody></table>
-
-
-
-
-
-
-
-
-
-### 追加②　同じ5評価器で非IG手法も比較
+> 📌 対応：[11/25以降の実験まとめ › 実験2（図2-B）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2)
 
 追加①で試した手法から、無音基準の絶対IG・正IGと非IGの3手法を使いました。確認用の60発話を、2種類の雑音と3段階の強さで比べました。1つの再構成音を4モデルとReazonの計5つで文字に起こしたので、改善が他の評価器にも表れるかを確認できます。手法を開くとReazonの表があり、その中で他の評価器の表も開けます。
 
@@ -362,29 +393,9 @@ CERは文字起こしの正確さ、波形MAEは雑音を混ぜる前のきれ�
 
 
 
-<h2 id="dominance">案③　声の優勢度と寄与・再構成</h2>
+<h3 id="exp2-3">実験2-③（旧称 追加③）：4モデル・5手法で声の優勢度に追従するか（−15〜+30 dB・5 dB刻み10段階）</h3>
 
-ASRが役立つと判定した箇所には、実際に声が多く含まれているでしょうか。混ぜる前の声と雑音が分かっているので、時間と音の高さごとに「声のパワー÷（声＋雑音のパワー）」を計算できます。この値が0.5を超えると声の方が強くなります。**出力利得**は再構成後にその箇所の音がどれだけ残ったか、**保持差J**は雑音より声をどれだけ多い割合で残したかを表します。
-
-### 既存1000件の観察
-
-1つの混合音の中で、声の割合の順位とWhisperの絶対IGの順位を比べました。**順位相関ρ**は、順位の並びが似ると正、逆になると負になります。1000件の平均は**+0.308**で、声の割合が高い箇所ほどIGも高い傾向がありました。ここでは、雑音の種類によって設定SNRも異なります。[音響指標と対照の詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/source-dominance.html)
-
-<table><thead><tr><th scope="col">雑音</th><th scope="col">n</th><th scope="col">優勢度↔絶対IG ρ</th><th scope="col">優勢度↔出力利得 ρ</th><th scope="col">IGの声・雑音保持差 J (pp)</th></tr></thead><tbody><tr><td>全体</td><td>1000</td><td>0.308</td><td>0.318</td><td>14.29</td></tr><tr><td>白色</td><td>200</td><td>0.321</td><td>0.329</td><td>28.71</td></tr><tr><td>交通</td><td>200</td><td>0.273</td><td>0.271</td><td>10.73</td></tr><tr><td>ピンク</td><td>200</td><td>0.314</td><td>0.318</td><td>16.07</td></tr><tr><td>流水</td><td>200</td><td>0.313</td><td>0.302</td><td>12.87</td></tr><tr><td>台所</td><td>200</td><td>0.319</td><td>0.371</td><td>3.05</td></tr></tbody></table>
-
-
-
-### 同じ5組を4段階に混ぜ直した操作実験（11/25午前の先行確認）
-
-同じ声と同じ雑音で、雑音の音量だけを変えて−10、0、+10、+20 dBに混ぜ直しました。Whisperで「全体の寄与の95%に達するまで上位から残す」絶対IG95・正IG95を比較しています。下表は各SNRで5組を平均した値です。プラスの相関は、そのSNRの音の中で声が優勢な箇所に高い寄与がつく傾向を示します。[同じ位置を追った結果と検算](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/controlled-snr.html)
-
-<table><thead><tr><th scope="col">SNR (dB)</th><th scope="col">ρ 優勢度↔絶対IG</th><th scope="col">ρ 優勢度↔正IG</th><th scope="col">ΔCER 絶対IG (pp)</th><th scope="col">ΔCER 正IG (pp)</th></tr></thead><tbody><tr><td>-10</td><td>0.208</td><td>0.110</td><td>+0.46</td><td>+6.38</td></tr><tr><td>0</td><td>0.265</td><td>0.125</td><td>+5.36</td><td>+14.73</td></tr><tr><td>10</td><td>0.278</td><td>0.119</td><td>+0.80</td><td>+2.96</td></tr><tr><td>20</td><td>0.326</td><td>0.140</td><td>-0.54</td><td>-0.54</td></tr></tbody></table>
-
-
-
-
-
-### 追加③　4モデル・5手法で声の優勢度に追従するか（−15〜+30 dB・5 dB刻み10段階）
+> 📌 対応：[11/25以降の実験まとめ › 実験2（図2-C・10段階SNR）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2)
 
 4モデル・5手法に広げ、既存1000件に加え、声の音量を組内で固定したまま雑音比を **−15, −10, −5, 0, +5, +10, +15, +20, +25, +30 dB の10段階（5 dB刻み）** に振り直した旧5組（50混合）・新規30組（300混合）を調べました（初期4段階の保存結果も別ディレクトリにそのまま保全しています）。表の「声優勢度↔寄与 ρ」は各SNRの混合音の中で、声が強い区画ほど正IG・絶対IGなどの寄与が集まりやすいかを表します。「追従」では、10段階を通じて雑音優勢から声優勢へ反転する同じ時刻・同じ高さの区画に注目し、声の割合が増えるほど寄与シェアや実出力利得も上がるかを10点の順位相関で測ります。
 
@@ -449,3 +460,43 @@ ASRが役立つと判定した箇所には、実際に声が多く含まれて�
 IGは、基準から混合音へ近づく途中の複数の点で認識モデルを調べて近似します。既存1000件および混ぜ直し群では、64点で未達率が4割以上となったモデル（Whisper・LaboroTV等）を規則に従い128点以上で計算し、未達率4割未満を満たしています。上の集計には基準未達の結果も含まれ、発話はJSUTの同一話者です。
 
 <table><thead><tr><th scope="col">生成ASR</th><th scope="col">初期IG点数</th><th scope="col">既存1000件 未達／分母</th><th scope="col">新規30組(10段階) 未達／分母</th></tr></thead><tbody><tr><td>Whisper large-v3</td><td>128</td><td>394/1000</td><td>117/300</td></tr><tr><td>CSJ Transformer</td><td>64</td><td>90/1000</td><td>18/300</td></tr><tr><td>CSJ Conformer</td><td>64</td><td>78/1000</td><td>80/300</td></tr><tr><td>LaboroTV Conformer</td><td>128</td><td>105/1000</td><td>72/300</td></tr></tbody></table>
+
+
+
+---
+
+<h2 id="dominance">実験2-③の前提（11/25 12:00以前の先行確認／旧称：案③）</h2>
+
+> 📌 対応：[11/25以降の実験まとめ › 11/25 12:00以前の前提](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp2) ／ [既存1000件の声優勢度詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/source-dominance.html) ／ [4段階SNR先行操作](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/controlled-snr.html)
+
+ASRが役立つと判定した箇所には、実際に声が多く含まれているでしょうか。混ぜる前の声と雑音が分かっているので、時間と音の高さごとに「声のパワー÷（声＋雑音のパワー）」を計算できます。この値が0.5を超えると声の方が強くなります。**出力利得**は再構成後にその箇所の音がどれだけ残ったか、**保持差J**は雑音より声をどれだけ多い割合で残したかを表します。
+
+### 既存1000件の観察
+
+1つの混合音の中で、声の割合の順位とWhisperの絶対IGの順位を比べました。**順位相関ρ**は、順位の並びが似ると正、逆になると負になります。1000件の平均は**+0.308**で、声の割合が高い箇所ほどIGも高い傾向がありました。ここでは、雑音の種類によって設定SNRも異なります。[音響指標と対照の詳細](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/source-dominance.html)
+
+<table><thead><tr><th scope="col">雑音</th><th scope="col">n</th><th scope="col">優勢度↔絶対IG ρ</th><th scope="col">優勢度↔出力利得 ρ</th><th scope="col">IGの声・雑音保持差 J (pp)</th></tr></thead><tbody><tr><td>全体</td><td>1000</td><td>0.308</td><td>0.318</td><td>14.29</td></tr><tr><td>白色</td><td>200</td><td>0.321</td><td>0.329</td><td>28.71</td></tr><tr><td>交通</td><td>200</td><td>0.273</td><td>0.271</td><td>10.73</td></tr><tr><td>ピンク</td><td>200</td><td>0.314</td><td>0.318</td><td>16.07</td></tr><tr><td>流水</td><td>200</td><td>0.313</td><td>0.302</td><td>12.87</td></tr><tr><td>台所</td><td>200</td><td>0.319</td><td>0.371</td><td>3.05</td></tr></tbody></table>
+
+
+
+### 同じ5組を4段階に混ぜ直した操作実験（11/25午前の先行確認）
+
+同じ声と同じ雑音で、雑音の音量だけを変えて−10、0、+10、+20 dBに混ぜ直しました。Whisperで「全体の寄与の95%に達するまで上位から残す」絶対IG95・正IG95を比較しています。下表は各SNRで5組を平均した値です。プラスの相関は、そのSNRの音の中で声が優勢な箇所に高い寄与がつく傾向を示します。[同じ位置を追った結果と検算](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/controlled-snr.html)
+
+<table><thead><tr><th scope="col">SNR (dB)</th><th scope="col">ρ 優勢度↔絶対IG</th><th scope="col">ρ 優勢度↔正IG</th><th scope="col">ΔCER 絶対IG (pp)</th><th scope="col">ΔCER 正IG (pp)</th></tr></thead><tbody><tr><td>-10</td><td>0.208</td><td>0.110</td><td>+0.46</td><td>+6.38</td></tr><tr><td>0</td><td>0.265</td><td>0.125</td><td>+5.36</td><td>+14.73</td></tr><tr><td>10</td><td>0.278</td><td>0.119</td><td>+0.80</td><td>+2.96</td></tr><tr><td>20</td><td>0.326</td><td>0.140</td><td>-0.54</td><td>-0.54</td></tr></tbody></table>
+
+
+
+
+
+
+---
+
+<h2 id="other-experiments">実験3〜6の詳細ページへの案内</h2>
+
+実験3以降は、それぞれ専用の実験結果ページに詳細表・グラフ・音声試聴を収録しています。全体の流れと結論は [11/25以降の実験まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html) で一覧できます。
+
+- **実験3（10種XAIの保持率選定）**：[設定選定と本実験（advisor-xai-tuned）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html) ／ [実験3まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp3)
+- **実験4（単語全体を対象にしたIG・10音声）**：[単語全体IG（whole-word-ig）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/whole-word-ig.html) ／ [実験4まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp4)
+- **実験5（単語の発話区間への重要度集中・10種XAI比較）**：[単語区間XAI（word-xai）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/word-xai.html) ／ [実験5まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp5)
+- **実験6（採用設定 97%/90% での10手法×4モデル本実験・10段階SNR）**：[設定選定と本実験（advisor-xai-tuned）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html) ／ [実験6まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html#exp6)
