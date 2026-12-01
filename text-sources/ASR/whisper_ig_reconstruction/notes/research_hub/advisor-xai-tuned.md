@@ -1,6 +1,6 @@
 # XAIの再構成設定選定と追加①〜③
 
-確認日 2026-12-01。本実験の計算は完了しました。失敗・欠測を下の表に含めています。
+確認日 2026-12-01。本実験（追加③の −15〜+30 dB・5 dB刻み10段階拡張を含む）の計算は完了しました。失敗・欠測を下の表に含めています。
 
 DeepLIFTとLRPは対象モデルのattention・LayerNorm等の伝播規則が未検証で、未実施です。Grad-CAMとRolloutは時間地図です。絶対IGとの比較は最適化済み設定同士の比較で、保持面積は手法ごとに異なります。
 
@@ -997,7 +997,9 @@ DeepLIFTとLRPは対象モデルのattention・LayerNorm等の伝播規則が未
 
 </details>
 
-### 追加③ 声の優勢度との関係
+### 追加③ 声の優勢度との関係（−15〜+30 dB・5 dB刻み10段階）
+
+旧5組（50混合）および新30組（300混合）は、組内で声の音量を固定したまま雑音との比を **−15, −10, −5, 0, +5, +10, +15, +20, +25, +30 dB の10段階** に操作して声優勢度との順位相関および同一区画の追従相関を評価しています。
 
 <details>
 <summary>既存1000混合</summary>
@@ -1048,184 +1050,280 @@ DeepLIFTとLRPは対象モデルのattention・LayerNorm等の伝播規則が未
 </details>
 
 <details>
-<summary>旧5組の混ぜ直し</summary>
+<summary>旧5組の混ぜ直し（−15〜+30 dB・10段階）</summary>
 
 <div class='table-wrap'><table><thead><tr><th>生成ASR</th><th>手法</th><th>q–重要度 ρ</th><th>q–利得 ρ</th><th>J</th><th>ΔSI-SDR (dB)</th><th>ΔCER (pp)</th></tr></thead><tbody>
-<tr><td>CSJ Transformer</td><td>絶対IG</td><td>0.486 (20)</td><td>0.606 (20)</td><td>0.063 (20)</td><td>-1.508 (20)</td><td>3.089 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>正IG</td><td>0.516 (20)</td><td>0.649 (20)</td><td>0.145 (20)</td><td>-4.511 (20)</td><td>5.809 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>Occlusion</td><td>0.254 (20)</td><td>0.505 (20)</td><td>-0.010 (20)</td><td>-2.532 (20)</td><td>8.348 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>0.552 (20)</td><td>0.635 (20)</td><td>0.017 (20)</td><td>0.461 (20)</td><td>5.667 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>LIME</td><td>0.415 (20)</td><td>0.580 (20)</td><td>0.002 (20)</td><td>-0.604 (20)</td><td>8.805 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>Saliency</td><td>0.349 (20)</td><td>0.553 (20)</td><td>0.044 (20)</td><td>-1.429 (20)</td><td>11.786 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>0.065 (20)</td><td>0.386 (20)</td><td>-0.058 (20)</td><td>-6.186 (20)</td><td>21.376 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>0.442 (20)</td><td>0.583 (20)</td><td>0.048 (20)</td><td>-0.683 (20)</td><td>13.690 (20)</td></tr>
-<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>0.375 (17)</td><td>0.598 (17)</td><td>0.009 (17)</td><td>-2.535 (17)</td><td>13.563 (17)</td></tr>
-<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>0.289 (20)</td><td>0.668 (20)</td><td>0.048 (20)</td><td>-1.585 (20)</td><td>7.410 (20)</td></tr>
-<tr><td>CSJ Conformer</td><td>絶対IG</td><td>0.440 (15)</td><td>0.618 (15)</td><td>0.085 (15)</td><td>-1.908 (15)</td><td>-0.136 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>正IG</td><td>0.470 (15)</td><td>0.619 (15)</td><td>0.221 (15)</td><td>-5.403 (15)</td><td>6.864 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>Occlusion</td><td>0.241 (15)</td><td>0.489 (15)</td><td>0.007 (15)</td><td>-0.875 (15)</td><td>3.661 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>0.592 (15)</td><td>0.642 (15)</td><td>0.013 (15)</td><td>0.001 (15)</td><td>2.070 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>LIME</td><td>0.434 (15)</td><td>0.560 (15)</td><td>0.014 (15)</td><td>-0.751 (15)</td><td>5.066 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>Saliency</td><td>0.316 (15)</td><td>0.499 (15)</td><td>0.048 (15)</td><td>-1.655 (15)</td><td>9.298 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.060 (15)</td><td>0.365 (15)</td><td>-0.017 (15)</td><td>-7.078 (15)</td><td>20.872 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>0.364 (15)</td><td>0.524 (15)</td><td>0.056 (15)</td><td>-1.115 (15)</td><td>7.045 (15)</td></tr>
-<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>0.168 (14)</td><td>0.583 (14)</td><td>0.029 (14)</td><td>-3.633 (14)</td><td>9.082 (14)</td></tr>
-<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>0.297 (15)</td><td>0.508 (15)</td><td>0.027 (15)</td><td>-2.920 (15)</td><td>5.071 (15)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>0.587 (20)</td><td>0.719 (20)</td><td>0.235 (20)</td><td>0.228 (20)</td><td>-0.662 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>正IG</td><td>0.605 (20)</td><td>0.727 (20)</td><td>0.340 (20)</td><td>-2.124 (20)</td><td>-4.002 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>0.347 (20)</td><td>0.559 (20)</td><td>0.013 (20)</td><td>-0.059 (20)</td><td>6.399 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>0.579 (20)</td><td>0.633 (20)</td><td>0.011 (20)</td><td>0.530 (20)</td><td>5.330 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>LIME</td><td>0.474 (20)</td><td>0.558 (20)</td><td>0.008 (20)</td><td>-1.284 (20)</td><td>9.454 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>0.285 (20)</td><td>0.503 (20)</td><td>0.022 (20)</td><td>-0.920 (20)</td><td>7.166 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>-0.016 (20)</td><td>0.361 (20)</td><td>-0.045 (20)</td><td>-5.485 (20)</td><td>19.769 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>0.347 (20)</td><td>0.547 (20)</td><td>0.022 (20)</td><td>-0.875 (20)</td><td>7.888 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>0.226 (20)</td><td>0.677 (20)</td><td>0.038 (20)</td><td>-1.751 (20)</td><td>8.746 (20)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>0.371 (20)</td><td>0.675 (20)</td><td>0.056 (20)</td><td>-1.445 (20)</td><td>6.575 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>絶対IG</td><td>0.467 (20)</td><td>0.725 (20)</td><td>0.121 (20)</td><td>0.672 (20)</td><td>2.315 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>正IG</td><td>0.499 (20)</td><td>0.646 (20)</td><td>0.319 (20)</td><td>-2.146 (20)</td><td>5.917 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>Occlusion</td><td>0.249 (20)</td><td>0.405 (20)</td><td>0.015 (20)</td><td>-1.725 (20)</td><td>8.840 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>0.616 (20)</td><td>0.528 (20)</td><td>0.035 (20)</td><td>0.582 (20)</td><td>4.937 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>LIME</td><td>0.484 (20)</td><td>0.440 (20)</td><td>0.042 (20)</td><td>-1.308 (20)</td><td>8.064 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>Saliency</td><td>-0.093 (20)</td><td>0.311 (20)</td><td>0.015 (20)</td><td>-1.029 (20)</td><td>4.980 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>0.224 (20)</td><td>0.419 (20)</td><td>0.022 (20)</td><td>0.102 (20)</td><td>6.514 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>-0.072 (20)</td><td>0.307 (20)</td><td>0.016 (20)</td><td>-0.999 (20)</td><td>5.535 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>0.215 (20)</td><td>0.557 (20)</td><td>-0.003 (20)</td><td>-2.382 (20)</td><td>11.177 (20)</td></tr>
-<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>0.606 (20)</td><td>0.819 (20)</td><td>0.075 (20)</td><td>-0.513 (20)</td><td>6.682 (20)</td></tr>
+<tr><td>CSJ Transformer</td><td>絶対IG</td><td>0.503 (50)</td><td>0.583 (50)</td><td>0.058 (50)</td><td>-3.695 (50)</td><td>0.286 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>正IG</td><td>0.521 (50)</td><td>0.609 (50)</td><td>0.133 (50)</td><td>-7.328 (50)</td><td>2.799 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>Occlusion</td><td>0.227 (50)</td><td>0.533 (50)</td><td>0.014 (50)</td><td>-3.355 (50)</td><td>7.468 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>0.531 (50)</td><td>0.604 (50)</td><td>0.016 (50)</td><td>-1.546 (50)</td><td>4.533 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>LIME</td><td>0.380 (50)</td><td>0.560 (50)</td><td>0.011 (50)</td><td>-1.957 (50)</td><td>5.430 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>Saliency</td><td>0.339 (50)</td><td>0.532 (50)</td><td>0.040 (50)</td><td>-3.840 (50)</td><td>10.276 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>0.065 (50)</td><td>0.415 (50)</td><td>-0.034 (50)</td><td>-7.951 (50)</td><td>16.633 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>0.423 (50)</td><td>0.580 (50)</td><td>0.048 (50)</td><td>-2.780 (50)</td><td>9.780 (50)</td></tr>
+<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>0.404 (46)</td><td>0.664 (46)</td><td>0.040 (46)</td><td>-3.976 (46)</td><td>8.502 (46)</td></tr>
+<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>0.247 (50)</td><td>0.617 (50)</td><td>0.045 (50)</td><td>-3.795 (50)</td><td>5.417 (50)</td></tr>
+<tr><td>CSJ Conformer</td><td>絶対IG</td><td>0.435 (41)</td><td>0.593 (41)</td><td>0.093 (41)</td><td>-3.912 (41)</td><td>0.231 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>正IG</td><td>0.459 (41)</td><td>0.599 (41)</td><td>0.230 (41)</td><td>-7.751 (41)</td><td>3.144 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>Occlusion</td><td>0.160 (41)</td><td>0.467 (41)</td><td>-0.005 (41)</td><td>-3.832 (41)</td><td>6.930 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>0.585 (41)</td><td>0.656 (41)</td><td>0.027 (41)</td><td>-1.572 (41)</td><td>2.215 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>LIME</td><td>0.443 (41)</td><td>0.601 (41)</td><td>0.039 (41)</td><td>-1.869 (41)</td><td>2.824 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>Saliency</td><td>0.323 (41)</td><td>0.513 (41)</td><td>0.036 (41)</td><td>-3.855 (41)</td><td>5.993 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>0.004 (41)</td><td>0.411 (41)</td><td>-0.020 (41)</td><td>-9.355 (41)</td><td>16.285 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>0.374 (41)</td><td>0.521 (41)</td><td>0.037 (41)</td><td>-3.650 (41)</td><td>5.998 (41)</td></tr>
+<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>0.351 (37)</td><td>0.622 (37)</td><td>0.042 (37)</td><td>-6.243 (37)</td><td>8.050 (37)</td></tr>
+<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>0.239 (41)</td><td>0.476 (41)</td><td>0.018 (41)</td><td>-5.502 (41)</td><td>4.198 (41)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>0.636 (50)</td><td>0.703 (50)</td><td>0.228 (50)</td><td>-1.921 (50)</td><td>-2.281 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>正IG</td><td>0.653 (50)</td><td>0.690 (50)</td><td>0.329 (50)</td><td>-4.853 (50)</td><td>-3.804 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>0.320 (50)</td><td>0.543 (50)</td><td>0.014 (50)</td><td>-2.732 (50)</td><td>8.337 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>0.599 (50)</td><td>0.642 (50)</td><td>0.022 (50)</td><td>-0.843 (50)</td><td>2.719 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>LIME</td><td>0.452 (50)</td><td>0.557 (50)</td><td>0.015 (50)</td><td>-2.577 (50)</td><td>5.999 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>0.275 (50)</td><td>0.506 (50)</td><td>0.016 (50)</td><td>-3.205 (50)</td><td>6.862 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>-0.029 (50)</td><td>0.373 (50)</td><td>-0.069 (50)</td><td>-8.357 (50)</td><td>15.409 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>0.374 (50)</td><td>0.549 (50)</td><td>0.024 (50)</td><td>-2.723 (50)</td><td>6.684 (50)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>0.344 (49)</td><td>0.582 (49)</td><td>0.032 (49)</td><td>-4.069 (49)</td><td>8.227 (49)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>0.324 (50)</td><td>0.620 (50)</td><td>0.049 (50)</td><td>-3.655 (50)</td><td>5.305 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>絶対IG</td><td>0.477 (50)</td><td>0.691 (50)</td><td>0.121 (50)</td><td>-1.178 (50)</td><td>0.807 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>正IG</td><td>0.514 (50)</td><td>0.622 (50)</td><td>0.323 (50)</td><td>-4.524 (50)</td><td>5.299 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>Occlusion</td><td>0.225 (50)</td><td>0.390 (50)</td><td>0.007 (50)</td><td>-4.019 (50)</td><td>9.799 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>0.592 (50)</td><td>0.516 (50)</td><td>0.036 (50)</td><td>-1.322 (50)</td><td>2.990 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>LIME</td><td>0.426 (50)</td><td>0.434 (50)</td><td>0.039 (50)</td><td>-4.000 (50)</td><td>6.727 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>Saliency</td><td>-0.085 (50)</td><td>0.301 (50)</td><td>0.017 (50)</td><td>-2.849 (50)</td><td>3.410 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>0.181 (50)</td><td>0.404 (50)</td><td>0.027 (50)</td><td>-1.966 (50)</td><td>2.650 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>-0.063 (50)</td><td>0.312 (50)</td><td>0.017 (50)</td><td>-2.559 (50)</td><td>3.207 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>0.138 (50)</td><td>0.466 (50)</td><td>-0.008 (50)</td><td>-4.919 (50)</td><td>9.916 (50)</td></tr>
+<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>0.556 (50)</td><td>0.773 (50)</td><td>0.073 (50)</td><td>-2.562 (50)</td><td>5.034 (50)</td></tr>
 </tbody></table></div>
 
 <div class='table-wrap'><table><thead><tr><th>生成ASR</th><th>手法</th><th>寄与シェア追従 ρ</th><th>実出力利得追従 ρ</th></tr></thead><tbody>
-<tr><td>CSJ Transformer</td><td>絶対IG</td><td>+0.149 [-0.066, +0.315] (n=5)</td><td>+0.503 [+0.404, +0.561] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>正IG</td><td>+0.150 [-0.049, +0.311] (n=5)</td><td>+0.635 [+0.526, +0.707] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>Occlusion</td><td>-0.230 [-0.311, -0.106] (n=5)</td><td>+0.336 [+0.245, +0.415] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>+0.096 [-0.005, +0.186] (n=5)</td><td>+0.402 [+0.295, +0.515] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>LIME</td><td>-0.014 [-0.195, +0.184] (n=5)</td><td>+0.421 [+0.341, +0.465] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>Saliency</td><td>-0.228 [-0.373, -0.079] (n=5)</td><td>+0.353 [+0.273, +0.401] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>-0.254 [-0.438, -0.066] (n=5)</td><td>+0.149 [+0.034, +0.319] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>-0.216 [-0.350, -0.052] (n=5)</td><td>+0.401 [+0.312, +0.449] (n=5)</td></tr>
-<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>-0.059 [-0.143, +0.025] (n=2)</td><td>+0.875 [+0.750, +1.000] (n=2)</td></tr>
-<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>+0.024 [-0.066, +0.220] (n=5)</td><td>+0.830 [+0.720, +0.970] (n=5)</td></tr>
-<tr><td>CSJ Conformer</td><td>絶対IG</td><td>+0.071 [+0.071, +0.071] (n=1)</td><td>+0.497 [+0.497, +0.497] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>正IG</td><td>+0.135 [+0.135, +0.135] (n=1)</td><td>+0.858 [+0.858, +0.858] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>Occlusion</td><td>-0.497 [-0.497, -0.497] (n=1)</td><td>+0.329 [+0.329, +0.329] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>+0.052 [+0.052, +0.052] (n=1)</td><td>+0.413 [+0.413, +0.413] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>LIME</td><td>-0.181 [-0.181, -0.181] (n=1)</td><td>+0.316 [+0.316, +0.316] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>Saliency</td><td>-0.374 [-0.374, -0.374] (n=1)</td><td>+0.213 [+0.213, +0.213] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.406 [-0.406, -0.406] (n=1)</td><td>+0.065 [+0.065, +0.065] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>-0.432 [-0.432, -0.432] (n=1)</td><td>+0.226 [+0.226, +0.226] (n=1)</td></tr>
-<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>— (n=0)</td><td>— (n=0)</td></tr>
-<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>-0.225 [-0.225, -0.225] (n=1)</td><td>+0.750 [+0.750, +0.750] (n=1)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>+0.060 [-0.047, +0.160] (n=5)</td><td>+0.660 [+0.611, +0.720] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>正IG</td><td>+0.054 [-0.021, +0.155] (n=5)</td><td>+0.731 [+0.627, +0.834] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>-0.045 [-0.339, +0.278] (n=5)</td><td>+0.352 [+0.261, +0.445] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>+0.045 [-0.085, +0.196] (n=5)</td><td>+0.435 [+0.304, +0.588] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>LIME</td><td>+0.035 [-0.019, +0.100] (n=5)</td><td>+0.310 [+0.255, +0.356] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>-0.004 [-0.194, +0.175] (n=5)</td><td>+0.283 [+0.239, +0.324] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>-0.047 [-0.212, +0.053] (n=5)</td><td>+0.158 [+0.098, +0.244] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>-0.029 [-0.200, +0.072] (n=5)</td><td>+0.320 [+0.247, +0.400] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>+0.240 [-0.026, +0.523] (n=5)</td><td>+0.802 [+0.720, +0.874] (n=5)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>+0.022 [-0.065, +0.124] (n=5)</td><td>+0.840 [+0.750, +0.970] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>絶対IG</td><td>-0.046 [-0.177, +0.054] (n=5)</td><td>+0.719 [+0.628, +0.794] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>正IG</td><td>-0.033 [-0.148, +0.029] (n=5)</td><td>+0.744 [+0.655, +0.837] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>Occlusion</td><td>-0.088 [-0.516, +0.373] (n=5)</td><td>+0.321 [+0.205, +0.489] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>+0.111 [-0.015, +0.243] (n=5)</td><td>+0.445 [+0.328, +0.570] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>LIME</td><td>+0.053 [-0.055, +0.200] (n=5)</td><td>+0.407 [+0.278, +0.532] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>Saliency</td><td>-0.051 [-0.124, +0.014] (n=5)</td><td>+0.418 [+0.310, +0.574] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>-0.130 [-0.258, +0.052] (n=5)</td><td>+0.431 [+0.305, +0.600] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>-0.035 [-0.114, +0.022] (n=5)</td><td>+0.402 [+0.301, +0.572] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>-0.129 [-0.320, -0.005] (n=5)</td><td>+0.789 [+0.710, +0.927] (n=5)</td></tr>
-<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>+0.052 [-0.121, +0.255] (n=5)</td><td>+0.920 [+0.790, +1.000] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>絶対IG</td><td>+0.107 [-0.114, +0.282] (n=5)</td><td>+0.453 [+0.367, +0.556] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>正IG</td><td>+0.093 [-0.122, +0.254] (n=5)</td><td>+0.583 [+0.506, +0.657] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>Occlusion</td><td>-0.179 [-0.283, -0.077] (n=5)</td><td>+0.311 [+0.266, +0.384] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>+0.092 [+0.009, +0.165] (n=5)</td><td>+0.398 [+0.298, +0.447] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>LIME</td><td>+0.003 [-0.105, +0.093] (n=5)</td><td>+0.359 [+0.263, +0.462] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>Saliency</td><td>-0.188 [-0.388, -0.032] (n=5)</td><td>+0.334 [+0.269, +0.373] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>-0.221 [-0.417, -0.043] (n=5)</td><td>+0.224 [+0.159, +0.316] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>-0.187 [-0.396, -0.056] (n=5)</td><td>+0.375 [+0.305, +0.437] (n=5)</td></tr>
+<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>-0.028 [-0.122, +0.067] (n=2)</td><td>+0.781 [+0.752, +0.811] (n=2)</td></tr>
+<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>+0.048 [-0.031, +0.170] (n=5)</td><td>+0.789 [+0.730, +0.863] (n=5)</td></tr>
+<tr><td>CSJ Conformer</td><td>絶対IG</td><td>-0.009 [-0.009, -0.009] (n=1)</td><td>+0.427 [+0.427, +0.427] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>正IG</td><td>-0.050 [-0.050, -0.050] (n=1)</td><td>+0.514 [+0.514, +0.514] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>Occlusion</td><td>-0.509 [-0.509, -0.509] (n=1)</td><td>+0.214 [+0.214, +0.214] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>+0.049 [+0.049, +0.049] (n=1)</td><td>+0.347 [+0.347, +0.347] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>LIME</td><td>-0.032 [-0.032, -0.032] (n=1)</td><td>+0.387 [+0.387, +0.387] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>Saliency</td><td>-0.142 [-0.142, -0.142] (n=1)</td><td>+0.300 [+0.300, +0.300] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.195 [-0.195, -0.195] (n=1)</td><td>+0.210 [+0.210, +0.210] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>-0.182 [-0.182, -0.182] (n=1)</td><td>+0.312 [+0.312, +0.312] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>+0.363 [+0.363, +0.363] (n=1)</td><td>+0.742 [+0.742, +0.742] (n=1)</td></tr>
+<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>+0.102 [+0.102, +0.102] (n=1)</td><td>+0.755 [+0.755, +0.755] (n=1)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>+0.070 [-0.045, +0.199] (n=5)</td><td>+0.630 [+0.534, +0.699] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>正IG</td><td>+0.060 [-0.043, +0.206] (n=5)</td><td>+0.717 [+0.629, +0.790] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>-0.047 [-0.319, +0.198] (n=5)</td><td>+0.319 [+0.266, +0.352] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>+0.078 [-0.048, +0.171] (n=5)</td><td>+0.433 [+0.354, +0.506] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>LIME</td><td>+0.094 [+0.028, +0.158] (n=5)</td><td>+0.380 [+0.350, +0.407] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>-0.017 [-0.159, +0.107] (n=5)</td><td>+0.295 [+0.235, +0.329] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>-0.069 [-0.224, +0.041] (n=5)</td><td>+0.197 [+0.127, +0.282] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>-0.005 [-0.118, +0.109] (n=5)</td><td>+0.336 [+0.313, +0.363] (n=5)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>+0.046 [-0.082, +0.156] (n=4)</td><td>+0.736 [+0.723, +0.748] (n=4)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>+0.009 [-0.059, +0.088] (n=5)</td><td>+0.781 [+0.740, +0.831] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>絶対IG</td><td>+0.025 [-0.055, +0.138] (n=5)</td><td>+0.694 [+0.613, +0.781] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>正IG</td><td>+0.009 [-0.058, +0.098] (n=5)</td><td>+0.731 [+0.641, +0.816] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>Occlusion</td><td>-0.050 [-0.498, +0.335] (n=5)</td><td>+0.334 [+0.270, +0.431] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>+0.132 [+0.047, +0.235] (n=5)</td><td>+0.409 [+0.329, +0.494] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>LIME</td><td>+0.051 [-0.077, +0.195] (n=5)</td><td>+0.344 [+0.292, +0.380] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>Saliency</td><td>-0.036 [-0.113, +0.050] (n=5)</td><td>+0.405 [+0.347, +0.492] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>-0.047 [-0.130, +0.008] (n=5)</td><td>+0.348 [+0.255, +0.450] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>-0.055 [-0.142, +0.047] (n=5)</td><td>+0.409 [+0.343, +0.472] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>-0.038 [-0.214, +0.133] (n=5)</td><td>+0.748 [+0.715, +0.775] (n=5)</td></tr>
+<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>+0.047 [-0.071, +0.175] (n=5)</td><td>+0.857 [+0.755, +0.986] (n=5)</td></tr>
 </tbody></table></div>
 
 </details>
 
 <details>
-<summary>新30組の混ぜ直し</summary>
+<summary>新30組の混ぜ直し（−15〜+30 dB・10段階）</summary>
 
 <div class='table-wrap'><table><thead><tr><th>生成ASR</th><th>手法</th><th>q–重要度 ρ</th><th>q–利得 ρ</th><th>J</th><th>ΔSI-SDR (dB)</th><th>ΔCER (pp)</th></tr></thead><tbody>
-<tr><td>CSJ Transformer</td><td>絶対IG</td><td>0.408 (120)</td><td>0.547 (120)</td><td>0.059 (120)</td><td>-1.571 (120)</td><td>-1.068 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>正IG</td><td>0.432 (120)</td><td>0.581 (120)</td><td>0.140 (120)</td><td>-4.791 (120)</td><td>3.626 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>Occlusion</td><td>0.273 (120)</td><td>0.449 (120)</td><td>0.017 (120)</td><td>-0.516 (120)</td><td>7.879 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>0.583 (120)</td><td>0.553 (120)</td><td>0.040 (120)</td><td>0.475 (120)</td><td>3.781 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>LIME</td><td>0.422 (120)</td><td>0.481 (120)</td><td>0.025 (120)</td><td>0.139 (120)</td><td>4.147 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>Saliency</td><td>0.217 (120)</td><td>0.392 (120)</td><td>0.011 (120)</td><td>-1.194 (120)</td><td>9.936 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>-0.013 (120)</td><td>0.259 (120)</td><td>-0.059 (120)</td><td>-5.769 (120)</td><td>18.675 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>0.289 (120)</td><td>0.430 (120)</td><td>0.018 (120)</td><td>-0.637 (120)</td><td>9.540 (120)</td></tr>
-<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>0.222 (108)</td><td>0.620 (108)</td><td>0.031 (108)</td><td>-2.253 (108)</td><td>8.628 (108)</td></tr>
-<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>0.120 (120)</td><td>0.539 (120)</td><td>0.013 (120)</td><td>-2.430 (120)</td><td>5.904 (120)</td></tr>
-<tr><td>CSJ Conformer</td><td>絶対IG</td><td>0.378 (105)</td><td>0.572 (105)</td><td>0.076 (105)</td><td>-1.369 (105)</td><td>-1.455 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>正IG</td><td>0.418 (105)</td><td>0.611 (105)</td><td>0.193 (105)</td><td>-4.545 (105)</td><td>4.371 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>Occlusion</td><td>0.222 (105)</td><td>0.425 (105)</td><td>0.017 (105)</td><td>-1.238 (105)</td><td>8.256 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>0.589 (105)</td><td>0.564 (105)</td><td>0.023 (105)</td><td>0.457 (105)</td><td>3.202 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>LIME</td><td>0.403 (105)</td><td>0.475 (105)</td><td>0.030 (105)</td><td>-0.337 (105)</td><td>5.456 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>Saliency</td><td>0.197 (105)</td><td>0.392 (105)</td><td>0.021 (105)</td><td>-1.996 (105)</td><td>9.013 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.059 (105)</td><td>0.265 (105)</td><td>-0.049 (105)</td><td>-5.970 (105)</td><td>17.260 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>0.291 (105)</td><td>0.419 (105)</td><td>0.028 (105)</td><td>-1.635 (105)</td><td>7.094 (105)</td></tr>
-<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>0.370 (101)</td><td>0.653 (101)</td><td>0.049 (101)</td><td>-2.262 (101)</td><td>5.539 (101)</td></tr>
-<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>0.090 (105)</td><td>0.568 (105)</td><td>0.030 (105)</td><td>-2.420 (105)</td><td>5.891 (105)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>0.576 (116)</td><td>0.682 (116)</td><td>0.226 (116)</td><td>0.127 (116)</td><td>-2.766 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>正IG</td><td>0.600 (116)</td><td>0.691 (116)</td><td>0.327 (116)</td><td>-2.387 (116)</td><td>-5.591 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>0.373 (116)</td><td>0.442 (116)</td><td>0.013 (116)</td><td>-0.798 (116)</td><td>7.122 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>0.603 (116)</td><td>0.551 (116)</td><td>0.031 (116)</td><td>0.226 (116)</td><td>3.854 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>LIME</td><td>0.510 (116)</td><td>0.503 (116)</td><td>0.027 (116)</td><td>-0.365 (116)</td><td>4.621 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>0.309 (116)</td><td>0.438 (116)</td><td>0.035 (116)</td><td>-0.349 (116)</td><td>5.515 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>0.023 (116)</td><td>0.277 (116)</td><td>-0.037 (116)</td><td>-5.370 (116)</td><td>13.793 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>0.374 (116)</td><td>0.478 (116)</td><td>0.035 (116)</td><td>-0.127 (116)</td><td>5.122 (116)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>0.306 (110)</td><td>0.637 (110)</td><td>0.044 (110)</td><td>-2.124 (110)</td><td>7.786 (110)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>0.361 (116)</td><td>0.660 (116)</td><td>0.057 (116)</td><td>-1.666 (116)</td><td>4.533 (116)</td></tr>
-<tr><td>Whisper large-v3</td><td>絶対IG</td><td>0.481 (120)</td><td>0.673 (120)</td><td>0.114 (120)</td><td>0.560 (120)</td><td>-0.571 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>正IG</td><td>0.497 (120)</td><td>0.607 (120)</td><td>0.287 (120)</td><td>-2.856 (120)</td><td>5.765 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>Occlusion</td><td>0.353 (120)</td><td>0.312 (120)</td><td>0.016 (120)</td><td>-0.826 (120)</td><td>7.578 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>0.627 (120)</td><td>0.474 (120)</td><td>0.046 (120)</td><td>0.609 (120)</td><td>3.820 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>LIME</td><td>0.488 (120)</td><td>0.383 (120)</td><td>0.034 (120)</td><td>-0.463 (120)</td><td>5.243 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>Saliency</td><td>0.108 (120)</td><td>0.299 (120)</td><td>0.023 (120)</td><td>-0.326 (120)</td><td>2.578 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>0.357 (120)</td><td>0.405 (120)</td><td>0.026 (120)</td><td>0.594 (120)</td><td>3.681 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>0.122 (120)</td><td>0.303 (120)</td><td>0.024 (120)</td><td>-0.314 (120)</td><td>2.460 (120)</td></tr>
-<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>0.181 (119)</td><td>0.551 (119)</td><td>0.008 (119)</td><td>-2.304 (119)</td><td>8.939 (119)</td></tr>
-<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>0.517 (120)</td><td>0.736 (120)</td><td>0.089 (120)</td><td>-0.405 (120)</td><td>4.037 (120)</td></tr>
+<tr><td>CSJ Transformer</td><td>絶対IG</td><td>0.411 (300)</td><td>0.530 (300)</td><td>0.054 (300)</td><td>-3.784 (300)</td><td>-0.777 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>正IG</td><td>0.436 (300)</td><td>0.529 (300)</td><td>0.130 (300)</td><td>-7.452 (300)</td><td>3.366 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>Occlusion</td><td>0.253 (300)</td><td>0.437 (300)</td><td>0.018 (300)</td><td>-2.491 (300)</td><td>7.181 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>0.565 (300)</td><td>0.546 (300)</td><td>0.037 (300)</td><td>-1.430 (300)</td><td>3.832 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>LIME</td><td>0.408 (300)</td><td>0.473 (300)</td><td>0.023 (300)</td><td>-1.712 (300)</td><td>5.449 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>Saliency</td><td>0.201 (300)</td><td>0.381 (300)</td><td>0.010 (300)</td><td>-3.351 (300)</td><td>9.883 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>-0.031 (300)</td><td>0.258 (300)</td><td>-0.063 (300)</td><td>-8.262 (300)</td><td>16.886 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>0.275 (300)</td><td>0.422 (300)</td><td>0.019 (300)</td><td>-2.411 (300)</td><td>8.916 (300)</td></tr>
+<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>0.240 (279)</td><td>0.595 (279)</td><td>0.028 (279)</td><td>-4.720 (279)</td><td>7.818 (279)</td></tr>
+<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>0.096 (300)</td><td>0.493 (300)</td><td>0.002 (300)</td><td>-5.157 (300)</td><td>7.467 (300)</td></tr>
+<tr><td>CSJ Conformer</td><td>絶対IG</td><td>0.382 (262)</td><td>0.544 (262)</td><td>0.078 (262)</td><td>-3.715 (262)</td><td>-0.800 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>正IG</td><td>0.419 (262)</td><td>0.571 (262)</td><td>0.201 (262)</td><td>-7.385 (262)</td><td>3.499 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>Occlusion</td><td>0.162 (262)</td><td>0.399 (262)</td><td>0.005 (262)</td><td>-3.806 (262)</td><td>8.600 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>0.569 (262)</td><td>0.558 (262)</td><td>0.030 (262)</td><td>-1.359 (262)</td><td>3.589 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>LIME</td><td>0.361 (262)</td><td>0.475 (262)</td><td>0.020 (262)</td><td>-2.465 (262)</td><td>6.003 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>Saliency</td><td>0.174 (262)</td><td>0.379 (262)</td><td>0.011 (262)</td><td>-4.418 (262)</td><td>9.113 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.082 (262)</td><td>0.256 (262)</td><td>-0.067 (262)</td><td>-9.018 (262)</td><td>15.177 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>0.253 (262)</td><td>0.407 (262)</td><td>0.023 (262)</td><td>-3.777 (262)</td><td>8.655 (262)</td></tr>
+<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>0.315 (242)</td><td>0.596 (242)</td><td>0.044 (242)</td><td>-5.058 (242)</td><td>7.412 (242)</td></tr>
+<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>0.076 (262)</td><td>0.546 (262)</td><td>0.032 (262)</td><td>-4.957 (262)</td><td>5.098 (262)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>0.565 (292)</td><td>0.644 (292)</td><td>0.218 (292)</td><td>-2.085 (292)</td><td>-2.414 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>正IG</td><td>0.590 (292)</td><td>0.643 (292)</td><td>0.316 (292)</td><td>-5.106 (292)</td><td>-3.768 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>0.326 (292)</td><td>0.438 (292)</td><td>0.012 (292)</td><td>-2.894 (292)</td><td>7.531 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>0.593 (292)</td><td>0.549 (292)</td><td>0.037 (292)</td><td>-1.502 (292)</td><td>3.873 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>LIME</td><td>0.471 (292)</td><td>0.499 (292)</td><td>0.028 (292)</td><td>-2.279 (292)</td><td>4.513 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>0.326 (292)</td><td>0.439 (292)</td><td>0.035 (292)</td><td>-2.187 (292)</td><td>5.151 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>0.036 (292)</td><td>0.287 (292)</td><td>-0.050 (292)</td><td>-8.074 (292)</td><td>13.604 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>0.378 (292)</td><td>0.473 (292)</td><td>0.036 (292)</td><td>-1.762 (292)</td><td>5.596 (292)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>0.335 (280)</td><td>0.610 (280)</td><td>0.046 (280)</td><td>-4.282 (280)</td><td>6.832 (280)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>0.341 (292)</td><td>0.630 (292)</td><td>0.050 (292)</td><td>-3.830 (292)</td><td>5.101 (292)</td></tr>
+<tr><td>Whisper large-v3</td><td>絶対IG</td><td>0.483 (300)</td><td>0.659 (300)</td><td>0.115 (300)</td><td>-1.280 (300)</td><td>-0.572 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>正IG</td><td>0.504 (300)</td><td>0.577 (300)</td><td>0.296 (300)</td><td>-5.115 (300)</td><td>5.209 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>Occlusion</td><td>0.297 (300)</td><td>0.316 (300)</td><td>0.022 (300)</td><td>-3.001 (300)</td><td>7.038 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>0.594 (300)</td><td>0.456 (300)</td><td>0.045 (300)</td><td>-1.142 (300)</td><td>3.556 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>LIME</td><td>0.452 (300)</td><td>0.367 (300)</td><td>0.026 (300)</td><td>-2.802 (300)</td><td>6.312 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>Saliency</td><td>0.111 (300)</td><td>0.309 (300)</td><td>0.022 (300)</td><td>-2.121 (300)</td><td>3.015 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>0.306 (300)</td><td>0.391 (300)</td><td>0.029 (300)</td><td>-1.384 (300)</td><td>3.422 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>0.132 (300)</td><td>0.321 (300)</td><td>0.025 (300)</td><td>-2.096 (300)</td><td>2.620 (300)</td></tr>
+<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>0.140 (296)</td><td>0.497 (296)</td><td>-0.001 (296)</td><td>-4.967 (296)</td><td>9.312 (296)</td></tr>
+<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>0.477 (300)</td><td>0.712 (300)</td><td>0.087 (300)</td><td>-2.460 (300)</td><td>4.203 (300)</td></tr>
 </tbody></table></div>
 
 <div class='table-wrap'><table><thead><tr><th>生成ASR</th><th>手法</th><th>寄与シェア追従 ρ</th><th>実出力利得追従 ρ</th></tr></thead><tbody>
-<tr><td>CSJ Transformer</td><td>絶対IG</td><td>+0.099 [+0.000, +0.179] (n=30)</td><td>+0.523 [+0.473, +0.566] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>正IG</td><td>+0.113 [+0.023, +0.190] (n=30)</td><td>+0.665 [+0.613, +0.719] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>Occlusion</td><td>-0.198 [-0.272, -0.115] (n=30)</td><td>+0.328 [+0.263, +0.382] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>+0.104 [+0.038, +0.170] (n=30)</td><td>+0.473 [+0.403, +0.543] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>LIME</td><td>-0.056 [-0.113, +0.007] (n=30)</td><td>+0.384 [+0.321, +0.441] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>Saliency</td><td>-0.130 [-0.203, -0.058] (n=30)</td><td>+0.337 [+0.277, +0.391] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>-0.185 [-0.261, -0.116] (n=30)</td><td>+0.238 [+0.166, +0.304] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>-0.147 [-0.225, -0.073] (n=30)</td><td>+0.350 [+0.286, +0.411] (n=30)</td></tr>
-<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>+0.190 [+0.044, +0.338] (n=19)</td><td>+0.738 [+0.666, +0.799] (n=19)</td></tr>
-<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>+0.076 [-0.004, +0.165] (n=30)</td><td>+0.774 [+0.704, +0.850] (n=30)</td></tr>
-<tr><td>CSJ Conformer</td><td>絶対IG</td><td>+0.076 [-0.003, +0.155] (n=16)</td><td>+0.602 [+0.519, +0.683] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>正IG</td><td>+0.072 [-0.004, +0.152] (n=16)</td><td>+0.712 [+0.616, +0.793] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>Occlusion</td><td>-0.203 [-0.294, -0.117] (n=16)</td><td>+0.342 [+0.247, +0.432] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>+0.108 [+0.009, +0.219] (n=16)</td><td>+0.449 [+0.361, +0.540] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>LIME</td><td>-0.009 [-0.045, +0.021] (n=16)</td><td>+0.388 [+0.304, +0.464] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>Saliency</td><td>-0.202 [-0.295, -0.086] (n=16)</td><td>+0.347 [+0.226, +0.446] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.211 [-0.307, -0.101] (n=16)</td><td>+0.232 [+0.120, +0.341] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>-0.234 [-0.301, -0.144] (n=16)</td><td>+0.349 [+0.243, +0.444] (n=16)</td></tr>
-<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>+0.112 [-0.017, +0.261] (n=14)</td><td>+0.752 [+0.680, +0.812] (n=14)</td></tr>
-<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>-0.029 [-0.098, +0.052] (n=16)</td><td>+0.793 [+0.705, +0.874] (n=16)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>+0.094 [+0.005, +0.183] (n=26)</td><td>+0.718 [+0.680, +0.758] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>正IG</td><td>+0.083 [-0.004, +0.168] (n=26)</td><td>+0.811 [+0.742, +0.865] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>-0.153 [-0.294, -0.003] (n=26)</td><td>+0.364 [+0.297, +0.432] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>+0.172 [+0.118, +0.224] (n=26)</td><td>+0.448 [+0.377, +0.512] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>LIME</td><td>+0.070 [+0.031, +0.111] (n=26)</td><td>+0.386 [+0.318, +0.449] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>+0.033 [-0.068, +0.139] (n=26)</td><td>+0.339 [+0.254, +0.420] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>+0.017 [-0.091, +0.126] (n=26)</td><td>+0.251 [+0.172, +0.330] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>+0.052 [-0.039, +0.158] (n=26)</td><td>+0.383 [+0.300, +0.457] (n=26)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>+0.224 [+0.100, +0.362] (n=21)</td><td>+0.777 [+0.705, +0.852] (n=21)</td></tr>
-<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>+0.027 [-0.074, +0.140] (n=26)</td><td>+0.808 [+0.732, +0.882] (n=26)</td></tr>
-<tr><td>Whisper large-v3</td><td>絶対IG</td><td>-0.004 [-0.066, +0.066] (n=30)</td><td>+0.706 [+0.656, +0.751] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>正IG</td><td>-0.006 [-0.063, +0.057] (n=30)</td><td>+0.742 [+0.679, +0.802] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>Occlusion</td><td>-0.069 [-0.200, +0.061] (n=30)</td><td>+0.320 [+0.264, +0.379] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>+0.210 [+0.161, +0.268] (n=30)</td><td>+0.464 [+0.408, +0.517] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>LIME</td><td>+0.084 [+0.012, +0.161] (n=30)</td><td>+0.385 [+0.322, +0.452] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>Saliency</td><td>-0.033 [-0.109, +0.047] (n=30)</td><td>+0.304 [+0.199, +0.410] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>-0.116 [-0.210, -0.013] (n=30)</td><td>+0.328 [+0.261, +0.398] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>-0.015 [-0.080, +0.054] (n=30)</td><td>+0.303 [+0.193, +0.412] (n=30)</td></tr>
-<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>-0.044 [-0.138, +0.046] (n=29)</td><td>+0.722 [+0.670, +0.766] (n=29)</td></tr>
-<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>+0.108 [+0.032, +0.183] (n=30)</td><td>+0.862 [+0.790, +0.931] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>絶対IG</td><td>+0.091 [+0.030, +0.144] (n=30)</td><td>+0.489 [+0.444, +0.534] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>正IG</td><td>+0.090 [+0.032, +0.138] (n=30)</td><td>+0.607 [+0.549, +0.664] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>Occlusion</td><td>-0.185 [-0.238, -0.129] (n=30)</td><td>+0.332 [+0.289, +0.371] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>Permutation SHAP</td><td>+0.100 [+0.044, +0.153] (n=30)</td><td>+0.419 [+0.363, +0.469] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>LIME</td><td>-0.017 [-0.071, +0.038] (n=30)</td><td>+0.359 [+0.311, +0.410] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>Saliency</td><td>-0.180 [-0.241, -0.117] (n=30)</td><td>+0.337 [+0.273, +0.389] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>Input × Gradient</td><td>-0.222 [-0.287, -0.153] (n=30)</td><td>+0.252 [+0.179, +0.322] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>SmoothGrad</td><td>-0.180 [-0.239, -0.122] (n=30)</td><td>+0.360 [+0.298, +0.410] (n=30)</td></tr>
+<tr><td>CSJ Transformer</td><td>Grad-CAM</td><td>+0.075 [+0.010, +0.146] (n=15)</td><td>+0.704 [+0.625, +0.763] (n=15)</td></tr>
+<tr><td>CSJ Transformer</td><td>Attention Rollout</td><td>+0.045 [-0.004, +0.096] (n=30)</td><td>+0.735 [+0.667, +0.809] (n=30)</td></tr>
+<tr><td>CSJ Conformer</td><td>絶対IG</td><td>+0.068 [+0.003, +0.143] (n=9)</td><td>+0.628 [+0.568, +0.706] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>正IG</td><td>+0.087 [+0.014, +0.170] (n=9)</td><td>+0.700 [+0.623, +0.760] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>Occlusion</td><td>-0.217 [-0.340, -0.117] (n=9)</td><td>+0.328 [+0.274, +0.384] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>Permutation SHAP</td><td>+0.134 [+0.019, +0.261] (n=9)</td><td>+0.389 [+0.338, +0.442] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>LIME</td><td>+0.027 [-0.018, +0.069] (n=9)</td><td>+0.375 [+0.330, +0.423] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>Saliency</td><td>-0.246 [-0.333, -0.133] (n=9)</td><td>+0.336 [+0.273, +0.414] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>Input × Gradient</td><td>-0.250 [-0.348, -0.106] (n=9)</td><td>+0.232 [+0.129, +0.343] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>SmoothGrad</td><td>-0.260 [-0.368, -0.151] (n=9)</td><td>+0.341 [+0.275, +0.451] (n=9)</td></tr>
+<tr><td>CSJ Conformer</td><td>Grad-CAM</td><td>+0.113 [-0.157, +0.426] (n=6)</td><td>+0.794 [+0.749, +0.856] (n=6)</td></tr>
+<tr><td>CSJ Conformer</td><td>Attention Rollout</td><td>-0.039 [-0.075, +0.002] (n=9)</td><td>+0.801 [+0.759, +0.879] (n=9)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>絶対IG</td><td>+0.071 [+0.016, +0.125] (n=23)</td><td>+0.653 [+0.598, +0.708] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>正IG</td><td>+0.064 [+0.006, +0.120] (n=23)</td><td>+0.750 [+0.698, +0.792] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Occlusion</td><td>-0.039 [-0.157, +0.083] (n=23)</td><td>+0.338 [+0.291, +0.383] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>+0.179 [+0.131, +0.231] (n=23)</td><td>+0.417 [+0.357, +0.473] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>LIME</td><td>+0.091 [+0.048, +0.134] (n=23)</td><td>+0.392 [+0.351, +0.433] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Saliency</td><td>+0.060 [-0.012, +0.143] (n=23)</td><td>+0.374 [+0.305, +0.450] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>+0.042 [-0.035, +0.124] (n=23)</td><td>+0.262 [+0.201, +0.326] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>+0.069 [-0.009, +0.150] (n=23)</td><td>+0.385 [+0.329, +0.447] (n=23)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>+0.154 [+0.050, +0.255] (n=16)</td><td>+0.752 [+0.684, +0.816] (n=16)</td></tr>
+<tr><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>+0.016 [-0.071, +0.114] (n=23)</td><td>+0.788 [+0.737, +0.845] (n=23)</td></tr>
+<tr><td>Whisper large-v3</td><td>絶対IG</td><td>+0.008 [-0.039, +0.059] (n=30)</td><td>+0.685 [+0.630, +0.735] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>正IG</td><td>-0.002 [-0.042, +0.041] (n=30)</td><td>+0.723 [+0.663, +0.778] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>Occlusion</td><td>-0.004 [-0.100, +0.094] (n=30)</td><td>+0.333 [+0.288, +0.384] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>Permutation SHAP</td><td>+0.188 [+0.149, +0.232] (n=30)</td><td>+0.433 [+0.378, +0.488] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>LIME</td><td>+0.099 [+0.049, +0.153] (n=30)</td><td>+0.376 [+0.319, +0.440] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>Saliency</td><td>-0.017 [-0.076, +0.036] (n=30)</td><td>+0.360 [+0.286, +0.440] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>Input × Gradient</td><td>-0.034 [-0.093, +0.031] (n=30)</td><td>+0.332 [+0.268, +0.403] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>SmoothGrad</td><td>-0.004 [-0.057, +0.050] (n=30)</td><td>+0.361 [+0.294, +0.437] (n=30)</td></tr>
+<tr><td>Whisper large-v3</td><td>Grad-CAM</td><td>+0.001 [-0.041, +0.043] (n=27)</td><td>+0.697 [+0.627, +0.757] (n=27)</td></tr>
+<tr><td>Whisper large-v3</td><td>Attention Rollout</td><td>+0.078 [+0.011, +0.147] (n=30)</td><td>+0.848 [+0.779, +0.917] (n=30)</td></tr>
 </tbody></table></div>
+
+<details><summary>CSJ Transformer の新30組・10段階SNR別内訳（声優勢度↔寄与 ρ ／ Reazon ΔCER）</summary><h5>声の優勢度 q と寄与度の順位相関 ρ（−15〜+30 dB）</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>0.254</td><td>0.362</td><td>0.427</td><td>0.448</td><td>0.439</td><td>0.377</td><td>0.399</td><td>0.446</td><td>0.469</td><td>0.485</td></tr>
+<tr><td>正IG</td><td>0.272</td><td>0.383</td><td>0.442</td><td>0.469</td><td>0.467</td><td>0.416</td><td>0.437</td><td>0.473</td><td>0.493</td><td>0.509</td></tr>
+<tr><td>Occlusion</td><td>0.138</td><td>0.207</td><td>0.264</td><td>0.315</td><td>0.348</td><td>0.315</td><td>0.288</td><td>0.260</td><td>0.197</td><td>0.196</td></tr>
+<tr><td>Permutation SHAP</td><td>0.338</td><td>0.428</td><td>0.568</td><td>0.658</td><td>0.671</td><td>0.661</td><td>0.643</td><td>0.606</td><td>0.564</td><td>0.510</td></tr>
+<tr><td>LIME</td><td>0.201</td><td>0.272</td><td>0.371</td><td>0.497</td><td>0.501</td><td>0.479</td><td>0.472</td><td>0.458</td><td>0.432</td><td>0.403</td></tr>
+<tr><td>Saliency</td><td>0.416</td><td>0.383</td><td>0.360</td><td>0.198</td><td>0.103</td><td>0.109</td><td>0.093</td><td>0.097</td><td>0.113</td><td>0.136</td></tr>
+<tr><td>Input × Gradient</td><td>0.252</td><td>0.187</td><td>0.182</td><td>0.022</td><td>-0.082</td><td>-0.127</td><td>-0.196</td><td>-0.195</td><td>-0.188</td><td>-0.165</td></tr>
+<tr><td>SmoothGrad</td><td>0.446</td><td>0.448</td><td>0.420</td><td>0.278</td><td>0.181</td><td>0.182</td><td>0.184</td><td>0.206</td><td>0.199</td><td>0.204</td></tr>
+<tr><td>Grad-CAM</td><td>0.110</td><td>0.101</td><td>0.011</td><td>0.114</td><td>0.313</td><td>0.394</td><td>0.361</td><td>0.373</td><td>0.246</td><td>0.279</td></tr>
+<tr><td>Attention Rollout</td><td>0.015</td><td>0.037</td><td>0.090</td><td>0.157</td><td>0.212</td><td>0.177</td><td>0.163</td><td>0.097</td><td>0.023</td><td>-0.013</td></tr>
+</tbody></table></div><h5>独立評価器 Reazon の ΔCER (pp, −15〜+30 dB)</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>-4.51</td><td>-4.81</td><td>-1.52</td><td>-0.29</td><td>+2.94</td><td>+0.25</td><td>+0.66</td><td>+0.20</td><td>-0.54</td><td>-0.15</td></tr>
+<tr><td>正IG</td><td>-6.04</td><td>-0.23</td><td>+7.18</td><td>+8.90</td><td>+6.65</td><td>+3.65</td><td>+4.68</td><td>+3.20</td><td>+2.72</td><td>+2.94</td></tr>
+<tr><td>Occlusion</td><td>-1.03</td><td>+0.92</td><td>+8.24</td><td>+9.82</td><td>+10.37</td><td>+9.44</td><td>+9.05</td><td>+7.95</td><td>+8.78</td><td>+8.27</td></tr>
+<tr><td>Permutation SHAP</td><td>-0.22</td><td>-0.04</td><td>+7.31</td><td>+8.50</td><td>+6.93</td><td>+4.37</td><td>+3.55</td><td>+3.26</td><td>+1.36</td><td>+3.29</td></tr>
+<tr><td>LIME</td><td>+0.05</td><td>+1.51</td><td>+5.42</td><td>+8.65</td><td>+11.88</td><td>+8.73</td><td>+5.90</td><td>+3.77</td><td>+4.60</td><td>+3.96</td></tr>
+<tr><td>Saliency</td><td>-0.30</td><td>-0.02</td><td>+8.72</td><td>+15.31</td><td>+13.96</td><td>+15.33</td><td>+14.32</td><td>+13.15</td><td>+9.93</td><td>+8.43</td></tr>
+<tr><td>Input × Gradient</td><td>-2.20</td><td>+4.16</td><td>+14.28</td><td>+20.92</td><td>+24.93</td><td>+27.84</td><td>+21.71</td><td>+19.81</td><td>+18.45</td><td>+18.96</td></tr>
+<tr><td>SmoothGrad</td><td>-0.94</td><td>+0.29</td><td>+6.09</td><td>+16.14</td><td>+11.75</td><td>+13.85</td><td>+14.87</td><td>+12.17</td><td>+8.08</td><td>+6.86</td></tr>
+<tr><td>Grad-CAM</td><td>-1.44</td><td>-3.12</td><td>+6.72</td><td>+9.32</td><td>+12.00</td><td>+10.64</td><td>+9.83</td><td>+9.21</td><td>+9.46</td><td>+8.40</td></tr>
+<tr><td>Attention Rollout</td><td>-1.31</td><td>-0.26</td><td>+7.67</td><td>+8.91</td><td>+8.95</td><td>+8.19</td><td>+10.55</td><td>+11.27</td><td>+10.11</td><td>+10.59</td></tr>
+</tbody></table></div></details>
+
+<details><summary>CSJ Conformer の新30組・10段階SNR別内訳（声優勢度↔寄与 ρ ／ Reazon ΔCER）</summary><h5>声の優勢度 q と寄与度の順位相関 ρ（−15〜+30 dB）</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>0.228</td><td>0.260</td><td>0.346</td><td>0.391</td><td>0.335</td><td>0.330</td><td>0.368</td><td>0.466</td><td>0.514</td><td>0.517</td></tr>
+<tr><td>正IG</td><td>0.239</td><td>0.277</td><td>0.368</td><td>0.434</td><td>0.376</td><td>0.386</td><td>0.427</td><td>0.513</td><td>0.550</td><td>0.548</td></tr>
+<tr><td>Occlusion</td><td>0.110</td><td>0.155</td><td>0.132</td><td>0.200</td><td>0.201</td><td>0.216</td><td>0.165</td><td>0.155</td><td>0.149</td><td>0.138</td></tr>
+<tr><td>Permutation SHAP</td><td>0.335</td><td>0.399</td><td>0.550</td><td>0.597</td><td>0.626</td><td>0.648</td><td>0.655</td><td>0.629</td><td>0.610</td><td>0.581</td></tr>
+<tr><td>LIME</td><td>0.226</td><td>0.214</td><td>0.280</td><td>0.387</td><td>0.377</td><td>0.433</td><td>0.444</td><td>0.414</td><td>0.396</td><td>0.380</td></tr>
+<tr><td>Saliency</td><td>0.437</td><td>0.346</td><td>0.368</td><td>0.209</td><td>0.090</td><td>0.071</td><td>0.030</td><td>0.057</td><td>0.106</td><td>0.140</td></tr>
+<tr><td>Input × Gradient</td><td>0.226</td><td>0.146</td><td>0.142</td><td>-0.006</td><td>-0.173</td><td>-0.171</td><td>-0.217</td><td>-0.204</td><td>-0.201</td><td>-0.201</td></tr>
+<tr><td>SmoothGrad</td><td>0.482</td><td>0.457</td><td>0.448</td><td>0.331</td><td>0.182</td><td>0.152</td><td>0.110</td><td>0.152</td><td>0.180</td><td>0.172</td></tr>
+<tr><td>Grad-CAM</td><td>-0.011</td><td>0.043</td><td>0.243</td><td>0.439</td><td>0.550</td><td>0.400</td><td>0.277</td><td>0.499</td><td>0.310</td><td>0.226</td></tr>
+<tr><td>Attention Rollout</td><td>-0.105</td><td>0.003</td><td>0.058</td><td>0.146</td><td>0.196</td><td>0.185</td><td>0.170</td><td>0.058</td><td>0.033</td><td>0.011</td></tr>
+</tbody></table></div><h5>独立評価器 Reazon の ΔCER (pp, −15〜+30 dB)</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>-4.40</td><td>-8.04</td><td>-1.76</td><td>+1.00</td><td>+2.70</td><td>-0.01</td><td>+0.62</td><td>-0.02</td><td>+0.55</td><td>-0.42</td></tr>
+<tr><td>正IG</td><td>-4.02</td><td>-2.09</td><td>+8.39</td><td>+11.74</td><td>+7.40</td><td>+3.11</td><td>+5.29</td><td>+2.49</td><td>+2.64</td><td>+1.59</td></tr>
+<tr><td>Occlusion</td><td>-0.64</td><td>+0.49</td><td>+7.76</td><td>+16.06</td><td>+13.72</td><td>+8.35</td><td>+9.49</td><td>+12.57</td><td>+8.54</td><td>+9.08</td></tr>
+<tr><td>Permutation SHAP</td><td>-0.33</td><td>-2.16</td><td>+8.77</td><td>+8.71</td><td>+9.09</td><td>+4.74</td><td>+2.90</td><td>+1.88</td><td>+1.83</td><td>+1.61</td></tr>
+<tr><td>LIME</td><td>-0.88</td><td>-2.42</td><td>+10.68</td><td>+10.34</td><td>+11.39</td><td>+6.50</td><td>+6.13</td><td>+6.15</td><td>+6.59</td><td>+5.24</td></tr>
+<tr><td>Saliency</td><td>-2.97</td><td>-2.37</td><td>+5.82</td><td>+12.47</td><td>+12.76</td><td>+11.21</td><td>+14.16</td><td>+14.99</td><td>+10.64</td><td>+10.78</td></tr>
+<tr><td>Input × Gradient</td><td>-2.22</td><td>-0.28</td><td>+13.72</td><td>+21.56</td><td>+19.62</td><td>+21.61</td><td>+21.97</td><td>+19.58</td><td>+16.78</td><td>+15.65</td></tr>
+<tr><td>SmoothGrad</td><td>-3.08</td><td>-3.36</td><td>+9.41</td><td>+7.22</td><td>+11.52</td><td>+12.85</td><td>+12.50</td><td>+14.28</td><td>+11.74</td><td>+9.08</td></tr>
+<tr><td>Grad-CAM</td><td>-2.04</td><td>-3.97</td><td>+12.71</td><td>+8.97</td><td>+8.91</td><td>+9.06</td><td>+10.03</td><td>+8.51</td><td>+9.88</td><td>+8.27</td></tr>
+<tr><td>Attention Rollout</td><td>-2.13</td><td>-5.15</td><td>+6.62</td><td>+6.09</td><td>+8.04</td><td>+7.16</td><td>+7.34</td><td>+7.71</td><td>+6.69</td><td>+5.92</td></tr>
+</tbody></table></div></details>
+
+<details><summary>LaboroTV Conformer の新30組・10段階SNR別内訳（声優勢度↔寄与 ρ ／ Reazon ΔCER）</summary><h5>声の優勢度 q と寄与度の順位相関 ρ（−15〜+30 dB）</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>0.325</td><td>0.482</td><td>0.548</td><td>0.557</td><td>0.575</td><td>0.614</td><td>0.628</td><td>0.650</td><td>0.629</td><td>0.629</td></tr>
+<tr><td>正IG</td><td>0.357</td><td>0.514</td><td>0.576</td><td>0.586</td><td>0.604</td><td>0.644</td><td>0.658</td><td>0.667</td><td>0.646</td><td>0.641</td></tr>
+<tr><td>Occlusion</td><td>0.289</td><td>0.340</td><td>0.424</td><td>0.442</td><td>0.395</td><td>0.341</td><td>0.315</td><td>0.266</td><td>0.238</td><td>0.219</td></tr>
+<tr><td>Permutation SHAP</td><td>0.262</td><td>0.417</td><td>0.608</td><td>0.687</td><td>0.713</td><td>0.695</td><td>0.677</td><td>0.652</td><td>0.614</td><td>0.596</td></tr>
+<tr><td>LIME</td><td>0.351</td><td>0.408</td><td>0.526</td><td>0.599</td><td>0.586</td><td>0.534</td><td>0.477</td><td>0.450</td><td>0.400</td><td>0.383</td></tr>
+<tr><td>Saliency</td><td>0.421</td><td>0.393</td><td>0.270</td><td>0.224</td><td>0.227</td><td>0.278</td><td>0.327</td><td>0.347</td><td>0.390</td><td>0.380</td></tr>
+<tr><td>Input × Gradient</td><td>0.241</td><td>0.225</td><td>0.087</td><td>-0.002</td><td>-0.002</td><td>-0.018</td><td>-0.029</td><td>-0.029</td><td>-0.028</td><td>-0.059</td></tr>
+<tr><td>SmoothGrad</td><td>0.425</td><td>0.413</td><td>0.349</td><td>0.297</td><td>0.286</td><td>0.335</td><td>0.388</td><td>0.420</td><td>0.427</td><td>0.439</td></tr>
+<tr><td>Grad-CAM</td><td>0.179</td><td>0.345</td><td>0.463</td><td>0.448</td><td>0.488</td><td>0.426</td><td>0.223</td><td>0.162</td><td>0.324</td><td>0.289</td></tr>
+<tr><td>Attention Rollout</td><td>0.115</td><td>0.405</td><td>0.537</td><td>0.440</td><td>0.398</td><td>0.348</td><td>0.319</td><td>0.293</td><td>0.291</td><td>0.293</td></tr>
+</tbody></table></div><h5>独立評価器 Reazon の ΔCER (pp, −15〜+30 dB)</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>-5.77</td><td>-7.24</td><td>-6.21</td><td>-3.98</td><td>+0.58</td><td>-1.42</td><td>+0.02</td><td>-0.30</td><td>-0.42</td><td>-0.30</td></tr>
+<tr><td>正IG</td><td>-8.61</td><td>-16.63</td><td>-11.21</td><td>-8.38</td><td>-1.99</td><td>-0.07</td><td>+2.47</td><td>+1.50</td><td>+1.72</td><td>+1.46</td></tr>
+<tr><td>Occlusion</td><td>-1.28</td><td>+3.71</td><td>+8.84</td><td>+10.06</td><td>+11.08</td><td>+10.82</td><td>+8.28</td><td>+10.19</td><td>+6.47</td><td>+6.95</td></tr>
+<tr><td>Permutation SHAP</td><td>-1.12</td><td>-0.27</td><td>+5.52</td><td>+9.82</td><td>+6.16</td><td>+5.18</td><td>+4.37</td><td>+3.79</td><td>+2.42</td><td>+2.67</td></tr>
+<tr><td>LIME</td><td>+0.09</td><td>+0.68</td><td>+6.20</td><td>+6.01</td><td>+9.33</td><td>+6.06</td><td>+4.79</td><td>+5.19</td><td>+2.35</td><td>+4.28</td></tr>
+<tr><td>Saliency</td><td>-1.13</td><td>-4.51</td><td>+7.35</td><td>+10.75</td><td>+10.05</td><td>+5.47</td><td>+6.12</td><td>+7.57</td><td>+4.20</td><td>+4.98</td></tr>
+<tr><td>Input × Gradient</td><td>-2.87</td><td>-0.51</td><td>+9.88</td><td>+20.22</td><td>+21.28</td><td>+16.91</td><td>+22.17</td><td>+15.02</td><td>+13.44</td><td>+18.89</td></tr>
+<tr><td>SmoothGrad</td><td>-3.09</td><td>-1.98</td><td>+8.30</td><td>+8.49</td><td>+10.65</td><td>+7.19</td><td>+9.11</td><td>+6.54</td><td>+5.58</td><td>+4.89</td></tr>
+<tr><td>Grad-CAM</td><td>-1.28</td><td>+0.67</td><td>+3.33</td><td>+5.67</td><td>+9.09</td><td>+8.64</td><td>+8.36</td><td>+11.53</td><td>+9.46</td><td>+9.49</td></tr>
+<tr><td>Attention Rollout</td><td>-3.15</td><td>-2.79</td><td>+3.65</td><td>+4.24</td><td>+8.72</td><td>+6.51</td><td>+7.44</td><td>+9.13</td><td>+8.21</td><td>+8.14</td></tr>
+</tbody></table></div></details>
+
+<details><summary>Whisper large-v3 の新30組・10段階SNR別内訳（声優勢度↔寄与 ρ ／ Reazon ΔCER）</summary><h5>声の優勢度 q と寄与度の順位相関 ρ（−15〜+30 dB）</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>0.385</td><td>0.390</td><td>0.373</td><td>0.365</td><td>0.418</td><td>0.531</td><td>0.579</td><td>0.605</td><td>0.602</td><td>0.584</td></tr>
+<tr><td>正IG</td><td>0.406</td><td>0.414</td><td>0.396</td><td>0.382</td><td>0.439</td><td>0.556</td><td>0.596</td><td>0.622</td><td>0.619</td><td>0.607</td></tr>
+<tr><td>Occlusion</td><td>0.219</td><td>0.376</td><td>0.435</td><td>0.373</td><td>0.358</td><td>0.367</td><td>0.289</td><td>0.195</td><td>0.214</td><td>0.147</td></tr>
+<tr><td>Permutation SHAP</td><td>0.320</td><td>0.551</td><td>0.668</td><td>0.688</td><td>0.710</td><td>0.678</td><td>0.640</td><td>0.588</td><td>0.554</td><td>0.542</td></tr>
+<tr><td>LIME</td><td>0.307</td><td>0.517</td><td>0.612</td><td>0.582</td><td>0.549</td><td>0.489</td><td>0.411</td><td>0.369</td><td>0.349</td><td>0.330</td></tr>
+<tr><td>Saliency</td><td>0.336</td><td>0.313</td><td>0.201</td><td>0.098</td><td>0.084</td><td>0.026</td><td>0.024</td><td>-0.002</td><td>0.008</td><td>0.022</td></tr>
+<tr><td>Input × Gradient</td><td>0.345</td><td>0.353</td><td>0.334</td><td>0.335</td><td>0.389</td><td>0.380</td><td>0.364</td><td>0.278</td><td>0.179</td><td>0.107</td></tr>
+<tr><td>SmoothGrad</td><td>0.386</td><td>0.322</td><td>0.239</td><td>0.106</td><td>0.092</td><td>0.047</td><td>0.049</td><td>0.016</td><td>0.025</td><td>0.034</td></tr>
+<tr><td>Grad-CAM</td><td>0.153</td><td>0.189</td><td>0.218</td><td>0.168</td><td>0.198</td><td>0.170</td><td>0.101</td><td>0.122</td><td>0.042</td><td>0.045</td></tr>
+<tr><td>Attention Rollout</td><td>0.437</td><td>0.547</td><td>0.596</td><td>0.590</td><td>0.551</td><td>0.492</td><td>0.447</td><td>0.402</td><td>0.356</td><td>0.351</td></tr>
+</tbody></table></div><h5>独立評価器 Reazon の ΔCER (pp, −15〜+30 dB)</h5><div class='table-wrap'><table><thead><tr><th>手法</th><th>-15 dB</th><th>-10 dB</th><th>-5 dB</th><th>0 dB</th><th>+5 dB</th><th>+10 dB</th><th>+15 dB</th><th>+20 dB</th><th>+25 dB</th><th>+30 dB</th></tr></thead><tbody>
+<tr><td>絶対IG</td><td>-2.70</td><td>-4.47</td><td>-1.30</td><td>+1.33</td><td>+1.21</td><td>+0.32</td><td>+0.82</td><td>+0.23</td><td>-0.72</td><td>-0.43</td></tr>
+<tr><td>正IG</td><td>-0.94</td><td>+1.90</td><td>+4.42</td><td>+10.42</td><td>+11.83</td><td>+8.55</td><td>+3.93</td><td>+5.44</td><td>+4.17</td><td>+2.38</td></tr>
+<tr><td>Occlusion</td><td>-0.61</td><td>+0.38</td><td>+8.06</td><td>+11.00</td><td>+11.61</td><td>+11.01</td><td>+6.69</td><td>+10.48</td><td>+5.92</td><td>+5.83</td></tr>
+<tr><td>Permutation SHAP</td><td>-3.04</td><td>-1.45</td><td>+6.04</td><td>+10.68</td><td>+9.61</td><td>+4.28</td><td>+3.32</td><td>+1.64</td><td>+2.14</td><td>+2.35</td></tr>
+<tr><td>LIME</td><td>-1.61</td><td>+0.67</td><td>+5.82</td><td>+8.54</td><td>+7.65</td><td>+8.76</td><td>+9.73</td><td>+7.66</td><td>+7.19</td><td>+8.72</td></tr>
+<tr><td>Saliency</td><td>-2.00</td><td>-3.66</td><td>+6.08</td><td>+7.80</td><td>+8.68</td><td>+6.35</td><td>+2.51</td><td>+2.36</td><td>+1.32</td><td>+0.71</td></tr>
+<tr><td>Input × Gradient</td><td>-1.78</td><td>+0.51</td><td>+7.61</td><td>+7.78</td><td>+7.73</td><td>+1.91</td><td>+2.95</td><td>+3.89</td><td>+1.78</td><td>+1.84</td></tr>
+<tr><td>SmoothGrad</td><td>-2.85</td><td>-4.24</td><td>+5.56</td><td>+7.67</td><td>+8.84</td><td>+4.46</td><td>+2.94</td><td>+2.17</td><td>+1.19</td><td>+0.48</td></tr>
+<tr><td>Grad-CAM</td><td>-0.91</td><td>+1.80</td><td>+7.14</td><td>+11.51</td><td>+12.54</td><td>+12.31</td><td>+12.63</td><td>+11.79</td><td>+13.12</td><td>+11.62</td></tr>
+<tr><td>Attention Rollout</td><td>-3.84</td><td>-3.71</td><td>+3.03</td><td>+5.50</td><td>+7.78</td><td>+7.42</td><td>+6.74</td><td>+6.94</td><td>+6.55</td><td>+5.61</td></tr>
+</tbody></table></div></details>
 
 </details>
 
@@ -1355,126 +1453,126 @@ DeepLIFTとLRPは対象モデルのattention・LayerNorm等の伝播規則が未
 <tr><td>confirm</td><td>CSJ Conformer</td><td>正IG同面積 Random</td><td>360</td><td>317</td><td>317</td><td>43</td><td>0</td><td>0</td><td>0</td><td>0</td><td>314</td></tr>
 <tr><td>confirm</td><td>LaboroTV Conformer</td><td>正IG同面積 Random</td><td>360</td><td>306</td><td>306</td><td>54</td><td>0</td><td>0</td><td>0</td><td>0</td><td>303</td></tr>
 <tr><td>confirm</td><td>Whisper large-v3</td><td>正IG同面積 Random</td><td>360</td><td>360</td><td>360</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>280</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>絶対IG</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>絶対IG</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>絶対IG</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>絶対IG</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>8</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>正IG</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>正IG</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>正IG</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>正IG</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>12</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>Occlusion</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>Occlusion</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>Occlusion</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>Occlusion</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>Permutation SHAP</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>Permutation SHAP</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>14</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>Permutation SHAP</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>LIME</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>LIME</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>1</td><td>14</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>LIME</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>LIME</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td><td>1</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>Saliency</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>Saliency</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>Saliency</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>Saliency</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>Input × Gradient</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>Input × Gradient</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>Input × Gradient</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>SmoothGrad</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>SmoothGrad</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>14</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>SmoothGrad</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>Grad-CAM</td><td>20</td><td>17</td><td>17</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>Grad-CAM</td><td>20</td><td>14</td><td>14</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td><td>12</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>Grad-CAM</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>Attention Rollout</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>Attention Rollout</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>Attention Rollout</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>全保持NNLS</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>全保持NNLS</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>全保持NNLS</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>全保持NNLS</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>絶対IG同面積 Energy</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>18</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>絶対IG同面積 Energy</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Energy</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>18</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>絶対IG同面積 Energy</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>絶対IG同面積 Random</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>絶対IG同面積 Random</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Random</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>絶対IG同面積 Random</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>正IG同面積 Energy</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>正IG同面積 Energy</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>正IG同面積 Energy</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>正IG同面積 Energy</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10</td></tr>
-<tr><td>old</td><td>CSJ Transformer</td><td>正IG同面積 Random</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
-<tr><td>old</td><td>CSJ Conformer</td><td>正IG同面積 Random</td><td>20</td><td>15</td><td>15</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
-<tr><td>old</td><td>LaboroTV Conformer</td><td>正IG同面積 Random</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
-<tr><td>old</td><td>Whisper large-v3</td><td>正IG同面積 Random</td><td>20</td><td>20</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>絶対IG</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>116</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>絶対IG</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>1</td><td>101</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>絶対IG</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td><td>113</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>絶対IG</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10</td><td>43</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>正IG</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>116</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>正IG</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>1</td><td>102</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>正IG</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td><td>115</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>正IG</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10</td><td>50</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>Occlusion</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>104</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>Occlusion</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>88</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>Occlusion</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>101</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>Occlusion</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>Permutation SHAP</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>105</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>Permutation SHAP</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>90</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>Permutation SHAP</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>LIME</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>103</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>LIME</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>13</td><td>91</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>LIME</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>30</td><td>101</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>LIME</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>25</td><td>8</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>Saliency</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>102</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>Saliency</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>91</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>Saliency</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>95</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>Saliency</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>Input × Gradient</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>98</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>Input × Gradient</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>87</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>93</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>Input × Gradient</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>SmoothGrad</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>100</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>SmoothGrad</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>90</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>98</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>SmoothGrad</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>Grad-CAM</td><td>120</td><td>108</td><td>108</td><td>12</td><td>0</td><td>0</td><td>0</td><td>0</td><td>95</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>Grad-CAM</td><td>120</td><td>101</td><td>101</td><td>19</td><td>0</td><td>0</td><td>0</td><td>0</td><td>85</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>120</td><td>110</td><td>110</td><td>10</td><td>0</td><td>0</td><td>0</td><td>0</td><td>93</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>Grad-CAM</td><td>120</td><td>119</td><td>119</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>Attention Rollout</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>95</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>Attention Rollout</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>84</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>94</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>Attention Rollout</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>全保持NNLS</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>97</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>全保持NNLS</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>84</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>全保持NNLS</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>94</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>全保持NNLS</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>絶対IG同面積 Energy</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>109</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>絶対IG同面積 Energy</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>95</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Energy</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>106</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>絶対IG同面積 Energy</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>33</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>絶対IG同面積 Random</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>114</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>絶対IG同面積 Random</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>103</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Random</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>113</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>絶対IG同面積 Random</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>91</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>正IG同面積 Energy</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>115</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>正IG同面積 Energy</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>101</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>正IG同面積 Energy</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>111</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>正IG同面積 Energy</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
-<tr><td>new</td><td>CSJ Transformer</td><td>正IG同面積 Random</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>109</td></tr>
-<tr><td>new</td><td>CSJ Conformer</td><td>正IG同面積 Random</td><td>120</td><td>105</td><td>105</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>95</td></tr>
-<tr><td>new</td><td>LaboroTV Conformer</td><td>正IG同面積 Random</td><td>120</td><td>116</td><td>116</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>107</td></tr>
-<tr><td>new</td><td>Whisper large-v3</td><td>正IG同面積 Random</td><td>120</td><td>120</td><td>120</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>90</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>絶対IG</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>49</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>絶対IG</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>1</td><td>39</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>絶対IG</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>49</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>絶対IG</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>18</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>正IG</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>49</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>正IG</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>1</td><td>39</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>正IG</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>50</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>正IG</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>26</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>Occlusion</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>Occlusion</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>34</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>Occlusion</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>Occlusion</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>Permutation SHAP</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>41</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>Permutation SHAP</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>36</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>Permutation SHAP</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>LIME</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>40</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>LIME</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>3</td><td>36</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>LIME</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td><td>41</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>LIME</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td><td>3</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>Saliency</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>Saliency</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>34</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>Saliency</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>41</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>Saliency</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>Input × Gradient</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>Input × Gradient</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>34</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>Input × Gradient</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>SmoothGrad</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>SmoothGrad</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>35</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>SmoothGrad</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>Grad-CAM</td><td>50</td><td>46</td><td>46</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>37</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>Grad-CAM</td><td>50</td><td>37</td><td>37</td><td>13</td><td>0</td><td>0</td><td>0</td><td>0</td><td>31</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>50</td><td>49</td><td>49</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>38</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>Grad-CAM</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>Attention Rollout</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>Attention Rollout</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>33</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>Attention Rollout</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>全保持NNLS</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>全保持NNLS</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>33</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>全保持NNLS</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>全保持NNLS</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>絶対IG同面積 Energy</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>45</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>絶対IG同面積 Energy</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>38</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Energy</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>45</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>絶対IG同面積 Energy</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>16</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>絶対IG同面積 Random</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>48</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>絶対IG同面積 Random</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Random</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>48</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>絶対IG同面積 Random</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>38</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>正IG同面積 Energy</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>49</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>正IG同面積 Energy</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>正IG同面積 Energy</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>49</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>正IG同面積 Energy</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
+<tr><td>old</td><td>CSJ Transformer</td><td>正IG同面積 Random</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>47</td></tr>
+<tr><td>old</td><td>CSJ Conformer</td><td>正IG同面積 Random</td><td>50</td><td>41</td><td>41</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
+<tr><td>old</td><td>LaboroTV Conformer</td><td>正IG同面積 Random</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>47</td></tr>
+<tr><td>old</td><td>Whisper large-v3</td><td>正IG同面積 Random</td><td>50</td><td>50</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>32</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>絶対IG</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>289</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>絶対IG</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>7</td><td>251</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>絶対IG</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>10</td><td>284</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>絶対IG</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>52</td><td>100</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>正IG</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>289</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>正IG</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>7</td><td>252</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>正IG</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>10</td><td>282</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>正IG</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>52</td><td>114</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>Occlusion</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>262</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>Occlusion</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>231</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>Occlusion</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>256</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>Occlusion</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>18</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>Permutation SHAP</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>262</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>Permutation SHAP</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>234</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>Permutation SHAP</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>256</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>Permutation SHAP</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>LIME</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9</td><td>258</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>LIME</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>44</td><td>232</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>LIME</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>98</td><td>261</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>LIME</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>85</td><td>20</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>Saliency</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>254</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>Saliency</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>225</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>Saliency</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>251</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>Saliency</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>21</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>Input × Gradient</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>253</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>Input × Gradient</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>221</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>Input × Gradient</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>241</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>Input × Gradient</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>22</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>SmoothGrad</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>254</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>SmoothGrad</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>226</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>SmoothGrad</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>255</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>SmoothGrad</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>21</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>Grad-CAM</td><td>300</td><td>279</td><td>279</td><td>21</td><td>0</td><td>0</td><td>0</td><td>0</td><td>238</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>Grad-CAM</td><td>300</td><td>242</td><td>242</td><td>58</td><td>0</td><td>0</td><td>0</td><td>0</td><td>210</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>Grad-CAM</td><td>300</td><td>280</td><td>280</td><td>20</td><td>0</td><td>0</td><td>0</td><td>0</td><td>237</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>Grad-CAM</td><td>300</td><td>296</td><td>296</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>Attention Rollout</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>241</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>Attention Rollout</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>215</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>Attention Rollout</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>240</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>Attention Rollout</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>全保持NNLS</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>242</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>全保持NNLS</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>214</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>全保持NNLS</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>240</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>全保持NNLS</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>絶対IG同面積 Energy</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>275</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>絶対IG同面積 Energy</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>241</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Energy</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>270</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>絶対IG同面積 Energy</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>76</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>絶対IG同面積 Random</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>288</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>絶対IG同面積 Random</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>255</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>絶対IG同面積 Random</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>283</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>絶対IG同面積 Random</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>228</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>正IG同面積 Energy</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>290</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>正IG同面積 Energy</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>253</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>正IG同面積 Energy</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>282</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>正IG同面積 Energy</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>87</td></tr>
+<tr><td>new</td><td>CSJ Transformer</td><td>正IG同面積 Random</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>272</td></tr>
+<tr><td>new</td><td>CSJ Conformer</td><td>正IG同面積 Random</td><td>300</td><td>262</td><td>262</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td>236</td></tr>
+<tr><td>new</td><td>LaboroTV Conformer</td><td>正IG同面積 Random</td><td>300</td><td>292</td><td>292</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>265</td></tr>
+<tr><td>new</td><td>Whisper large-v3</td><td>正IG同面積 Random</td><td>300</td><td>300</td><td>300</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>220</td></tr>
 <tr><td>observe</td><td>CSJ Transformer</td><td>絶対IG</td><td>1000</td><td>1000</td><td>1000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1000</td></tr>
 <tr><td>observe</td><td>CSJ Conformer</td><td>絶対IG</td><td>1000</td><td>950</td><td>950</td><td>50</td><td>0</td><td>0</td><td>0</td><td>0</td><td>950</td></tr>
 <tr><td>observe</td><td>LaboroTV Conformer</td><td>絶対IG</td><td>1000</td><td>997</td><td>997</td><td>3</td><td>0</td><td>0</td><td>0</td><td>3</td><td>997</td></tr>
