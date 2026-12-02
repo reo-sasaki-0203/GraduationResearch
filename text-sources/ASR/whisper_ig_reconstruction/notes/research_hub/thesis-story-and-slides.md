@@ -158,10 +158,14 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 
 <div class="public-keep-media">
+<figure class="rich-plot">
+<a href="assets/thesis_plots/fig_p1_main1000_inversion.png"></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図P1対応・n=1,000）：</strong>クリーン音・混合音・絶対IG95・正IG95・DFN3の全5条件について、(a) メルMAE [dB] と (b) Whisper / Reazon CER [%] を95%ブートストラップ信頼区間付きで対比（画像をタップすると原寸拡大できます）。</figcaption>
+</figure>
 <div class="rich-plot-grid">
 <figure class="rich-plot">
 <a href="../../results/comparisons/deepfilternet3/main1000_20261010_dfn3_v1/figures/overall_audio_asr_metrics.png"></a>
-<figcaption><strong>実測グラフ（1,000件4条件）：</strong>メルMAE・SI-SDRでは改善するのに平均CERが悪化する逆転（タップで原寸拡大）。</figcaption>
+<figcaption><strong>原レポート実測グラフ（1,000件4条件）：</strong>メルMAE・SI-SDRでは改善するのに平均CERが悪化する逆転。</figcaption>
 </figure>
 <figure class="rich-plot">
 <a href="../../results/comparisons/cross_asr/main1000_20261117_reazon_v1/plots/paired_cer_difference.png"></a>
@@ -235,6 +239,10 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 
 <div class="public-keep-media">
+<figure class="rich-plot">
+<a href="assets/thesis_plots/fig_p2_dominance_attenuation.png"></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図P2対応・n=1,000）：</strong>(a) 同面積3マスクの成分保持差 J の箱ひげ分布と平均±95%信頼区間、(b) IG再構成と全保持対照における声優勢 vs 雑音優勢区画の実波形利得変化 [dB]。</figcaption>
+</figure>
 <div class="rich-plot-grid">
 <figure class="rich-plot">
 <a href="../../results/analyses/source_dominance/main1000_20261125_v1/dominance.png"></a>
@@ -316,6 +324,14 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 
 <div class="public-keep-media">
+<figure class="rich-plot">
+<a href="../../results/analyses/advisor_extensions/20261125_v1/report-media/additional-a-whisper.png"></a>
+<figcaption><strong>厳密実測グラフ（図P3左・事実①対応, n=60）：</strong>上位60%保持における全11条件のReazon CERと波形MAE（全保持対照は劣化せず、60%保持でCERが大幅悪化）。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="assets/thesis_plots/fig_exp1b_snr_cross_asr_ci.png"></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図P3右・事実②対応, n=85×6条件）：</strong>4生成ASRの3段階SNR別Reazon ΔCER（統一縦軸・95%信頼区間）と、強雑音 −5 dB の白色／交通雑音内訳。</figcaption>
+</figure>
 <div class="rich-plot-grid">
 <figure class="rich-plot">
 <a href="../../results/analyses/advisor_extensions/20261125_v1/report-media/original-a.png"></a>
@@ -441,6 +457,13 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 </div>
 </div>
 
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="assets/thesis_plots/fig_p4a_exp6_cer_ci.png"></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図P4-A対応）：</strong>(a) 追加① 絶対IG 97% との4モデル等重み Reazon ΔCER差（99.5% Bonferroni信頼区間）、(b) Whisper絶対IG 97%の主要条件別 Reazon ΔCERと全保持（NNLS対照）の並列比較（95%信頼区間）。</figcaption>
+</figure>
+</div>
+
 <div class="fig-box">
 <div class="fig-top">
 <span class="fig-title">図P4-B（本実験・追加③ 10段階SNR確定値）：「声の優勢度 q との相関・10段階追従」と「成分保持差 J」に見る SHAP と IG の役割の違い</span>
@@ -477,6 +500,13 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <div class="fig-guide">
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルと右パネル上段では <strong>Permutation SHAP</strong> が声優勢度相関（+0.681）でも −15〜+30 dB・10段階の同一区画追従（+0.150）でもトップであり、「どこに声があるかを説明する力」が極めて高いことが分かります（正IG・絶対IGも全10段階で正相関を維持し、実出力利得の10段階追従は +0.695 / +0.614 と強く正に追従）。それにもかかわらず図P4-Aおよび下の10段階 ΔCER 曲線で <strong>絶対IG 97%</strong> が圧勝したのは、右パネル下段の<strong>保持差 J（絶対IG +12.56 pp vs SHAP +3.61 pp）</strong>の通り、SHAPやOcclusionが「4周波数×8時間」の粗いブロック単位で10%を丸ごと削るのに対し、絶対IGは<strong>1メルセル単位の細密な解像度</strong>で声の倍音構造に沿って累積97%を残せるためです。
 </div>
+</div>
+
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="assets/thesis_plots/fig_p4b_shap_vs_ig_roles.png"></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図P4-B対応）：</strong>全10手法の4モデル平均と各モデル個別点を、(a) 既存1,000混合 声優勢度相関 ρ、(b) 新30組・10段階SNR 同一区画追従相関 ρ、(c) 既存1,000混合 声−雑音保持差 J [pp] の3軸で横並び比較。</figcaption>
+</figure>
 </div>
 
 <p><strong>処理完了・失敗・数値品質の区別：</strong>全段階（<code>tune</code> 40組・<code>dev</code> 48組・<code>confirm</code> 240組・10段階 <code>old</code> 200モデル条件・10段階 <code>new</code> 1,200モデル条件・<code>observe</code> 4,000組）の計算が完了しました（対照を含む Reazon 評価有効延べ 103,491件、地図・再構成失敗 3,429件、評価器無出力等 0件、数値品質基準未達フラグ 861件。初期4段階の出力もそのまま保全。失敗は混合音での認識無出力・無マスク連合スコア不一致・Grad-CAMゼロ質量等であり、成功や0へ置き換えず分離集計。DeepLIFT・LRPは伝播規則未検証のため未実施）。全モデル・全条件の詳細表は <a href="advisor-xai-tuned.md">設定選定と本実験の詳細ページ</a> を参照してください。</p>
@@ -604,7 +634,11 @@ Whisper＋IGで音を作り直すと、見た目の音は元音声に近づく�
 <div class="public-keep-media">
 <figure class="rich-plot">
 <a href="../../results/comparisons/word_xai/mixed10_20261128_v1/concentration.png"></a>
-<figcaption><strong>実測グラフ（Slide 14用メイン図）：</strong>10種類のXAI手法による発話区間への集中度分布（Occlusion・SHAP・LIMEが突出）。</figcaption>
+<figcaption><strong>厳密実測グラフ（図P5左対応・Slide 14用メイン図）：</strong>10種類のXAI手法による発話区間への集中度分布（Occlusion・SHAP・LIMEが突出）。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="assets/thesis_plots/fig_exp5_word_xai_retention.png"></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図P5右対応）：</strong>採用保持率（IG 97%・他 90%）での再構成後エネルギー残存率（発話区間内 vs 区間外）と対応差（95%ブートストラップ信頼区間、n=83 / Grad-CAM n=73）。</figcaption>
 </figure>
 <div class="rich-plot-grid">
 <figure class="rich-plot">

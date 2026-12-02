@@ -200,6 +200,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>左のパネルで最もバーが長い「遮蔽（0.628）」と、右のパネルの「遮蔽（+30.87 pp）」を見比べてください。AIの出力スコアを最も強く左右する区画を見つけても、そこだけを残して波形に戻すと音のつながりが損なわれ、単純に音が強い場所を残す「エネルギー上位（+16.74 pp）」よりも文字起こしが悪化しています。<strong>「モデルへの寄与の高さ」と「再構成音としての聞き取りやすさ」は直結しない</strong>ことが分かります。
 </div>
 </div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/3a6baaadaf3a-fig_exp1a_attribution_ci.png"><img alt="図1-A対応の卒論体裁・厳密グラフ：案① 介入AUCとReazon ΔCER（95%信頼区間付き, n=59）" decoding="async" loading="lazy" src="media-20261125/3a6baaadaf3a-fig_exp1a_attribution_ci.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図1-A対応）：</strong>案①（確認59発話・60%保持）の介入AUCとReazon ΔCERを、95%ブートストラップ信頼区間・0基準線・全保持（NNLS対照）付きで表示（画像をタップすると原寸拡大できます）。</figcaption>
+</figure>
+</div>
 <div class="fig-box">
 <div class="fig-top">
 <span class="fig-title">図1-B（案② 確認85発話・510混合）：雑音の強さ（SNR）別の独立評価器 Reazon ΔCER（白色・交通の平均）</span>
@@ -226,6 +232,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <div class="fig-guide">
 <strong>🔍 どこに注目し、何を比較するか：</strong>左（雑音が強い −5 dB）と右（雑音が弱い +10 dB）で符号が逆転している点に注目してください。特にサーッという定常的な白色雑音の −5 dB では LaboroTV で −8.30 pp と大きく改善した一方、変動の激しい交通雑音や +10 dB では改善が見られませんでした。「元から混合音をある程度読める条件ではマスク加工の歪みが負け、雑音が支配的な条件でのみ不要帯域を削る利得が上回る」という条件依存性を示しています。
 </div>
+</div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/01f6200f798f-fig_exp1b_snr_cross_asr_ci.png"><img alt="図1-B対応の卒論体裁・厳密グラフ：案② SNR別・雑音種別のReazon ΔCER（統一軸・95%信頼区間付き）" decoding="async" loading="lazy" src="media-20261125/01f6200f798f-fig_exp1b_snr_cross_asr_ci.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図1-B対応）：</strong>確認85発話×6条件（510条件）における4生成ASRと全保持対照のReazon ΔCER。(a) 白色・交通平均の3段階SNRを統一縦軸で比較、(b) 強雑音 −5 dB の白色／交通内訳（各95%ブートストラップ信頼区間付き）。</figcaption>
+</figure>
 </div>
 <div class="fig-guide">
 <strong>🎧 実際の音声を聴き比べる（実験1・案①②の試聴ページ）：</strong>
@@ -332,6 +344,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>「混合音」と「入力勾配」を左右で見比べてください。右の波形MAEでは入力勾配が 0.03162 と最も元音声に近づいていますが、左のCERは 31.30% → 58.42% へ大きく悪化しています。雑音と一緒に全体の音エネルギーを40%削ると「余分な振幅」が減ってMAEは下がりますが、同時に子音や母音の連続性も途切れるためです。一方、マスクを掛けずに往復変換だけ行う「全保持（30.00%）」は劣化しておらず、<strong>逆変換そのものではなく「上位60%だけ残す厳しいマスク」が悪化の主因</strong>であることが読み取れます。
 </div>
 </div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/612538437625-additional-a-whisper.png"><img alt="図2-A対応の実測グラフ：追加① Whisperの手法別CERと波形MAE（n=60）" decoding="async" loading="lazy" src="media-20261125/612538437625-additional-a-whisper.png"/></a>
+<figcaption><strong>厳密実測グラフ（図2-A対応・追加① Whisper, n=60）：</strong>上位60%保持における全11条件（混合音・全保持・各XAI手法・対照）のReazon CERと波形MAEの2軸比較。</figcaption>
+</figure>
+</div>
 <div class="fig-box">
 <div class="fig-top">
 <span class="fig-title">図2-B（追加③ 新規30組・−15〜+30 dB 10段階）：SNRごとの「声の優勢度 q ↔ 正IG」相関と、同一区画の10段階追従</span>
@@ -365,6 +383,16 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <div class="fig-guide">
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルを見ると、Whisper では −15 dB（0.313）から +30 dB（0.567）にかけて SNR が上がるほど正IGと声優勢度の順位相関が高まっています（他モデルを含む全10段階の数値は下の折りたたみ表と実測グラフを参照）。さらに右パネルの通り、同じ区画で雑音を減らしていったとき、正IG（+0.025）・絶対IG（+0.052）は声の増加に対して正の追従を保つのに対し、非IG 3手法はすべてマイナス（声が増えるほど別の区画へ寄与が逃げる）となっています。
 </div>
+</div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"><img alt="図2-B左対応の実測グラフ：追加③ 新規30組・10段階SNRにおける正IGほか各手法の声優勢度相関と保持差J" decoding="async" loading="lazy" src="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"/></a>
+<figcaption><strong>厳密実測グラフ（図2-B左対応・追加③ −15〜+30 dB 10段階の総括）：</strong>左から Whisper での「声優勢度 q ↔ 寄与度 相関 ρ」、4生成ASR平均での同相関 ρ、および「声・雑音保持差 J (pp)」。</figcaption>
+</figure>
+<figure class="rich-plot">
+<a href="media-20261125/8049f431bb55-additional-c-tracking.png"><img alt="図2-B右対応の実測グラフ：追加③ 同一区画の10段階SNR追従相関" decoding="async" loading="lazy" src="media-20261125/8049f431bb55-additional-c-tracking.png"/></a>
+<figcaption><strong>厳密実測グラフ（図2-B右対応・追加③ 同一区画の10段階追従）：</strong>−15〜+30 dB の10段階でSNRを振ったときの同一区画の寄与シェア追従と出力利得追従（4モデル平均）。</figcaption>
+</figure>
 </div>
 <div class="table-scroll">
 <div class="table-scroll"><table>
@@ -426,20 +454,6 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 </div>
 <p><strong>処理完了・数値品質・限界の区別：</strong>開発12・確認60・10段階混ぜ直し35組（旧5組50混合＋新30組300混合）・既存1,000件すべて完了しています（初期4段階の出力も別保存で保全）。IGは未達率4割以上の群を128点以上へ引き上げて計算し、全モデルで未達率4割未満を満たしています。追加②の開発データでは29のモデル・混合組が経路照合基準を外れ、共通開発発話2件での条件選定となった制約があります。詳細は <a href="advisor-results.html#exp2">実験1・実験2の詳細結果と試聴（実験2セクション）</a> を参照してください。</p>
 <div class="public-keep-media">
-<figure class="rich-plot">
-<a href="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"><img alt="追加③ 新規30組・10段階SNRにおける正IGほか各手法の声優勢度相関と保持差J" decoding="async" loading="lazy" src="media-20261125/48d7279fa7cf-additional-c-pos-ig-snr10.png"/></a>
-<figcaption><strong>実測グラフ（追加③ −15〜+30 dB・10段階の総括）：</strong>左から Whisper での「声優勢度 q ↔ 寄与度 相関 ρ」、4生成ASR平均での同相関 ρ、および「声・雑音保持差 J (pp)」。正IG（紫太線）と絶対IG（緑線）は全10段階で高い正の相関と保持差を維持。</figcaption>
-</figure>
-<div class="rich-plot-grid">
-<figure class="rich-plot">
-<a href="media-20261125/612538437625-additional-a-whisper.png"><img alt="追加① Whisperの手法別CERとMAE" decoding="async" loading="lazy" src="media-20261125/612538437625-additional-a-whisper.png"/></a>
-<figcaption><strong>実測グラフ（追加① Whisper）：</strong>上位60%保持における手法別のReazon CERと波形MAE。</figcaption>
-</figure>
-<figure class="rich-plot">
-<a href="media-20261125/8049f431bb55-additional-c-tracking.png"><img alt="追加③ 同一タイルの10段階SNR応答" decoding="async" loading="lazy" src="media-20261125/8049f431bb55-additional-c-tracking.png"/></a>
-<figcaption><strong>実測グラフ（追加③ 同一区画の10段階追従）：</strong>−15〜+30 dB の10段階でSNRを振ったときの同一区画の寄与シェア・出力利得追従。</figcaption>
-</figure>
-</div>
 <details>
 <summary>全4モデルの個別グラフ（追加①・追加②・追加③ 10段階SNR 計13枚）を展開して見る</summary>
 <div class="rich-plot-grid">
@@ -531,6 +545,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>左右の同じ行（同じ手法）のバーの長さを比較してください。たとえば Occlusion や Attention Rollout は、60%保持（左）では CER 75〜77% とほぼ文章が壊れていましたが、90%保持（右）にすると 37.81%〜45.29% まで大きく下がります。「重要でない下位3〜10%だけを控えめに削る」設定に揃えることで、初めて手法間の公平な本比較（実験6）や単語実験（実験4・5）が可能になりました。
 </div>
 </div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/4216fad3d22a-fig_exp3_retention_60_vs_adopted.png"><img alt="図3対応の卒論体裁・厳密グラフ：全10手法の保持率60% vs 採用設定97%/90%の統一軸比較" decoding="async" loading="lazy" src="media-20261125/4216fad3d22a-fig_exp3_retention_60_vs_adopted.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図3対応）：</strong>開発セット（共通有効 n=37、Grad-CAM n=35）における全10手法の60%保持→採用設定（97%/90%）によるReazon CER低下と4モデル別の内訳点・改善幅（ΔCER）を統一軸で比較。</figcaption>
+</figure>
+</div>
 <p><strong>処理完了・旧試行の保管・未実施手法の区別：</strong>40組中37組が全候補共通で有効（残り3組は混合音での認識無出力等による欠測、Grad-CAMは地図ゼロ質量2組を除き35組有効）。なお、同日15:19〜16:33に実行した旧試行（<code>20261128_v1-preflight-before-quality-fix</code> および <code>20261128_v1</code>、開発30/48組で停止）は、LIMEの検証用データ分離と公式認識スコア照合の修正前出力として削除せず別保存しています。また、手引きで候補に挙げていた <strong>DeepLIFT</strong> と <strong>LRP</strong> は対象モデルの Attention・LayerNorm における伝播規則が未検証のため未実施としました。詳細は <a href="advisor-xai-tuned.html">XAIの再構成設定選定と追加①〜③</a> を参照してください。</p>
 <div class="public-keep-media">
 <div class="rich-plot-grid">
@@ -608,11 +628,17 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>中央の黄色い帯（対象語の発話区間）と左右の灰色部分（それ以外の時間帯）を②と③で見比べてください。②ではわずか 6.92% の時間幅に 11.90% の重要度が集まっており、Whisperが確かに対象語の付近をより強く参照していることが分かります。しかし③を見ると、区間内（83.40%）と区間外（79.44%）で残る音の強さに約4ポイントしか差がありません。そのため出来上がった音をReazonに入れると他の単語までほぼ全て文字起こしされ（147件中132件で対象語を含みつつ全文が出力）、対象語1語に対するCERは平均 1,791.27%（余分な文字の挿入多数）となります。
 </div>
 </div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/3341467febdc-fig_exp4_whole_word_retention.png"><img alt="図4対応の卒論体裁・厳密グラフ：単語全体IGの発話区間集中散布図と区間内・外エネルギー残存率（n=134）" decoding="async" loading="lazy" src="media-20261125/3341467febdc-fig_exp4_whole_word_retention.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図4対応）：</strong>(a) 134単語区間の時間割合とIG重要度割合の散布図（IG品質通過 n=77 と未達 n=57 を区別、破線＝均等1.0×）、(b) 絶対IG 97%再構成後の対応のある区間内 vs 区間外エネルギー残存率（箱ひげ・個別対応線・平均±95%信頼区間、対応差 +3.95 pp）。</figcaption>
+</figure>
+</div>
 <p><strong>処理完了・数値品質・限界の区別：</strong>再構成は 148/148 単位すべて完了、IG品質合格は 87/148 件（最終積分点数：64点16件・128点23件・256点109件）、波形復元のNNLS収束基準未達が44件、CTC区間の対応付けができたのは 134/148 件（転記の連続一致不可13件・記号1件を除く）です。また、発話区間はクリーン音のCTC自動推定による暫定値であり、手動での境界確認と聴取判定は未完了です。詳細は <a href="whole-word-ig.html">単語全体を対象にしたIG・同じ10音声</a> を参照してください。</p>
 <div class="public-keep-media">
 <figure class="rich-plot">
-<a href="media-20261125/c6f8819121e6-concentration.png"><img alt="単語全体IGの発話区間集中度と残存率" decoding="async" loading="lazy" src="media-20261125/c6f8819121e6-concentration.png"/></a>
-<figcaption><strong>実測グラフ（実験4 単語全体IG）：</strong>134区間における発話区間集中度（点線1.0倍より上に分布）と、区間内・区間外の波形エネルギー残存率。</figcaption>
+<a href="media-20261125/c6f8819121e6-concentration.png"><img alt="単語全体IGの発話区間集中度（原レポート散布図）" decoding="async" loading="lazy" src="media-20261125/c6f8819121e6-concentration.png"/></a>
+<figcaption><strong>原レポート実測グラフ（実験4 単語全体IG・マスク前集中度）：</strong>134区間における発話時間割合とIG重要度割合の散布図（点線1.0倍より上に109/134件が分布）。</figcaption>
 </figure>
 </div>
 </div>
@@ -688,12 +714,18 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>左のパネルの上位3つ（緑：Occlusion・SHAP・LIME）と、それ以下の手法（青・紫・灰）の大きな段差に注目してください。平均わずか 7.17% の発話区間に、摂動系3手法は約22.7〜23.9%もの重要度を集中させています（4モデル共通1音声でも全モデルで摂動系が2.6〜4.7倍と上位）。つまり<strong>「従来IGで重要度が時間全体に広がっていたのは、モデルが位置を知らないからではなく、微分・経路積分やAttention集約よりも『実際にその時間帯を隠す摂動』の方が対象語の位置を強く捉えるため」</strong>と分かります。一方、右パネルの通り「全体の90%を残す設定」では区間外も8割以上残るため、単語切り出しには発話全体用の90%保持ではなく、より狭い時間選択や差分設計が別途必要です。
 </div>
 </div>
-<p><strong>処理終了・失敗641件・品質未達の正確な内訳：</strong>予定された地図計算 1,860件のうち完了は 1,214件、<strong>失敗は 641件</strong>、保持数合わせ対照の欠測が 5件（未処理残り 0件）でした。失敗641件の内訳は、Whisper の148単位中63単位で公式認識スコアとの照合差（<code>Target score mismatch</code>）が基準を超えたことによる除外が 63単位×10手法＝<strong>630件</strong>、Grad-CAM で重要度地図がゼロまたは非有限になったものが <strong>11件</strong> です（共通1音声の旧世代3モデル計360件は失敗0）。また有効83件のうち、数値品質未達の地図が IG で32件、LIME で69件、SHAP で1件含まれますが、全手法で品質合格した10件に絞っても Occlusion 5.64倍・SHAP 4.04倍・LIME 4.02倍と順位の傾向は変わりません。詳細は <a href="word-xai.html">単語の発話区間への重要度集中：XAI手法の比較</a> を参照してください。</p>
 <div class="public-keep-media">
 <figure class="rich-plot">
-<a href="media-20261125/a1f4cb2d8e45-concentration.png"><img alt="10種類のXAI手法による単語発話区間への集中度比較" decoding="async" loading="lazy" src="media-20261125/a1f4cb2d8e45-concentration.png"/></a>
-<figcaption><strong>実測グラフ（実験5 10手法の集中度分布）：</strong>点線（1×＝時間に一様）に対し、Occlusion・Permutation SHAP・LIMEの3手法が大きく上方（3〜8倍）に分布している（青緑＝品質合格、橙＝品質フラグあり）。</figcaption>
+<a href="media-20261125/a1f4cb2d8e45-concentration.png"><img alt="図5左対応の実測グラフ：10種類のXAI手法による単語発話区間への集中度分布" decoding="async" loading="lazy" src="media-20261125/a1f4cb2d8e45-concentration.png"/></a>
+<figcaption><strong>厳密実測グラフ（図5左対応・10手法の集中度分布）：</strong>点線（1×＝時間に一様）に対し、Occlusion・Permutation SHAP・LIMEの3手法が大きく上方（3〜8倍）に分布（青緑＝品質合格、橙＝品質フラグあり）。</figcaption>
 </figure>
+<figure class="rich-plot">
+<a href="media-20261125/9709a82da348-fig_exp5_word_xai_retention.png"><img alt="図5右対応の卒論体裁・厳密グラフ：単語10手法XAIの区間内・外エネルギー残存率と対応差（95%信頼区間付き）" decoding="async" loading="lazy" src="media-20261125/9709a82da348-fig_exp5_word_xai_retention.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図5右対応）：</strong>採用保持率（IG 97%・他8手法 90%）で再構成した10手法の(a) 発話区間内 vs 区間外エネルギー残存率と、(b) 対応のある内外差（区間内 − 区間外 [pp]、95%ブートストラップ信頼区間、n=83 / Grad-CAM n=73）。</figcaption>
+</figure>
+</div>
+<p><strong>処理終了・失敗641件・品質未達の正確な内訳：</strong>予定された地図計算 1,860件のうち完了は 1,214件、<strong>失敗は 641件</strong>、保持数合わせ対照の欠測が 5件（未処理残り 0件）でした。失敗641件の内訳は、Whisper の148単位中63単位で公式認識スコアとの照合差（<code>Target score mismatch</code>）が基準を超えたことによる除外が 63単位×10手法＝<strong>630件</strong>、Grad-CAM で重要度地図がゼロまたは非有限になったものが <strong>11件</strong> です（共通1音声の旧世代3モデル計360件は失敗0）。また有効83件のうち、数値品質未達の地図が IG で32件、LIME で69件、SHAP で1件含まれますが、全手法で品質合格した10件に絞っても Occlusion 5.64倍・SHAP 4.04倍・LIME 4.02倍と順位の傾向は変わりません。詳細は <a href="word-xai.html">単語の発話区間への重要度集中：XAI手法の比較</a> を参照してください。</p>
+<div class="public-keep-media">
 <div class="rich-plot-grid">
 <figure class="rich-plot">
 <a href="media-20261125/97e4a2ad2bdf-occlusion.png"><img alt="反復語コーヒーのOcclusion重要度推移" decoding="async" loading="lazy" src="media-20261125/97e4a2ad2bdf-occlusion.png"/></a>
@@ -760,6 +792,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <strong>🔍 どこに注目し、何を比較するか：</strong>実験2（60%保持）では非IG手法が混合音より +34〜+43 pp も悪化していましたが、実験3で決めた 90%/97% 保持に揃えると悪化幅が劇的に縮小し、特に強雑音（−5 dB）の選定条件（右パネル）では元の混合音よりCERが改善（緑バー）する手法が現れています。
 </div>
 </div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/e497243e31e0-fig_exp6a_main_comparisons_ci.png"><img alt="図6-A対応の卒論体裁・厳密グラフ：実験6主解析 99.5% Bonferroni信頼区間によるReazon ΔCER検証" decoding="async" loading="lazy" src="media-20261125/e497243e31e0-fig_exp6a_main_comparisons_ci.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図6-A対応）：</strong>(a) 追加① 絶対IG 97% との4モデル等重み Reazon ΔCER差（99.5% Bonferroni信頼区間, n=48 / Grad-CAM n=44）、(b) 追加② 開発選定条件での混合音比 ΔCER（99.5%信頼区間）。</figcaption>
+</figure>
+</div>
 <div class="fig-box">
 <div class="fig-top">
 <span class="fig-title">図6-B（追加③ 新規30組・−15〜+30 dB 10段階）：SNR別の「声優勢度 q ↔ 正IG(97%)」相関と、10手法の同一区画追従</span>
@@ -798,6 +836,12 @@ AIが画像のどこを手がかりに文字を出したか調べる道具です
 <div class="fig-guide">
 <strong>🔍 どこに注目し、何を比較するか：</strong>左パネルでは −15 dB（0.406）から +30 dB（0.607）までの 5 dB 刻み 10段階で、人の声のピクセル位置に対する正IG（97%保持）の順位相関の推移が確認できます。右パネルで10手法の同一区画追従を比べると、手法ごとの追従特性の違いが明確に分かれます。
 </div>
+</div>
+<div class="public-keep-media">
+<figure class="rich-plot">
+<a href="media-20261125/1245f38bbede-fig_exp6b_snr10_tracking_ci.png"><img alt="図6-B対応の卒論体裁・厳密グラフ：実験6 追加③ 10段階SNRの声優勢度相関と4モデル平均 同一区画追従相関" decoding="async" loading="lazy" src="media-20261125/1245f38bbede-fig_exp6b_snr10_tracking_ci.png"/></a>
+<figcaption><strong>卒論掲載体裁・厳密グラフ（図6-B対応）：</strong>(a) 新30組・10段階SNR（−15〜+30 dB）におけるWhisperの主要5手法の声優勢度 q ↔ 重要度相関 ρ、(b) 4モデル平均の全10手法 同一区画10段階追従相関（重要度割合追従・再構成利得追従＋各4モデル個別点）。</figcaption>
+</figure>
 </div>
 <div class="table-scroll">
 <div class="table-scroll"><table>
