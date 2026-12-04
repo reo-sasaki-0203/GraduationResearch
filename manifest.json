@@ -2,7 +2,7 @@
   "format": "research-text-publication-v1",
   "html_pages": 55,
   "file_count": 173,
-  "bytes": 11355204,
+  "bytes": 11377073,
   "max_file_bytes": 670487,
   "removed_media_and_controls": 173,
   "inputs": {
@@ -62,10 +62,10 @@
     "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-a-csj_transformer.png": "e5a54590bce4f44bddc282c96df001ded85d8d3dbb22a3c13c2ee677b8eca372",
     "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-a-csj_conformer.png": "cf44ef6f6ae5481d7497ae458716cd1d804a7a219bbb7f96f6c18381c608a52e",
     "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-a-laborotv.png": "506bea3225d303408686dca1a29b5a9198c625c551ccce18dbe35fbd2430d75b",
-    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-whisper.png": "0c1e73788959d8f4b1eb047123045c1ee1c41a91c0b074bf4ea2c5049f2bf5be",
-    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-csj_transformer.png": "a4084abe0127af1f38d302b1c8015a418360b8691513f9c3df961bc217de4c33",
-    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-csj_conformer.png": "fc7a55c5055c2729a2f9e22fda1af4d5a861c781d0476172742afe81dbb3ad6e",
-    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-laborotv.png": "2e0ad0e62171e5f829e18d670b20aa33229eedcb07de6ca037d0eb89633e73f7",
+    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-whisper.png": "bd135f9a4422310bd1ce47bb5890b9cff215ba1170491ab2685d1d597a7c7dbd",
+    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-csj_transformer.png": "aec9ff92789a21e4eee9ab0b7ec69017e15fbf7e4c0752c49214b1b45a9a72ac",
+    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-csj_conformer.png": "8fb6fb103140cf8ea70e221bb83312c55cef454111c3b1fe514fead39d249bd0",
+    "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-b-laborotv.png": "9704d51adbcf325b6ab6879f1b42e7f91fbe3ea641a4d7015fcac2d756ec6cf1",
     "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-c-cer.png": "2ff9fb920445f4bb0b28e9cfe559723287893683171a6b0f00f5ffa061b1e6ab",
     "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-c-whisper.png": "1c2436f9c22c9c7b50b2421a5e5ca5c2a978403c6ba16ceb31e4d9dbbf7ffa48",
     "ASR/whisper_ig_reconstruction/results/analyses/advisor_extensions/20261125_v1/report-media/additional-c-csj_transformer.png": "31d4f18b4fc5b44cd330d820111ed1449560cfbca4b8b1f015ee149b523e62fc",
@@ -79,7 +79,7 @@
     "ASR/whisper_ig_reconstruction/notes/research_hub/word-xai.html": "3dac647a70a5c9eca750254aa2110b03d7fb478d960e1e4be34b01f0a1d30169",
     "ASR/whisper_ig_reconstruction/notes/research_hub/whole-word-ig.html": "97b323e47a7d5bbf5c577549a532dfaca890ec3f0284d5f51c3d98184542eff5",
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html": "c9cdafa0899244b9133a9596a77bfe2dadc1390768df8048f3727f61dfa89675",
-    "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html": "c967a6bb95a24bfff49ab11bd9cd38c58c732a783623e824861437c1ebc1692b",
+    "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html": "478a78d3e95fc7e6e1202b49f404a6a004a56a1315fbc91930efba59cd55478c",
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html": "a53d6c0bd3d92a2b2003289b0dff3f5edc13695a44e38d7ad243f078f97c57b8",
     "ASR/whisper_ig_reconstruction/notes/research_hub/controlled-snr.html": "a75bfd22f2d67fe3fa3df691c3bc9034dd8c237544368f54e31f528618dd03ae",
     "ASR/whisper_ig_reconstruction/results/analyses/source_dominance/main1000_20261125_v1/index.html": "fa67647fdf58c3c37969e124a3ac6d975b942ba918d515385f76e06658adb541",
@@ -244,8 +244,8 @@
       "sha256": "e9c157416e079361e9c46222dbf78a3476e443bcb2010e13d5946ae973273b0b"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html": {
-      "bytes": 89324,
-      "sha256": "f717bd8bf636c0734ab8d7c4f86d5ad641e43e0595eac7a7e3d4aa96c00bf1f3"
+      "bytes": 89682,
+      "sha256": "d54a9439c7d880467654dd9022c97bf739d0f3e202b5234670271d5cd0c0248f"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html": {
       "bytes": 238885,
@@ -296,12 +296,12 @@
       "sha256": "c2ba34a5316fb0b5ede1a32180f9103cba0b2eb401819496231d7937a1009c9e"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/1d11a66ece16-additional-b-csj_conformer.png": {
-      "bytes": 68838,
-      "sha256": "fc7a55c5055c2729a2f9e22fda1af4d5a861c781d0476172742afe81dbb3ad6e"
+      "bytes": 71880,
+      "sha256": "8fb6fb103140cf8ea70e221bb83312c55cef454111c3b1fe514fead39d249bd0"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/2353d83e0b7e-additional-b-csj_transformer.png": {
-      "bytes": 65605,
-      "sha256": "a4084abe0127af1f38d302b1c8015a418360b8691513f9c3df961bc217de4c33"
+      "bytes": 71721,
+      "sha256": "aec9ff92789a21e4eee9ab0b7ec69017e15fbf7e4c0752c49214b1b45a9a72ac"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/282f29f9aad9-additional-c-csj_conformer.png": {
       "bytes": 94723,
@@ -436,8 +436,8 @@
       "sha256": "5922ec8e5d2135f4bccb2c6da20b95fe60884e7a7ec18f7ec5fe0c997587e12b"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/c744526c500a-additional-b-whisper.png": {
-      "bytes": 78772,
-      "sha256": "0c1e73788959d8f4b1eb047123045c1ee1c41a91c0b074bf4ea2c5049f2bf5be"
+      "bytes": 82346,
+      "sha256": "bd135f9a4422310bd1ce47bb5890b9cff215ba1170491ab2685d1d597a7c7dbd"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/cee686c7e3ce-dominance-observe.png": {
       "bytes": 44950,
@@ -448,8 +448,8 @@
       "sha256": "ca1d5e52879c6d1ca275219e2ab8aea28d82463169c4c3fabe56c3ddf1058364"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/d290815bf7a3-additional-b-laborotv.png": {
-      "bytes": 62905,
-      "sha256": "2e0ad0e62171e5f829e18d670b20aa33229eedcb07de6ca037d0eb89633e73f7"
+      "bytes": 71332,
+      "sha256": "9704d51adbcf325b6ab6879f1b42e7f91fbe3ea641a4d7015fcac2d756ec6cf1"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/d5594b410524-ig_abs.png": {
       "bytes": 52149,
@@ -700,8 +700,8 @@
       "sha256": "37cc5a3d696cc086e701892afdd320642639a66c8d3131e7fa9f3373a292a6d7"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.md": {
-      "bytes": 81349,
-      "sha256": "ba024143a12e3d30ef660244dbfdcc076f4b230e335ee2ec3d49be8db7cd5471"
+      "bytes": 81701,
+      "sha256": "bf67d6cefd429e1b5328a3af8b7defec1c271da2680f2a7a71f8aed293bbd112"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.md": {
       "bytes": 223860,
