@@ -1,0 +1,105 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12月12日院ゼミ v4｜8分発表のレビュー | 研究資料</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'none'; media-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><link rel="stylesheet" href="../../../../assets/guide.css"><link rel="stylesheet" href="../../../../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../assets/public.css"><script defer src="../../../../assets/vendor/katex/katex.min.js"></script><script defer src="../../../../assets/math.js"></script><script defer src="../../../../assets/navigation.js"></script></head><body><header class="public-header"><a href="../../../../index.html">研究資料</a><small>テキスト版</small></header><div class="public-layout"><aside class="public-side"><details class="mobile-nav" open><summary>目次・ページを選ぶ</summary><nav><details open><summary>結果を見る</summary><a href="thesis-story-and-slides.html">卒業研究の全体構成・発表案</a><a href="summary-20261125.html">11/25以降の実験まとめ</a><a href="results.html">実験結果一覧</a><a href="clean-word-ig.html">クリーン単語IG：10発話</a><a href="cross-asr.html">別ASR：1000発話・5条件</a><a href="token-word-ig.html">トークン毎のIG計算の結果：10音声</a><a href="utterances.html">音声・メル比較（サーバ版）</a><a href="positive-fractions-pilot.html">正IG90・85・80：10音声</a><a href="positive-ig95.html">正のIG95・1000件比較</a><a href="main1000-results.html">1000件・IG＋DeepFilterNet3</a></details><details open><summary>研究を進める</summary><a href="token-extraction-hypothesis.html">トークンIG抽出の仮説と先行研究</a><a href="plan.html">研究計画</a><a href="advice.html">助言集</a><a href="advice-response.html">助言への対応</a></details><details open><summary>学ぶ</summary><a href="../../guide/index.html">手引き・全18章</a><a href="denoising-history.html">ノイズ除去の歴史</a><a href="score.html">Fとセル寄与</a></details><details open><summary>過去の研究</summary><a href="../../../asr_prosody_probe/index.html">初期の解析基盤</a><a href="../../../whisper_pause_attention/index.html">pause・attention</a><a href="../../../whisper_pause_attention/reports/internal_pause_experiment_report.html">pause実験レポート</a><a href="../../../../SR/index.html">旧音声認識実験</a></details><details><summary>手引きの章一覧</summary><a href="../../guide/index.html">音から、モデルの判断と研究結果まで</a><a href="../../guide/audio.html">波形からメル特徴へ：音声の基礎</a><a href="../../guide/transformer.html">Transformer：Q・K・Vから内部計算を読む</a><a href="../../guide/whisper.html">Whisper：音から文字までの道筋</a><a href="../../guide/pipeline.html">今回の処理：SNRからIG95マスクまで</a><a href="../../guide/xai/index.html">XAI：問いから手法を選ぶ</a><a href="../../guide/xai/ig.html">Integrated Gradients（IG）を理解する</a><a href="../../guide/reconstruction.html">メルの表から音声へ：近似逆変換と位相</a><a href="../../guide/evaluation.html">3つの評価：音の近さ、文字の誤り、固定文のスコア</a><a href="../../guide/xai/shap.html">SHAP：特徴の組合せを公平に比較する</a><a href="../../guide/xai/lime.html">LIME：入力の近くで簡単な説明モデルを作る</a><a href="../../guide/xai/grad-cam.html">Grad-CAM：内部の特徴から粗い場所の地図を作る</a><a href="../../guide/xai/occlusion.html">Occlusion：領域を置き換えて差を見る</a><a href="../../guide/xai/saliency.html">Saliency：入力への小さな変化に対する感度</a><a href="../../guide/xai/other.html">その他のXAIとattentionの読み方</a><a href="../../guide/analysis.html">XAI以外から研究を確かめる</a><a href="../../guide/glossary.html">用語集：式を読むための基礎</a><a href="../../guide/sources.html">出典・実装との対応</a></details></nav></details></aside><main class="public-main" id="main"><h1 id="1212-v48">12月12日院ゼミ v4｜8分発表のレビュー</h1>
+<p><strong>13・15・18ページを発表の中心に置きたい。</strong> 13ページは「声が強い場所と、認識に寄与する場所はどこまで一致するか」、15ページは「その場所を残すと文字起こしは改善するか」、18ページは「一語の認識に寄与する場所から、その語の音だけを取り出せるか」に答える。この順番なら、各実験が次の問いを生む理由が伝わる。</p>
+<p>優先したいのは、<strong>12〜13ページの「ピクセル」の意味、10・15ページの「60%」の違い、16ページで言い切れる結論の範囲</strong>の3点。いずれも結果の読み方が変わる。導入と数式を短くし、この3点に時間を回したい。</p>
+<h2 id="3">発表前に押さえたい3点</h2>
+<h3 id="12131">12〜13ページ｜相関を取った単位は、メル画像の1ピクセルより大きい</h3>
+<p>13ページの折れ線は、Whisper large-v3で<strong>新規30組の声・雑音を10段階のSNRで混ぜ直した実験</strong>に対応する。実装では、メル8帯域×10フレームを1区画にまとめる。区画ごとに、声・雑音それぞれの線形パワーの和から声の割合を求め、同じ区画内の<strong>絶対IGの和</strong>との順位相関を取った。12ページの「ピクセル毎に」、符号付きのIGの表記、ホワイトノイズだけの図では、集計単位・符号・雑音条件を取り違えやすい。</p>
+<p>発表では「<strong>声のパワーの割合が大きい区画ほど、認識への寄与の絶対値も大きい傾向がありました</strong>」でよい。−15 dBで0.346、0 dBで0.536というグラフの値は記録と合う。13ページ下の「他手法でも傾向は同じ」は狭めたい。たとえば同じWhisperの+30 dBでは、絶対IGの相関は+0.613、遮蔽法は−0.163だった。音の強さだけを使った対照も+0.864なので、ランダムとの差だけからIG固有の効果までは言えない。<a href="summary-20261125.html">SNR別の保存集計・実験2 図2-B</a> · <a href="source-dominance.html">声の優勢度の定義</a></p>
+<h3 id="10141560">10・14〜15ページ｜「60%」の分母が途中で変わる</h3>
+<p>10ページの式は<strong>絶対寄与の総和の60%</strong>に達するまで選ぶ。図例なら6セル中3セルで26/36に達する。15ページの実験で残したのは、<strong>共通の短時間フーリエ変換（STFT）の有効セル数の上位60%</strong>。実装は4つの認識モデルそれぞれでSTFT振幅に対するIGを求め、絶対値で順位を付けた。10ページに「今回の実験では」とあるため、同じマスクの作り方が続くように読める。</p>
+<p>8分版では10ページの数例を飛ばし、14ページの図で「4モデルを同じ条件で比べるため、寄与の絶対値が大きい時間・周波数セルを、個数で60%残しました」と言えば、15ページの棒グラフにそのままつながる。<a href="advisor-followups.html">4モデル比較の実験記録</a> · <a href="seminar-20261212-v4-appendix.html">補足29ページの条件</a></p>
+<h3 id="1516">15〜16ページ｜読み取りやすくなった音と、雑音を除去できた音を区別する</h3>
+<p>15ページ左の棒は<strong>白色雑音</strong>で、色はマスクを作った4モデル、文字誤り率（CER）を測ったのは共通の別モデル <strong>Reazon</strong>。−5 dBの85発話では、混合音に比べCERが4.89〜8.30ポイント低下した。同じ−5 dBでも、交通雑音の差は−0.70〜+0.51ポイント。右側は1発話の例で、左側は集計である。縦軸は「CER改善量＝混合音−再構成音（ポイント）」、補足29ページは逆符号と説明すると、図と表を行き来しやすい。</p>
+<p>16ページの「（1）、（2）どちらも支持」は、認識誤りの減少を、雑音そのものが減った証拠としても読める。発表での結論案は「<strong>寄与の大きい場所には声が多く、強い白色雑音では再構成後の文字誤りも減りました。改善は雑音の種類に依存し、声だけを取り出せたとは言えません</strong>」。雑音抑圧そのものを問われたら、声と雑音それぞれの保持率や、波形の改善量を示すSI-SDRを参照する。<a href="advisor-results.html#cross-asr">雑音・生成モデル・評価器別の結果</a> · <a href="source-dominance.html">声と雑音の成分保持率</a></p>
+<h2 id="8">スライドを編集せずに進める8分案</h2>
+<p>本編1〜19ページから11枚を表示する案。<strong>説明と試聴は7分25秒、残り35秒を操作や間の余裕</strong>にした。時刻はリハーサル前の目安。20ページは参考文献、21〜34ページは質問が出たときに開く。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>経過</th>
+<th>表示ページ</th>
+<th>ここで伝えること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00〜0:40</td>
+<td>1 → 5</td>
+<td>「文字起こしの手掛かりになった音を残せば、雑音を抑えたり、一語だけを取り出したりできるでしょうか」。5ページの右図を目標の例として示す。</td>
+</tr>
+<tr>
+<td>0:40〜1:25</td>
+<td>7</td>
+<td>入力のメル画像は横が時間、縦が周波数帯。まず、①声の場所に寄与が集まるか、②そこを残すと認識が改善するかを調べる。</td>
+</tr>
+<tr>
+<td>1:25〜2:00</td>
+<td>8</td>
+<td>IG（Integrated Gradients）は、入力を基準から実際の音へ変えたときの固定文のスコア差を各成分に割り当てる方法。式の記号は読み上げない。</td>
+</tr>
+<tr>
+<td>2:00〜3:15</td>
+<td>12 → 13</td>
+<td>声の割合と絶対IGを同じ区画で比較。グラフでは−15 dBと0 dBの2点を指す。</td>
+</tr>
+<tr>
+<td>3:15〜4:55</td>
+<td>14 → 15</td>
+<td>セル数で上位60%を残し、別モデルで再認識した。「CERは低いほどよい」と定義し、白色−5 dBの改善と交通での違いを伝える。</td>
+</tr>
+<tr>
+<td>4:55〜6:30</td>
+<td>17 → 18</td>
+<td>ここからは雑音なしの音声。「刺し傷」の対象区間を指し、元音と再構成音を各1回再生。対象区間の外にも音が残ることと、29語の集計を結び付ける。</td>
+</tr>
+<tr>
+<td>6:30〜7:25</td>
+<td>19</td>
+<td>まず両実験の結論を一文で振り返る。次は対象語とそれ以外の寄与の差を使い、区間外の音が減るかを確かめる、と一つに絞って締める。</td>
+</tr>
+<tr>
+<td>7:25〜8:00</td>
+<td>予備</td>
+<td>ページ移動、試聴の開始・停止、図を見てもらう間に使う。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>試聴は18ページの1組で約9.2秒。</strong> 17・18ページには同じ元音と同じ再構成音が入っている。15ページの比較を優先する場合は、そちらの2本（計23.5秒）に切り替え、18ページは黄色の区間とその外側の波形を指して説明する。追加でかかる音声時間は約14秒。</p>
+<h2 id="_1">削る候補と、聞き手に残す説明</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>候補</th>
+<th>省ける理由と代替案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2〜4ページのモデル紹介</td>
+<td>一番削りやすい。2・3ページで入出力を説明し、4ページで同じ流れを詳しく見せてから、5ページでようやく研究の問いが出る。研究目的を先に話し、7ページで「音を時間×周波数の表にして文字を予測する」と補う。ASRに初めて触れる聴衆なら、3ページの流れ図だけ残す。</td>
+</tr>
+<tr>
+<td>6ページと16ページの仮説の再掲</td>
+<td>6・7ページは同じ仮説を図と言葉で説明する。14ページでも再構成の流れを示すので、7ページの二つの問いを残せば足りる。16ページの結論は15ページ末に置き、「では、一語を出すのに使った音なら取り出せるか」と17ページにつなぐ。</td>
+</tr>
+<tr>
+<td>9〜11ページの計算例</td>
+<td>IG・領域選択・CERが3枚続き、最初の結果は13ページまで出てこない。8ページでスコアの意味、14ページで選択法、15ページでCERの読み方を各一文で補う。9ページの等高線はIGの積分経路について質問されたときに使える。</td>
+</tr>
+<tr>
+<td>17・18ページの重複</td>
+<td>17ページは「どの語について計算したか」、18ページは「対象区間の外にどれだけ残ったか」に役割を絞る。さらに短くするなら17ページを口頭の導入にし、18ページの実例と「対象語だけの再認識は0/29」を残す。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_2">数式・表記・補足参照で確認した箇所</h2>
+<ul>
+<li><strong>8・9・26ページのスコアと基準。</strong> 8ページで定義したFは、前のトークン列を固定した本文トークンの平均対数確率。9ページの等式の左辺はその<strong>差</strong>を表すので、ΔFと書くと正確になる。9・26ページの原点からの式はゼロ基準の例として成立する。メル入力での実験式なら、経路は <span data-tex="Z(\alpha)=X_0+\alpha(X-X_0)"></span>、積分の前に掛ける量は <span data-tex="X_{ij}-X_{0,ij}"></span>。有効部の基準は無音波形を特徴に変換した値で、パディング部は固定した。15ページの共通STFT実験では振幅ゼロを基準にした。固定文も、13ページはクリーン音の認識文、15ページは各モデルの混合音の認識文と、実験ごとに明示できる。<a href="score.html">固定文と基準入力</a> · <a href="advisor-results.html#exp2-3">実験2の条件</a> · <a href="advisor-followups.html">共通STFTの条件</a></li>
+<li><strong>11ページのCERの計算例。</strong> 通常の「正解文 → 認識文」で数えると、「で」「が」が抜けるので削除2、末尾の「よ」が増えるので挿入1、「今日」→「強雨」が置換2。スライドのDとIは逆。合計は5文字なので <strong>CER＝5/11</strong> は正しい。この例を省いても「正解文に対する文字の編集誤りの割合、低いほどよい」で15ページは読める。<a href="../../guide/evaluation.html">評価指標の手引き</a></li>
+<li><strong>12ページの声・雑音の足し算。</strong> 足し合わせるのは波形。式のS・Nは分けて測った成分の線形パワーで、S/(S+N)は声の優勢度を定義する指標。混合波形のパワーには位相による交差項がある。「混合音の大きさ＝S+N」と置くと、図の足し算と式の足し算が混ざる。<a href="source-dominance.html">成分パワーと混合音の測り方</a></li>
+<li><strong>17・18・32ページの単語IGと95%。</strong> 17ページの例は3トークンのIGの<strong>平均</strong>、対応するクリーン29語の実装と32ページは符号付きIGの<strong>合計</strong>。例の1セルなら合計は+0.6、平均は+0.2。語内で一律に3で割っても正の寄与の順位や累積95%マスクは同じだが、寄与値の説明は合計にそろえる。18ページの「上位95%」も「正の寄与総量の95%を残した音」と言うと明確。32ページからは「対象語だけの再認識は0/29。数値品質が基準を満たした9語でも、正の寄与の中央90%が平均で発話長の86.3%に広がった」を本編で使いたい。黄色の区間はCTCによる暫定推定である。<a href="clean-word-ig.html">クリーン10発話・29語の設定と集計</a></li>
+<li><strong>3・4・20ページのWhisperの版と引用年。</strong> 3ページの68万時間は原論文のモデルの学習規模、128メル帯域は使用したlarge-v3の仕様。large-v3の学習データは弱ラベル100万時間＋疑似ラベル400万時間。8分なら学習時間は省き、「今回はWhisper large-v3」とだけ言えば足りる。3・4ページ脚注の「ICML, 2022」は20ページの「ICML, 2023」に合わせる。<a href="https://proceedings.mlr.press/v202/radford23a.html">Whisper原論文の会議記録</a> · <a href="https://huggingface.co/openai/whisper-large-v3">large-v3の公式モデルカード</a></li>
+<li><strong>23〜25ページの音声変換。</strong> 23ページで示した絶対値二乗はSTFT係数の<strong>パワー</strong>。24ページの式は周波数ビンをメルフィルタで重み付き加算する1段の操作で、「グループ化した後、さらにグループ化」は2段の集約に読める。対数の式は概略として使え、実装では常用対数、下限処理、スケーリングを行う。25ページでゼロを詰める対象は<strong>波形</strong>なので、変換後のメル画像の右側が数値0とは限らない。<a href="../../guide/audio.html">音声表現の手引き</a></li>
+<li><strong>13・15ページのAppendix番号。</strong> 13ページ下の「p25,26」で開くのは入力整形とIGの式。手法間の相関比較は<strong>28ページ</strong>にある。15ページ下の「p27,28,29」のうち、白色・交通の比較は<strong>29ページ</strong>、他手法・保持率の追試は<strong>31ページ</strong>。単語の質問なら32ページ、次の実験の対照条件なら34ページへ進むとよい。<a href="seminar-20261212-v4-appendix.html">現行版の補足目次</a></li>
+</ul>
+<p>確認日 2026年12月7日。本編・参考文献・Appendixの全34ページについて最新原稿から描画した表示を確認し、指摘に使った数値・集計単位・式を保存済み結果と実装に照合した。配分は発表案で、発表者の読み上げ時間は未計測。</p><footer class="public-footer"><a href="../../../../index.html">研究資料の入口</a> · 画像・音声を省いた公開用テキスト版</footer></main></div></body></html>
