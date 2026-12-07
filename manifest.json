@@ -2,7 +2,7 @@
   "format": "research-text-publication-v1",
   "html_pages": 56,
   "file_count": 175,
-  "bytes": 11463185,
+  "bytes": 11464766,
   "max_file_bytes": 670487,
   "removed_media_and_controls": 176,
   "inputs": {
@@ -24,7 +24,7 @@
     "ASR/whisper_ig_reconstruction/guide/analysis.html": "82f4c7a2cee07170e079e370f5ffb9795ecf548b065f8d093f2f851319d813ac",
     "ASR/whisper_ig_reconstruction/guide/glossary.html": "98caad4ed1110f2d07550f217774bc95ff051620c36e80039919da6e0332bc5b",
     "ASR/whisper_ig_reconstruction/guide/sources.html": "5b7385849c2afe7a724fe95d40fed03f561009ae019338575c8d9995a9116a6f",
-    "ASR/whisper_ig_reconstruction/notes/research_hub/seminar-20261212-v4-appendix.html": "8a28a091c714a62ddeba95a6772d8d588779b6cc6e295225978d7a14122bb1cb",
+    "ASR/whisper_ig_reconstruction/notes/research_hub/seminar-20261212-v4-appendix.html": "abf01287a76285c71c79bf0827428b5c41f29c990997dd1a362e58021a39a9a3",
     "ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html": "6b94dabd3dcc3a7d900b29cd943b233ceca898df8449666348a001a089e804dc",
     "ASR/whisper_ig_reconstruction/notes/research_hub/assets/thesis_plots/fig_p1_main1000_inversion.png": "7e46077f999755104e546b8cf5a3b361ff569ec8ae2ac36dd0941cda2bb8e4db",
     "ASR/whisper_ig_reconstruction/results/comparisons/deepfilternet3/main1000_20261010_dfn3_v1/figures/overall_audio_asr_metrics.png": "f9c977fe4bf7de0ab6e2b774ddf9e5c00eefb8a228b49d0dfe68c629260d13bb",
@@ -501,8 +501,8 @@
       "sha256": "11e0e93e001a18b9285fd8fc331e79994a700c55ade0f3b63ed95a363db9707b"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/seminar-20261212-v4-appendix.html": {
-      "bytes": 17047,
-      "sha256": "91e2906c61ebe2145f217844c787951fdd7b253d03e5f168e4a998a0d2f88e29"
+      "bytes": 18092,
+      "sha256": "1de6488e020f766497f70b85218c73090fb1dd4dda0e174145b0304d43f52348"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/source-dominance.html": {
       "bytes": 13569,
@@ -757,8 +757,8 @@
       "sha256": "fc865e081ad347b4af3230d94c89be0930da9360747f0240036954c246d27a96"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/seminar-20261212-v4-appendix.md": {
-      "bytes": 5043,
-      "sha256": "69a6100d91b4fac68eb4a1db8df95830349398bb83e00cb793fdebb227b2cab2"
+      "bytes": 5579,
+      "sha256": "0626dd80a57b7913458781ac1a5f5cfb52ad82552d5335936385edf09974305f"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/source-dominance.md": {
       "bytes": 6352,
