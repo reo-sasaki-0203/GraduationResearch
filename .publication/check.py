@@ -6,6 +6,7 @@ from urllib.parse import unquote,urlsplit
 from bs4 import BeautifulSoup
 
 RICH_PAGES={'ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html','ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html'}
+ORACLE_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/ig-mask-oracle'
 RICH_MEDIA_PREFIX='ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/'
 
 def check(root):
@@ -24,6 +25,9 @@ def check(root):
   text=p.read_text()
   for pattern in [r'data:(?:image|audio|video)/',r'/home/(?:data|lab)/',r'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----',r'\bgh[pousr]_[A-Za-z0-9]{25,}',r'github_pat_[A-Za-z0-9_]{25,}',r'\bhf_[A-Za-z0-9]{25,}']:
    if re.search(pattern,text):errors.append('Excluded information in '+name+' ('+pattern+')')
+  if name in {ORACLE_EXPORT+'.html','text-sources/'+ORACLE_EXPORT+'.md'}:
+   if re.search(r'oracle-local:|oracle-dot|oracle-trial|sample_\d+|\.(?:wav|npy|csv)\b|report_media',text):
+    errors.append('Local oracle content in '+name)
   if p.suffix!='.html':continue
   s=soup(p)
   media_sel='audio,video,iframe,object,embed,canvas,svg' if name in RICH_PAGES else 'audio,video,img,iframe,object,embed,canvas,svg'

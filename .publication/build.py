@@ -10,10 +10,14 @@ from bs4 import BeautifulSoup, NavigableString
 IG=Path('ASR/whisper_ig_reconstruction')
 HUB=IG/'notes/research_hub'
 GUIDE=IG/'guide'
-HUB_PAGES=['seminar-20261212-v4-review','seminar-20261212-v4-appendix','thesis-story-and-slides','summary-20261125','word-xai','whole-word-ig','advisor-xai-tuned','advisor-results','advisor-followups','controlled-snr','source-dominance','clean-word-ig','cross-asr','token-word-ig','token-extraction-hypothesis','old100-cleanup','positive-fractions-pilot','utterances','results','positive-ig95','main1000-results','status','plan','advice-response','score','denoising-history','advice','advice/20261014','advice/undated','advice/questions']
+ORACLE_SLUG='ig-mask-oracle'
+ORACLE_MD=HUB/(ORACLE_SLUG+'.md')
+ORACLE_CSS=Path('assets')/(ORACLE_SLUG+'.css')
+HUB_PAGES=[ORACLE_SLUG,'seminar-20261212-v4-review','seminar-20261212-v4-appendix','thesis-story-and-slides','summary-20261125','word-xai','whole-word-ig','advisor-xai-tuned','advisor-results','advisor-followups','controlled-snr','source-dominance','clean-word-ig','cross-asr','token-word-ig','token-extraction-hypothesis','old100-cleanup','positive-fractions-pilot','utterances','results','positive-ig95','main1000-results','status','plan','advice-response','score','denoising-history','advice','advice/20261014','advice/undated','advice/questions']
 RICH_PAGES={HUB/'summary-20261125.html',HUB/'thesis-story-and-slides.html'}
 RICH_MEDIA_DIR=HUB/'media-20261125'
 RESULT_EXPORTS={'source-dominance':IG/'results/analyses/source_dominance/main1000_20261125_v1/index.html','clean-word-ig':IG/'results/comparisons/clean_word_ig/clean10_20261117_v1/index.html','cross-asr':IG/'results/comparisons/cross_asr/main1000_20261117_reazon_v1/index.html','token-word-ig':IG/'results/comparisons/positive_ig_fractions/main1000_20261110_pos908580_pilot10_v1/token_ig/index.html','positive-fractions-pilot':IG/'results/comparisons/positive_ig_fractions/main1000_20261110_pos908580_pilot10_v1/index.html','utterances':IG/'results/views/by_utterance/index.html','results':IG/'results/experiments/index.html','positive-ig95':IG/'results/comparisons/positive_ig95/main1000_20261109_pos95_v1/index.html','main1000-results':IG/'results/experiments/main1000_20261010/index.html'}
+RESULT_EXPORTS[ORACLE_SLUG]=IG/'results/analyses/ig_mask_oracle/mixed10_stft_v1/index.html'
 GUIDE_PAGES=['index','audio','transformer','whisper','pipeline','xai/index','xai/ig','reconstruction','evaluation','xai/shap','xai/lime','xai/grad-cam','xai/occlusion','xai/saliency','xai/other','analysis','glossary','sources']
 EXTRA_MD=['README.md','ASR/README.md','ASR/asr_prosody_probe/README.md','ASR/whisper_pause_attention/README.md','ASR/whisper_pause_attention/reports/internal_pause_experiment_report.md','SR/README.md']
 LABELS={'seminar-20261212-v4-review':'12月12日院ゼミ v4の8分発表レビュー','seminar-20261212-v4-appendix':'12月12日院ゼミ v4のAppendix構成案','thesis-story-and-slides':'卒業研究の全体構成・発表案','summary-20261125':'11/25以降の実験まとめ','clean-word-ig':'クリーン単語IG：10発話','cross-asr':'別ASR：1000発話・5条件','token-word-ig':'トークン毎のIG計算の結果：10音声','token-extraction-hypothesis':'トークンIG抽出の仮説と先行研究','old100-cleanup':'旧100件の整理・記録保全','positive-fractions-pilot':'正IG90・85・80：10音声','utterances':'音声・メル比較（サーバ版）','results':'実験結果一覧','positive-ig95':'正のIG95・1000件比較','main1000-results':'1000件・IG＋DeepFilterNet3','status':'現在地・結果','plan':'研究計画','advice-response':'助言への対応','score':'Fとセル寄与','denoising-history':'ノイズ除去の歴史','advice':'助言集'}
@@ -29,6 +33,13 @@ def scrub(text,source):
     text=re.sub(r'[\w.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[メールアドレス省略]',text)
     return text
 
+def oracle_public_source(text):
+    pattern=r'<!-- oracle-local:start -->[\s\S]*?<!-- oracle-local:end -->'
+    public_text,count=re.subn(pattern,'',text)
+    if not count or 'oracle-local:' in public_text:
+        raise ValueError('Missing or unmatched oracle local-only section')
+    return public_text
+
 def build(source,out):
     source=source.resolve();out=out.resolve()
     if out==source or out.is_relative_to(source):raise ValueError('Export must be separate from original research')
@@ -37,7 +48,7 @@ def build(source,out):
     for slug in GUIDE_PAGES:mapping[(source/GUIDE/(slug+'.html')).resolve()]=GUIDE/(slug+'.html')
     for slug in HUB_PAGES:
         # Export the authored explanation, never the private per-utterance table.
-        if slug in ['utterances','positive-fractions-pilot']:mapping[(source/HUB/(slug+'.md')).resolve()]=HUB/(slug+'.html')
+        if slug in ['utterances','positive-fractions-pilot',ORACLE_SLUG]:mapping[(source/HUB/(slug+'.md')).resolve()]=HUB/(slug+'.html')
         if slug in RESULT_EXPORTS:mapping[(source/RESULT_EXPORTS[slug]).resolve()]=HUB/(slug+'.html')
         mapping[(source/HUB/(slug+'.html')).resolve()]=HUB/(slug+'.html')
         if (source/HUB/(slug+'.md')).exists():mapping[(source/HUB/(slug+'.md')).resolve()]=HUB/(slug+'.html')
@@ -114,10 +125,11 @@ def build(source,out):
             nav+='<details open><summary>'+label+'</summary>'+''.join('<a href="'+html.escape(rel(p))+'"'+(' aria-current="page"' if p==path else '')+'>'+html.escape(name)+'</a>' for p,name in entries)+'</details>'
         nav+='<details><summary>手引きの章一覧</summary>'+''.join('<a href="'+html.escape(rel(GUIDE/(slug+'.html')))+'">'+html.escape(guide_titles[slug])+'</a>' for slug in GUIDE_PAGES)+'</details>'
         img_csp="'self'" if is_rich else "'none'"
+        extra_css='<link rel="stylesheet" href="'+rel(ORACLE_CSS)+'">' if path==ORACLE_MD.with_suffix('.html') else ''
         badge='図表・グラフ収録版' if is_rich else 'テキスト版'
         main_cls='public-main rich-media-page' if is_rich else 'public-main'
         foot_note='図表・実測グラフを含む公開版（音声・個別発話データは非収録）' if is_rich else '画像・音声を省いた公開用テキスト版'
-        return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+' | 研究資料</title><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\'; img-src '+img_csp+'; media-src \'none\'; connect-src \'none\'; object-src \'none\'; frame-src \'none\'"><link rel="stylesheet" href="'+rel(Path('assets/guide.css'))+'"><link rel="stylesheet" href="'+rel(Path('assets/vendor/katex/katex.min.css'))+'"><link rel="stylesheet" href="'+rel(Path('assets/public.css'))+'"><script defer src="'+rel(Path('assets/vendor/katex/katex.min.js'))+'"></script><script defer src="'+rel(Path('assets/math.js'))+'"></script><script defer src="'+rel(Path('assets/navigation.js'))+'"></script></head><body><header class="public-header"><a href="'+rel(Path('index.html'))+'">研究資料</a><small>'+badge+'</small></header><div class="public-layout"><aside class="public-side"><details class="mobile-nav" open><summary>目次・ページを選ぶ</summary><nav>'+nav+'</nav></details></aside><main class="'+main_cls+'" id="main">'+body+'<footer class="public-footer"><a href="'+rel(Path('index.html'))+'">研究資料の入口</a> · '+foot_note+'</footer></main></div></body></html>'
+        return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+' | 研究資料</title><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\'; img-src '+img_csp+'; media-src \'none\'; connect-src \'none\'; object-src \'none\'; frame-src \'none\'"><link rel="stylesheet" href="'+rel(Path('assets/guide.css'))+'"><link rel="stylesheet" href="'+rel(Path('assets/vendor/katex/katex.min.css'))+'"><link rel="stylesheet" href="'+rel(Path('assets/public.css'))+'">'+extra_css+'<script defer src="'+rel(Path('assets/vendor/katex/katex.min.js'))+'"></script><script defer src="'+rel(Path('assets/math.js'))+'"></script><script defer src="'+rel(Path('assets/navigation.js'))+'"></script></head><body><header class="public-header"><a href="'+rel(Path('index.html'))+'">研究資料</a><small>'+badge+'</small></header><div class="public-layout"><aside class="public-side"><details class="mobile-nav" open><summary>目次・ページを選ぶ</summary><nav>'+nav+'</nav></details></aside><main class="'+main_cls+'" id="main">'+body+'<footer class="public-footer"><a href="'+rel(Path('index.html'))+'">研究資料の入口</a> · '+foot_note+'</footer></main></div></body></html>'
     guide_titles={}
     for slug in GUIDE_PAGES:
         p=source/GUIDE/(slug+'.html');guide_titles[slug]=title_of(p.read_text(),slug)
@@ -126,6 +138,7 @@ def build(source,out):
         if target in seen or original.name=='README.md' and original.parent==source/HUB or original==source/IG/'index.html':continue
         seen.add(target)
         raw=original.read_text();inputs[str(original.relative_to(source))]=hashlib.sha256(raw.encode()).hexdigest()
+        if original==source/ORACLE_MD:raw=oracle_public_source(raw)
         if original.suffix=='.html':
             soup=BeautifulSoup(raw,'html.parser');main=soup.find('main');body=main.decode_contents() if main else (soup.body.decode_contents() if soup.body else raw)
         else:body=markdown.markdown(raw,extensions=['tables','fenced_code','toc','sane_lists'])
@@ -143,6 +156,10 @@ def build(source,out):
     for name,entries in groups:body+='<section><h2>'+name+'</h2><ul>'+''.join('<li><a href="'+p.as_posix()+'">'+label+'</a></li>' for p,label in entries)+'</ul></section>'
     body+='</div>'
     write(Path('index.html'),wrap('音声認識・Whisper研究資料',body,Path('index.html')))
+    oracle_css_source=HUB/'assets'/ORACLE_CSS.name
+    oracle_css=(source/oracle_css_source).read_bytes()
+    generated[ORACLE_CSS.as_posix()]=oracle_css
+    inputs[oracle_css_source.as_posix()]=hashlib.sha256(oracle_css).hexdigest()
     write(Path('assets/public.css'),CSS);write(Path('assets/navigation.js'),NAV_JS)
     generated['assets/redirect.js']=(source/HUB/'assets/redirect.js').read_bytes()
     for name in ['guide.css','math.js']:
@@ -157,6 +174,7 @@ def build(source,out):
     md_inputs=[source/Path(n) for n in EXTRA_MD]+[source/HUB/(s+'.md') for s in HUB_PAGES if (source/HUB/(s+'.md')).exists()]
     for original in md_inputs:
         path=Path('text-sources')/original.relative_to(source);text=scrub(original.read_text(),source)
+        if original==source/ORACLE_MD:text=oracle_public_source(text)
         text=re.sub(r'<!-- private-token-results:start -->[\s\S]*?<!-- private-token-results:end -->','',text)
         text=re.sub(r'!\[[^\]]*\]\([^)]*\)','',text)
         def mdlink(m):

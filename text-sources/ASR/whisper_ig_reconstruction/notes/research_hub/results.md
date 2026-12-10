@@ -2,6 +2,12 @@
 
 > **横断まとめ（2026-11-25 12:00以降）：**[11月25日12:00以降の実験まとめ（全6実験完了）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)（ASR・XAIの前提知識がなくても「なぜ行ったか → 何を測ったか → どう読むか」の順に追える1ページ解説）
 
+## 高寄与領域に残った雑音と、選択で失った声（2026-12-10完了）
+
+[4モデル×2方式の混合10発話比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/ig-mask-oracle.html)。**80/80マスク条件で波形検算と主評価Reazonの比較が有効。** IG数値品質は40計算中23件で基準未達。残留雑音・失った声のパワーと、どちらを戻したときにCERが変わるかを掲載します。
+
+<!-- covers: results/analyses/ig_mask_oracle/mixed10_stft_v1 -->
+
 ## 単語の発話区間への重要度集中（2026-11-28開始）
 
 [Whisper 10音声・148単位と、共通1音声の4モデル探索比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/word-xai.html)。**処理終了。** 地図の失敗 641 件。区間集中度、再構成、認識の分母と品質を掲載します。
