@@ -2,9 +2,9 @@
   "format": "research-text-publication-v1",
   "html_pages": 58,
   "file_count": 180,
-  "bytes": 11605170,
+  "bytes": 11616586,
   "max_file_bytes": 670487,
-  "removed_media_and_controls": 178,
+  "removed_media_and_controls": 179,
   "inputs": {
     "ASR/whisper_ig_reconstruction/guide/index.html": "02aff10f7196a1a0683b64511f48b1de58ec48c2dab984d58feef3f4fa6a230f",
     "ASR/whisper_ig_reconstruction/guide/audio.html": "9287ee054e4c5b7ee27c3cb0004f2f23794b53e9d7f4d00227d4448b22fbcb7a",
@@ -83,7 +83,7 @@
     "ASR/whisper_ig_reconstruction/notes/research_hub/whole-word-ig.html": "269b0618738a554fb2ac0dcf1227663470aa6ab9b11825001f1538ba0c32d9af",
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-xai-tuned.html": "b988cfcc35b41b11ae47c2c3189efe7d41b9e94310c6ba8afa2e48d663c1abb4",
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html": "d6ac478d5428daf39909e5120ea21b53909db1444f1b82a987191a4ee9f7df37",
-    "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html": "5ddce0240581f53d085f2b5094b8aad2b01a5d5b1e5242fadc0a7332cb46b016",
+    "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html": "ee0ccff31ced83b7d8e6772d8085d70a7336623a3dfcc6b80071fd7683069959",
     "ASR/whisper_ig_reconstruction/notes/research_hub/controlled-snr.html": "b63ca05fa1985142cc0b98521d15676de2346f25a757e2a78e3808efcb395b4c",
     "ASR/whisper_ig_reconstruction/results/analyses/source_dominance/main1000_20261125_v1/index.html": "1f0f89e0a8a2ee3de3ccd8aeb3274a9cf01049e4ae3cf9a7c82bf93517f639d7",
     "ASR/whisper_ig_reconstruction/results/comparisons/clean_word_ig/clean10_20261117_v1/index.html": "e3ed11fc9360f6c4972fcce3b533cd1c84c540be56ef0928fc2b1e39ed519254",
@@ -93,7 +93,7 @@
     "ASR/whisper_ig_reconstruction/notes/research_hub/old100-cleanup.html": "b88f9cfe84a57b77fdfe3dda28d81916251ab255cb58fda6c53659728c463f4a",
     "ASR/whisper_ig_reconstruction/notes/research_hub/positive-fractions-pilot.md": "4c1ebf6ffbeef1200fff6520e01ffaadd0dbd6b28669f117b31512b68368084c",
     "ASR/whisper_ig_reconstruction/notes/research_hub/utterances.md": "b360f055639fa65c7dbbe602e108ade0a601daac27481a9807db67a87e39d4f1",
-    "ASR/whisper_ig_reconstruction/results/experiments/index.html": "5ff044efd6d184558a848b971f14cfea6e072cda4eca05916b67d0b74f6e0342",
+    "ASR/whisper_ig_reconstruction/results/experiments/index.html": "d50c3288116f579531e462f3474640a4d00a336b5fc09d116c608103e35d00bf",
     "ASR/whisper_ig_reconstruction/results/comparisons/positive_ig95/main1000_20261109_pos95_v1/index.html": "a475a72e11353d9edbf9026136727bddc9ef7d52340afce32526c2f05a2b576e",
     "ASR/whisper_ig_reconstruction/results/experiments/main1000_20261010/index.html": "9ed0c0a63f04d60446983f7507ddc4629e85fb4afe1856e83b1ab9f3394f7ca9",
     "ASR/whisper_ig_reconstruction/notes/research_hub/status.html": "7b601185f9a8542b9a86207baf41864586ddbd3bef0104b6ad0474b149dbc365",
@@ -244,8 +244,8 @@
       "sha256": "c632846ba54ab89d217756dab5d007ff2fa7f310f440ce887b4544e323dfa2d2"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html": {
-      "bytes": 20617,
-      "sha256": "e9c157416e079361e9c46222dbf78a3476e443bcb2010e13d5946ae973273b0b"
+      "bytes": 26314,
+      "sha256": "1585de78c04f0582c6987e0b73ba12be0035e609524e8560b5af784421087ace"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.html": {
       "bytes": 90422,
@@ -500,8 +500,8 @@
       "sha256": "60a94d4a09e6e3500be78a23c39967b73750cc7436d0c08242a3ced8b89da608"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/results.html": {
-      "bytes": 18082,
-      "sha256": "30395413d35dc1ebbe058962c60e220f6eb826751ca714ecbc7dd489ffa95151"
+      "bytes": 18725,
+      "sha256": "449bd2df20cc30066aade13be06dd30a12419ae4d806b7b6b985055301af814b"
     },
     "ASR/whisper_ig_reconstruction/notes/research_hub/score.html": {
       "bytes": 11731,
@@ -716,8 +716,8 @@
       "sha256": "0f3e44b4ce6e2908e47d3c21fda97afd4ed587abda5eba0811b38541a4ea1318"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.md": {
-      "bytes": 6892,
-      "sha256": "37cc5a3d696cc086e701892afdd320642639a66c8d3131e7fa9f3373a292a6d7"
+      "bytes": 11309,
+      "sha256": "4ba65cc980b3469024f95453463525683270f2d1b44629c6c2e6efe149718f35"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/advisor-results.md": {
       "bytes": 82441,
@@ -768,8 +768,8 @@
       "sha256": "0c9a0596e4af2d4ec3d217d0c47533d3f273be0a5f128f9300071466ffdf83e2"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/results.md": {
-      "bytes": 13182,
-      "sha256": "3c74ba609f119001085809db75aece03867f10eccd6abdd968d2d614864f88b7"
+      "bytes": 13841,
+      "sha256": "d8c9f35776917f2edba491c564b211cea135eb13b51ea2ed372477dce159fd34"
     },
     "text-sources/ASR/whisper_ig_reconstruction/notes/research_hub/score.md": {
       "bytes": 6483,

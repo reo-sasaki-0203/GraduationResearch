@@ -2,6 +2,12 @@
 
 > **横断まとめ（2026-11-25 12:00以降）：**[11月25日12:00以降の実験まとめ（全6実験完了）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)（ASR・XAIの前提知識がなくても「なぜ行ったか → 何を測ったか → どう読むか」の順に追える1ページ解説）
 
+## STFT振幅IGとメルIGの再構成でCERが違う要因（2026-12-12）
+
+[セル保持率・復元方式・残留雑音をそろえた比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html#stft-mel-retention)。白色雑音 −5 dBの同じ開発12発話で、メルの絶対IG累積60%は有効セルの15.32%を保持。STFT側はセル数を60%にそろえてもCERが10.35ポイント低く、直接iSTFTを共通にした試験では残留雑音の入れ替えが最も効いた。STFT振幅IGの数値品質は開発12発話で0/12合格。
+
+<!-- covers: results/analyses/ig_domain_retention/20261212_v1 -->
+
 ## 高寄与領域に残った雑音と、選択で失った声（2026-12-10完了）
 
 [4モデル×2方式の混合10発話比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/ig-mask-oracle.html)。**80/80マスク条件で波形検算と主評価Reazonの比較が有効。** IG数値品質は40計算中23件で基準未達。残留雑音・失った声のパワーと、どちらを戻したときにCERが変わるかを掲載します。
