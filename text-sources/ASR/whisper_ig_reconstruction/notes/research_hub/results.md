@@ -2,6 +2,12 @@
 
 > **横断まとめ（2026-11-25 12:00以降）：**[11月25日12:00以降の実験まとめ（全6実験完了）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)（ASR・XAIの前提知識がなくても「なぜ行ったか → 何を測ったか → どう読むか」の順に追える1ページ解説）
 
+## 強い白色雑音で選ぶSTFTセルとReazonの文字誤り率（2026-12-14完了）
+
+[Whisper STFT振幅IGの20条件比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/stft-ig-sweep.html)。白色雑音 −5 dBの共通10発話で、従来の絶対IG・セル数60%が首位。実保持率60.00%、平均CERは68.21%から60.77%へ低下（+7.44 pp）。200/200条件で採点有効、IG品質は8/10発話で合格。
+
+<!-- covers: results/analyses/stft_ig_sweep/white_m5_dev10_v1 -->
+
 ## STFT振幅IGとメルIGの再構成でCERが違う要因（2026-12-12）
 
 [セル保持率・復元方式・残留雑音をそろえた比較](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/advisor-followups.html#stft-mel-retention)。白色雑音 −5 dBの同じ開発12発話で、メルの絶対IG累積60%は有効セルの15.32%を保持。STFT側はセル数を60%にそろえてもCERが10.35ポイント低く、直接iSTFTを共通にした試験では残留雑音の入れ替えが最も効いた。STFT振幅IGの数値品質は開発12発話で0/12合格。

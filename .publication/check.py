@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 
 RICH_PAGES={'ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html','ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html'}
 ORACLE_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/ig-mask-oracle'
+SWEEP_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/stft-ig-sweep'
 RICH_MEDIA_PREFIX='ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/'
 
 def check(root):
@@ -28,6 +29,9 @@ def check(root):
   if name in {ORACLE_EXPORT+'.html','text-sources/'+ORACLE_EXPORT+'.md'}:
    if re.search(r'oracle-local:|oracle-dot|oracle-trial|sample_\d+|\.(?:wav|npy|csv)\b|report_media',text):
     errors.append('Local oracle content in '+name)
+  if name in {SWEEP_EXPORT+'.html','text-sources/'+SWEEP_EXPORT+'.md'}:
+   if re.search(r'sweep-local|BASIC5000_|page-media|whisper_tokens|(?:assets|per_case|manifest)\.csv|\.(?:wav|npy|npz)\b',text):
+    errors.append('Local STFT sweep content in '+name)
   if p.suffix!='.html':continue
   s=soup(p)
   media_sel='audio,video,iframe,object,embed,canvas,svg' if name in RICH_PAGES else 'audio,video,img,iframe,object,embed,canvas,svg'
