@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 RICH_PAGES={'ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html','ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html'}
 ORACLE_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/ig-mask-oracle'
 SWEEP_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/stft-ig-sweep'
+ANN144_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/ann144-stft-ig-sweep'
 RICH_MEDIA_PREFIX='ASR/whisper_ig_reconstruction/notes/research_hub/media-20261125/'
 
 def check(root):
@@ -32,6 +33,11 @@ def check(root):
   if name in {SWEEP_EXPORT+'.html','text-sources/'+SWEEP_EXPORT+'.md'}:
    if re.search(r'sweep-local|BASIC5000_|page-media|whisper_tokens|(?:assets|per_case|manifest)\.csv|\.(?:wav|npy|npz)\b',text):
     errors.append('Local STFT sweep content in '+name)
+  if name in {ANN144_EXPORT+'.html','text-sources/'+ANN144_EXPORT+'.md'}:
+   if re.search(r'ann144-local|ANN144-\d{3}|page-media|whisper_tokens|\.(?:wav|npy|npz|csv|json)\b',text):
+    errors.append('Local ANN144 data in '+name)
+   if not all(key in text for key in ('擬似参照CER','abs_count_80','指定率','実保持率')):
+    errors.append('Missing ANN144 aggregate results in '+name)
   if p.suffix!='.html':continue
   s=soup(p)
   media_sel='audio,video,iframe,object,embed,canvas,svg' if name in RICH_PAGES else 'audio,video,img,iframe,object,embed,canvas,svg'
