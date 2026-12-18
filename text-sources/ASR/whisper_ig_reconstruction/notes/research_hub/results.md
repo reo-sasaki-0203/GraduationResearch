@@ -1,6 +1,13 @@
 # 実験結果一覧
 
+> **横断まとめ（2026-12-17完了・1メルセル再計算）：**[1メルセル単位XAI再計算まとめ（20261204_v1）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/cell-level-recompute-20261204.html)（全6実験を1メルセル粒度・IG累積90%・SHAP縮小・Whisper精度修正で再検証した総合結果と旧版比較）
 > **横断まとめ（2026-11-25 12:00以降）：**[11月25日12:00以降の実験まとめ（全6実験完了）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)（ASR・XAIの前提知識がなくても「なぜ行ったか → 何を測ったか → どう読むか」の順に追える1ページ解説）
+
+## 1メルセル単位XAI再計算（2026-12-17完了・Run ID `20261204_v1`）
+<!-- covers: results/analyses/cell_level_recompute/20261204_v1 -->
+- **まとめページ：**[1メルセル単位XAI再計算まとめ（20261204_v1：2026年12月17日完了）](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/cell-level-recompute-20261204.html)
+  - 旧実験（[11月25日まとめ](../../../../../ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html)）や旧97%履歴を非破壊で保全したまま、全6実験を1メルセル単位・実験3〜6のIG累積90%上限・SHAP段階的縮小（1/3〜1/50）・実験5 Whisper `bf16/float32` 修正のもとで全面再計算・条件付き再実行・再利用監査を実施。
+  - 全15,125 DBタスク完了（`done/verified` 15,022、`missing_target` 10、`failed` 2、`skipped_by_shap_subset_policy` 31、`unsupported_*` 60、監査 `clean: True`、`controlled.json` 280/280件が10段階完了）。
 
 ## 自然会話ANN144でのSTFT振幅IG・20条件比較（2026-12-15完了）
 

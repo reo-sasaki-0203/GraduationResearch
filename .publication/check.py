@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from bs4 import BeautifulSoup
 
-RICH_PAGES={'ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html','ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html'}
+RICH_PAGES={'ASR/whisper_ig_reconstruction/notes/research_hub/cell-level-recompute-20261204.html','ASR/whisper_ig_reconstruction/notes/research_hub/summary-20261125.html','ASR/whisper_ig_reconstruction/notes/research_hub/thesis-story-and-slides.html'}
 ORACLE_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/ig-mask-oracle'
 SWEEP_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/stft-ig-sweep'
 ANN144_EXPORT='ASR/whisper_ig_reconstruction/notes/research_hub/ann144-stft-ig-sweep'
